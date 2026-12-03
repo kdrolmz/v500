@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="v500-release" content="2026-11-05-v500-installed-layout-sync">
+<meta name="v500-release" content="2026-12-03-passport-verified-fields">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -1350,43 +1350,11 @@ function mrzCheckDigit(str) {
     for (let i = 0; i < str.length; i++) sum += mrzCharVal(str[i]) * w[i % 3];
     return sum % 10;
 }
-const MRZ_CONFUSIONS = {
-    '0': ['O', 'D', 'Q', 'C'], 'O': ['0', 'C', 'Q', 'D'], 'D': ['0', 'O'], 'Q': ['0', 'O'],
-    '1': ['I', 'L'], 'I': ['1', 'L'], 'L': ['1', 'I'], '|': ['1'],
-    '2': ['Z'], 'Z': ['2'],
-    '5': ['S'], 'S': ['5'],
-    '8': ['B'], 'B': ['8'],
-    '6': ['G'], 'G': ['6', 'C'], 'C': ['G', 'O', '0'],
-    '4': ['A'], 'A': ['4'],
-    '7': ['T'], 'T': ['7'],
-    '9': ['G', 'Q'],
-    'U': ['V'], 'V': ['U'],
-    'K': ['X'], 'X': ['K']
-};
-function mrzFixField(field, expected) {
-    if (typeof expected !== 'number' || isNaN(expected)) return { val: field, ok: false };
-    if (mrzCheckDigit(field) === expected) return { val: field, ok: true };
-    const chars = field.split('');
-    const solutions = new Set();
-    for (let i = 0; i < chars.length; i++) {
-        const alts = MRZ_CONFUSIONS[chars[i]];
-        if (!alts) continue;
-        for (const alt of alts) {
-            const cand = chars.slice(); cand[i] = alt;
-            const s = cand.join('');
-            if (mrzCheckDigit(s) === expected) solutions.add(s);
-        }
-    }
-    if (solutions.size === 1) return { val: Array.from(solutions)[0], ok: true, amb: false };
-    if (solutions.size > 1) {
-        return { val: field, ok: false, amb: true };
-    }
-    return { val: field, ok: false, amb: false };
-}
+
 function mrzNormalizeLine(line) {
     return String(line || '')
         .toUpperCase()
-        .replace(/[«»«»]/g, '<')
+        .replace(/[«»‹›]/g, '<')
         .replace(/[^A-Z0-9<]/g, '');
 }
 function mrzIsCandidate(line) {
@@ -1422,57 +1390,17 @@ function mrzLooksLikeLine2(s) {
     if (!s || s.length < 28) return false;
     return /^[A-Z0-9<]{9}[0-9<][A-Z<]{3}/.test(s);
 }
-function mrzResolveWithComposite(line2) {
-    if (!line2 || line2.length < 44) return null;
-    const dg = c => /[0-9]/.test(c) ? parseInt(c, 10) : -1;
-    const expField = dg(line2[9]);
-    const expComp = dg(line2[43]);
-    if (expField < 0 || expComp < 0) return null;
-    const field = line2.slice(0, 9);
-    if (mrzCheckDigit(field) === expField && mrzValidateLine2(line2).composite) return field;
-    const chars = field.split('');
-    const cands = [];
-    const tryCand = str => {
-        if (mrzCheckDigit(str) !== expField) return;
-        const comp = str + line2[9] + line2.slice(13, 20) + line2.slice(21, 43);
-        if (mrzCheckDigit(comp) === expComp && cands.indexOf(str) < 0) cands.push(str);
-    };
-    tryCand(field);
-    for (let i = 0; i < chars.length; i++) {
-        const alts = MRZ_CONFUSIONS[chars[i]];
-        if (!alts) continue;
-        for (const alt of alts) { const c = chars.slice(); c[i] = alt; tryCand(c.join('')); }
-    }
-    for (let i = 0; i < chars.length; i++) {
-        const ai = MRZ_CONFUSIONS[chars[i]]; if (!ai) continue;
-        for (let j = i + 1; j < chars.length; j++) {
-            const aj = MRZ_CONFUSIONS[chars[j]]; if (!aj) continue;
-            for (const x of ai) for (const y of aj) {
-                const c = chars.slice(); c[i] = x; c[j] = y; tryCand(c.join(''));
-            }
-        }
-    }
-    if (!cands.length) return null;
-    if (cands.length === 1) return cands[0];
-    return null; // Birden fazla olasılık varsa harf/rakam tahmini yapılmaz.
-}
+
 function mrzReadLine2(line2, iss3) {
-    let fixedLine = line2;
-    const before = mrzValidateLine2(line2);
-    if (!before.pass && before.dob && before.exp && line2.length === 44) {
-        const candidate = mrzResolveWithComposite(line2);
-        if (candidate) fixedLine = candidate + line2.slice(9);
-    }
-    const checks = mrzValidateLine2(fixedLine);
-    const field = fixedLine.slice(0, 9);
-    const n3 = fixedLine.slice(10, 13).replace(/</g, '');
-    const merged = {
+    const checks = mrzValidateLine2(line2);
+    const field = line2.slice(0, 9);
+    const n3 = line2.slice(10, 13).replace(/</g, '');
+    return {
         fixed: { val: field, ok: checks.count === 4, amb: checks.count !== 4 },
         passportNo: field.replace(/</g, '').trim(),
         natKey: MRZ_ISO3_TO_APP[n3] || 'OTHER',
-        line2Fixed: fixedLine
+        line2Fixed: line2
     };
-    return merged;
 }
 function parseMRZFromText(rawText) {
     let allLines = String(rawText || '').split(/\r?\n/).map(mrzNormalizeLine).filter(Boolean);
@@ -1497,7 +1425,14 @@ function parseMRZFromText(rawText) {
         if (!pno) return null;
         return { ok: true, name: '', surname: '', given: '', passportNo: pno, nationality: result.natKey, passportVerified: result.fixed.ok, checks: mrzValidateLine2(result.line2Fixed).count, raw: only };
     }
-    if (cand.length < 2) return null;
+    if (cand.length < 2) {
+        const first = cand.find(l => /^P[A-Z<][A-Z<]{3}/.test(l) && l.includes('<<'));
+        if (!first) return null;
+        const parts = first.slice(5).replace(/<+$/, '').split('<<');
+        const surname = mrzNamePart(parts[0]), given = mrzNamePart(parts.slice(1).join(' '));
+        const name = /^[A-Z<]+$/.test(first.slice(5)) ? mrzDisplayName(given, surname) : '';
+        return name ? { ok: true, name, surname, given, passportNo: '', nationality: 'OTHER', passportVerified: false, checks: 0, raw: first } : null;
+    }
     let l1 = -1;
     for (let i = 0; i < cand.length - 1; i++) {
         if (/^P[A-Z0-9<]/.test(cand[i]) && cand[i].indexOf('<<') >= 0 && mrzLooksLikeLine2(cand[i + 1])) { l1 = i; break; }
@@ -1527,7 +1462,7 @@ function parseMRZFromText(rawText) {
     const parts = namesRaw.split('<<');
     const surname = mrzNamePart(parts[0]);
     const given = mrzNamePart(parts.slice(1).join(' '));
-    const fullName = mrzDisplayName(given, surname);
+    const fullName = /^[A-Z<]+$/.test(namesRaw) && parts.length >= 2 ? mrzDisplayName(given, surname) : '';
     const l2res = mrzReadLine2(line2, iss3);
     const fixed = l2res.fixed;
     const passportNo = l2res.passportNo;
@@ -1541,7 +1476,7 @@ function parseMRZFromText(rawText) {
         given: given,
         passportNo: passportNo,
         nationality: natKey,
-        passportVerified: fixed.ok && line1.length === 44 && /^P[A-Z<][A-Z<]{3}/.test(line1),
+        passportVerified: fixed.ok,
         checks: v.count,
         checksAll: v,
         raw: line1 + '\n' + line2
@@ -1586,71 +1521,121 @@ function passportCountryFromText(text) {
     return 'OTHER';
 }
 function passportCleanNameValue(value) {
-    const noise = /\b(SURNAME|FAMILY|LAST|GIVEN|FIRST|FORENAME|NAMES?|SOYADI|SOYAD|ADI|PRENOM|NOM|NATIONALITY|UYRUK|PASSPORT|DOCUMENT|NUMBER|NUMARA|NO)\b/g;
-    const letterFix = { '0':'O', '1':'I', '2':'Z', '3':'E', '4':'A', '5':'S', '6':'G', '7':'T', '8':'B', '9':'G' };
-    let s = passportAscii(value).replace(noise, ' ').replace(/[0-9]/g, c => letterFix[c] || c)
-        .replace(/[^A-Z'\- ]/g, ' ').replace(/\s+/g, ' ').trim();
-    s = s.split(' ').filter((w, i) => w && (i === 0 || w.length > 1)).join(' ');
-    return s.length >= 2 && s.length <= 70 ? s : '';
+    // Never turn a digit into a guessed letter in someone's name.
+    const s = String(value || '').normalize('NFC').trim()
+        .replace(/^[\s:/\-]+|[\s:/\-]+$/g, '').replace(/\s+/g, ' ');
+    if (!s || /[0-9<]/.test(s) || !/^[\p{L}\p{M}'’ .\-]+$/u.test(s)) return '';
+    if (passportFieldLabel(s) || /\b(MALE|FEMALE|REPUBLIC|STATE OF|AUTHORITY|DATE|BIRTH|EXPIRY|SEX|TYPE|CODE)\b/.test(passportAscii(s))) return '';
+    const words = s.split(' ').filter((w, i) => i === 0 || !/^[\p{L}]\.?$/u.test(w));
+    const name = words.join(' ');
+    return name.length >= 2 && name.length <= 90 ? name.toLocaleUpperCase('tr-TR') : '';
+}
+const PASSPORT_LABELS = /\b(?:SURNAME|FAMILY\s+NAME|LAST\s+NAME|SOYADI|SOYAD|NOM|GIVEN\s+NAMES?|FIRST\s+NAMES?|FORENAMES?|ADI|PRENOMS?|FULL\s+NAME|NAME|PASSPORT\s*(?:NO\.?|NUMBER)?|PASAPORT\s*(?:NO\.?|NUMARASI)?|DOCUMENT\s*(?:NO\.?|NUMBER)|NATIONALITY|NATIONALITE|UYRUGU|UYRUK|DATE\s+OF\s+BIRTH|DATE\s+OF\s+ISSUE|DATE\s+OF\s+EXPIRY|PLACE\s+OF\s+BIRTH|SEX|AUTHORITY|TYPE|COUNTRY\s+CODE)\b/gi;
+function passportFieldLabel(text) {
+    return new RegExp(PASSPORT_LABELS.source, 'i').test(passportAscii(text));
 }
 function passportValueAfterLabel(lines, labelRe, cleaner) {
     for (let i = 0; i < lines.length; i++) {
         const a = passportAscii(lines[i]);
-        if (!labelRe.test(a)) continue;
-        labelRe.lastIndex = 0;
-        let same = a.replace(labelRe, ' ').replace(/^[\s:\-\/]+/, '').trim();
+        const match = new RegExp(labelRe.source, 'i').exec(a);
+        if (!match) continue;
+        let same = lines[i].slice(match.index + match[0].length);
+        // Bilingual labels may follow one another; stop before the next field.
+        const next = new RegExp(PASSPORT_LABELS.source, 'i').exec(passportAscii(same));
+        if (next && same.slice(0, next.index).replace(/[\s:/\-]/g, '')) same = same.slice(0, next.index);
+        else if (next) same = same.slice(next.index + next[0].length);
         let val = cleaner(same);
         if (val) return val;
         for (let j = i + 1; j < Math.min(lines.length, i + 3); j++) {
-            const next = passportAscii(lines[j]);
-            if (/SURNAME|GIVEN|PASSPORT|NATIONALITY|DATE OF|SEX|UYRUK|SOYAD|ADI/.test(next)) break;
-            val = cleaner(next);
+            if (passportFieldLabel(lines[j]) || /[<]{2}/.test(lines[j])) break;
+            val = cleaner(lines[j]);
             if (val) return val;
         }
     }
     return '';
 }
 function passportCleanNumber(value) {
-    const pieces = passportAscii(value).replace(/PASSPORT|DOCUMENT|NUMBER|NUMARA|PASAPORT|NO/g, ' ')
-        .match(/[A-Z0-9][A-Z0-9 <\-]{4,18}[A-Z0-9]/g) || [];
-    for (const p of pieces) {
-        const n = p.replace(/[^A-Z0-9]/g, '');
-        if (n.length >= 6 && n.length <= 12 && /\d/.test(n)) return n;
-    }
-    return '';
+    const s = passportAscii(value).replace(/^[\s:/\-]+/, '').trim();
+    // Do not concatenate neighbouring fields or convert O/0, I/1, B/8.
+    const matches = s.match(/\b[A-Z0-9]{5,12}\b/g) || [];
+    const candidates = matches.filter(n => /\d/.test(n) && !/^\d{4}$/.test(n));
+    return candidates.length === 1 ? candidates[0] : '';
 }
 function parsePassportVisualText(text) {
     const lines = passportVisualLines(text);
     if (!lines.length) return null;
-    const surname = passportValueAfterLabel(lines, /\b(SURNAME|FAMILY NAME|LAST NAME|SOYADI|SOYAD|NOM)\b/g, passportCleanNameValue);
-    const given = passportValueAfterLabel(lines, /\b(GIVEN NAMES?|FIRST NAME|FORENAMES?|ADI|PRENOMS?)\b/g, passportCleanNameValue);
-    const passportNo = passportValueAfterLabel(lines, /\b(PASSPORT|PASAPORT|DOCUMENT)\s*(NO|NUMBER|NUMARA)?\b/g, passportCleanNumber);
-    let nationality = 'OTHER';
-    for (let i = 0; i < lines.length; i++) {
-        if (/\b(NATIONALITY|UYRUK|NATIONALITE)\b/.test(passportAscii(lines[i]))) {
-            nationality = passportCountryFromText(lines[i] + ' ' + (lines[i + 1] || ''));
-            if (nationality !== 'OTHER') break;
-        }
-    }
-    const name = mrzDisplayName(given, surname);
-    if (!name && !passportNo && nationality === 'OTHER') return null;
-    return { ok: true, name, surname, given, passportNo, nationality,
+    const surname = passportValueAfterLabel(lines, /\b(SURNAME|FAMILY NAME|LAST NAME|SOYADI|SOYAD|NOM)\b/, passportCleanNameValue);
+    const given = passportValueAfterLabel(lines, /\b(GIVEN NAMES?|FIRST NAMES?|FORENAMES?|ADI|PRENOMS?)\b/, passportCleanNameValue);
+    const full = !surname && !given ? passportValueAfterLabel(lines, /\b(FULL NAME|NAME)\b/, passportCleanNameValue) : '';
+    const passportNo = passportValueAfterLabel(lines, /\b(PASSPORT|PASAPORT|DOCUMENT)\s*(NO\.?|NUMBER|NUMARASI|NUMARA)?\b/, passportCleanNumber);
+    const country = passportValueAfterLabel(lines, /\b(NATIONALITY|UYRUGU|UYRUK|NATIONALITE)\b/, v => {
+        const key = passportCountryFromText(v);
+        return key === 'OTHER' ? '' : key;
+    });
+    const name = mrzDisplayName(given, surname) || full;
+    if (!name && !passportNo && !country) return null;
+    return { ok: true, name, surname, given, passportNo, nationality: country || 'OTHER',
         passportVerified: false, checks: 0, visualOnly: true, raw: text || '' };
 }
+function passportReadingKey(value) {
+    return passportAscii(value).replace(/[^A-Z0-9]/g, '');
+}
+function passportVisualLayout(data) {
+    const lines = [];
+    let spacedInitials = false;
+    for (const block of (data && data.blocks) || []) for (const paragraph of block.paragraphs || []) for (const line of paragraph.lines || []) {
+        const words = (line.words || []).map(word => {
+            const symbols = word.symbols || [];
+            const text = String(word.text || '').trim();
+            if (/^[A-Z]{2,4}$/.test(text) && symbols.length === text.length && symbols.every(s => s.bbox && /^[A-Z]$/.test(s.text))) {
+                const height = Math.max(...symbols.map(s => s.bbox.y1 - s.bbox.y0));
+                // Split merged initials only when actual image spacing proves it.
+                const separated = symbols.slice(1).every((s, i) => s.bbox.x0 - symbols[i].bbox.x1 > height * 0.32);
+                if (separated) { spacedInitials = true; return symbols.map(s => s.text).join(' '); }
+            }
+            return text;
+        });
+        if (words.length) lines.push(words.join(' '));
+    }
+    return { text: lines.length ? lines.join('\n') : (data && data.text || ''), spacedInitials };
+}
+function passportConsensus(readings, field) {
+    const groups = new Map();
+    readings.forEach(r => {
+        const value = r && r[field];
+        if (!value || value === 'OTHER') return;
+        const key = passportReadingKey(value);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ value, layout: field === 'name' && r.nameLayout });
+    });
+    const ranked = [...groups.values()].sort((a, b) => Number(b.some(x => x.layout)) - Number(a.some(x => x.layout)) || b.length - a.length);
+    return { value: ranked.length ? ranked[0][0].value : '', agreed: ranked.length > 0 && ranked[0].length >= 2 && groups.size === 1, conflict: groups.size > 1 };
+}
 function mergePassportReadings(mrz, visual) {
-    if (!mrz) return visual;
-    if (!visual) return mrz;
-    return { ...mrz,
-        name: mrz.name || visual.name || '',
-        surname: mrz.surname || visual.surname || '',
-        given: mrz.given || visual.given || '',
-        passportNo: mrz.passportNo || visual.passportNo || '',
-        nationality: (mrz.nationality && mrz.nationality !== 'OTHER') ? mrz.nationality : (visual.nationality || 'OTHER'),
-        visualOnly: !mrz.passportNo || !mrz.name,
-        visualAgreed: !!visual.visualAgreed,
-        agreed: !!mrz.agreed || !!visual.visualAgreed,
-        nameAgreed: !!mrz.nameAgreed || !!visual.nameAgreed
+    if (!mrz && !visual) return null;
+    const m = mrz || {}, v = visual || {};
+    const conflicts = [...(m.conflicts || []), ...(v.conflicts || [])];
+    for (const [key, label] of [['name', 'Ad Soyad'], ['passportNo', 'Pasaport No'], ['nationality', 'Ülke']]) {
+        if (m[key] && v[key] && m[key] !== 'OTHER' && v[key] !== 'OTHER' && passportReadingKey(m[key]) !== passportReadingKey(v[key])) conflicts.push(label);
+    }
+    const same = key => !!m[key] && !!v[key] && m[key] !== 'OTHER' && passportReadingKey(m[key]) === passportReadingKey(v[key]);
+    const surname = m.surname || v.surname || '', given = m.given || v.given || '';
+    const result = { ...v, ...m,
+        name: m.name || (given && surname ? mrzDisplayName(given, surname) : '') || v.name || '',
+        surname, given,
+        passportNo: m.passportVerified ? m.passportNo : (v.passportNo || m.passportNo || ''),
+        nationality: m.nationality && m.nationality !== 'OTHER' ? m.nationality : (v.nationality || 'OTHER'),
+        passportVerified: !!m.passportVerified,
+        visualOnly: !m.name || !m.passportNo,
+        visualAgreed: !!v.visualAgreed,
+        nameAgreed: same('name') || !!m.nameAgreed || !!v.nameAgreed,
+        conflicts: [...new Set(conflicts)]
     };
+    // Independent printed fields must agree with the checksum-verified MRZ.
+    result.autoSafe = !!(result.name && result.passportNo && result.nationality !== 'OTHER'
+        && m.passportVerified && m.agreed && same('name') && same('passportNo') && same('nationality') && !result.conflicts.length);
+    result.needsReview = !result.autoSafe;
+    return result;
 }
 function mrzLoadImage(file) {
     return new Promise((resolve, reject) => {
@@ -1682,7 +1667,7 @@ function mrzRotatedCanvas(img, deg, maxW) {
     const rad = deg * Math.PI / 180;
     const ca = Math.abs(Math.cos(rad)), sa = Math.abs(Math.sin(rad));
     const ow = iw * ca + ih * sa, oh = iw * sa + ih * ca;
-    const scale = Math.min(1, maxW / ow);
+    const scale = Math.min(2, maxW / ow, 3200 / oh, Math.sqrt(4000000 / (ow * oh)));
     const cw = Math.max(1, Math.round(ow * scale)), ch = Math.max(1, Math.round(oh * scale));
     const c = document.createElement('canvas'); c.width = cw; c.height = ch;
     const x = c.getContext('2d');
@@ -1848,6 +1833,7 @@ function mrzBandCanvas(img, deg, rect, targetW, flip180, binarizeMode) {
     x.translate(-ccx, -ccy);
     x.drawImage(src, 0, 0);
     x.restore();
+    src.width = src.height = 1;
     return mrzEnhance(c, binarizeMode);
 }
 function mrzEnhance(c, binarize) {
@@ -1866,7 +1852,8 @@ function mrzEnhance(c, binarize) {
     for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= loCut) { lo = v; break; } }
     acc = 0;
     for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= hiCut) { hi = v; break; } }
-    const rng = Math.max(12, hi - lo);
+    if (hi - lo < 24) { lo = 0; hi = 255; }
+    const rng = hi - lo;
     for (let i = 0; i < d.length; i += 4) {
         let v = (d[i] - lo) * 255 / rng;
         v = v < 0 ? 0 : v > 255 ? 255 : v;
@@ -2037,8 +2024,8 @@ let __mrzWorkerPromise = null;
 async function mrzGetWorker() {
     if (__mrzWorker) return __mrzWorker;
     if (__mrzWorkerPromise) return __mrzWorkerPromise;
-    await ensureExternalLibrary('Tesseract');
     __mrzWorkerPromise = (async () => {
+        await ensureExternalLibrary('Tesseract');
         const worker = await Tesseract.createWorker('eng', 1, {}, {
             load_system_dawg: '0', load_freq_dawg: '0', load_number_dawg: '0',
             load_punc_dawg: '0', load_unambig_dawg: '0', load_bigram_dawg: '0'
@@ -2088,42 +2075,40 @@ function mrzScore(p) {
 }
 function mrzParseFromData(data) {
     if (!data) return null;
-    const candidates = [];
+    const texts = data.text ? [data.text] : [];
     const rows = mrzLinesFromSymbols(data);
-    if (rows && rows.length >= 2) {
-        const rA = rows[rows.length - 2], rB = rows[rows.length - 1];
-        candidates.push(rA.fixed + '\n' + rB.raw);
-        candidates.push(rA.fixed + '\n' + rB.fixed);
-        candidates.push(rA.raw + '\n' + rB.raw);
-    } else if (rows && rows.length === 1) {
-        candidates.push(rows[0].fixed);
-        candidates.push(rows[0].raw);
-    }
-    if (data.text) candidates.push(data.text);
-    let best = null, bestScore = -1;
-    for (const txt of candidates) {
-        const parsed = parseMRZFromText(txt);
-        const sc = mrzScore(parsed);
-        if (sc > bestScore) { best = parsed; bestScore = sc; }
-    }
-    return best;
+    if (rows && rows.length >= 2) texts.push(rows[rows.length - 2].raw + '\n' + rows[rows.length - 1].raw);
+    else if (rows && rows.length === 1) texts.push(rows[0].raw);
+    return texts.map(parseMRZFromText).filter(Boolean).sort((a, b) => mrzScore(b) - mrzScore(a))[0] || null;
 }
 function mrzIsSolid(r) {
     return !!(r && r.passportNo && r.name && r.passportVerified && (r.checks || 0) >= 3
         && mrzNameLineClean(String(r.raw || '').split('\n')[0]));
 }
-async function mrzOcr(worker, canvas) {
+async function passportRecognize(worker, canvas, output) {
+    let timer;
     try {
-        const res = await worker.recognize(canvas, {}, { text: true, blocks: true });
-        return (res && res.data) || null;
-    } catch (e) { return null; }
+        return await Promise.race([
+            worker.recognize(canvas, {}, output),
+            new Promise((_, reject) => { timer = setTimeout(() => {
+                __mrzWorker = null; __mrzWorkerPromise = null;
+                Promise.resolve(worker.terminate()).catch(() => {});
+                reject(new Error('Pasaport okuma zaman aşımı. Daha net bir fotoğrafla tekrar deneyin.'));
+            }, 25000); })
+        ]);
+    } finally { clearTimeout(timer); }
+}
+async function mrzOcr(worker, canvas) {
+    const res = await passportRecognize(worker, canvas, { text: true, blocks: true });
+    return (res && res.data) || null;
 }
 async function passportVisualOcr(worker, img, note, isCancelled) {
     const found = [];
     try {
         const plans = [
             { deg: 0, width: 1900, psm: '11', enhance: false },
-            { deg: 0, width: 2600, psm: '6', enhance: true },
+            { deg: 0, width: 2400, psm: '6', enhance: true },
+            { deg: 180, width: 2100, psm: '11', enhance: false },
             { deg: 90, width: 2100, psm: '11', enhance: false },
             { deg: 270, width: 2100, psm: '11', enhance: false }
         ];
@@ -2136,16 +2121,18 @@ async function passportVisualOcr(worker, img, note, isCancelled) {
                 canvas = mrzRotatedCanvas(img, plan.deg, plan.width);
                 if (plan.enhance) canvas = mrzEnhance(canvas);
                 await worker.setParameters({
-                    tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '-/:.",
-                    tessedit_pageseg_mode: plan.psm
+                    tessedit_char_whitelist: '',
+                    tessedit_pageseg_mode: plan.psm, preserve_interword_spaces: '1'
                 });
             } catch (e) { continue; }
             let data = null;
             try {
-                const res = await worker.recognize(canvas, {}, { text: true });
+                const res = await passportRecognize(worker, canvas, { text: true, blocks: true });
                 data = res && res.data;
-            } catch (e) { data = null; }
-            const parsed = parsePassportVisualText(data && data.text);
+            } finally { if (canvas) canvas.width = canvas.height = 1; }
+            const layout = passportVisualLayout(data);
+            const parsed = parsePassportVisualText(layout.text);
+            if (parsed) parsed.nameLayout = layout.spacedInitials;
             if (parsed) found.push(parsed);
             const complete = found.filter(r => r.name && r.passportNo && r.nationality !== 'OTHER');
             if (complete.some(r => complete.filter(x => fullKey(x) === fullKey(r)).length >= 2)) break;
@@ -2159,20 +2146,15 @@ async function passportVisualOcr(worker, img, note, isCancelled) {
         } catch (e) {}
     }
     if (!found.length) return null;
-    const key = r => [nlKey(r.name), String(r.passportNo || '').replace(/[^A-Z0-9]/g, ''), r.nationality || 'OTHER'].join('|');
-    const groups = new Map();
-    found.forEach(r => { const k = key(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
-    const score = x => (x.name ? 4 : 0) + (x.passportNo ? 4 : 0) + (x.nationality !== 'OTHER' ? 2 : 0);
-    const ranked = [...groups.values()].sort((a, b) => b.length - a.length || Math.max(...b.map(score)) - Math.max(...a.map(score)));
-    const bestGroup = ranked[0];
-    const best = bestGroup.slice().sort((a, b) => score(b) - score(a))[0];
-    const sameName = found.filter(r => r.name && nlKey(r.name) === nlKey(best.name)).length;
-    return { ...best,
-        visualAgreed: bestGroup.length >= 2,
-        agreed: bestGroup.length >= 2,
-        nameAgreed: sameName >= 2,
-        readings: found.length,
-        needsReview: bestGroup.length < 2 || sameName < 2
+    const name = passportConsensus(found, 'name');
+    const number = passportConsensus(found, 'passportNo');
+    const country = passportConsensus(found, 'nationality');
+    const best = found.find(r => passportReadingKey(r.name) === passportReadingKey(name.value)) || found[0];
+    return { ...best, name: name.value, passportNo: number.value, nationality: country.value || 'OTHER',
+        visualAgreed: name.agreed && number.agreed && country.agreed,
+        nameAgreed: name.agreed, agreed: name.agreed && number.agreed,
+        conflicts: [name.conflict && 'Ad Soyad', number.conflict && 'Pasaport No', country.conflict && 'Ülke'].filter(Boolean),
+        readings: found.length, needsReview: true
     };
 }
 function mrzChooseResult(results) {
@@ -2191,11 +2173,14 @@ function mrzChooseResult(results) {
         const count = r => pool.filter(x => x.name === r.name && !!r.name).length;
         return count(b) - count(a) || mrzScore(b) - mrzScore(a);
     })[0];
-    const conflicting = checked.length && groups.size > 1;
+    const names = new Set(pool.filter(r => r.name).map(r => passportReadingKey(r.name)));
+    const countries = new Set(pool.filter(r => r.nationality && r.nationality !== 'OTHER').map(r => r.nationality));
+    const conflicting = groups.size > 1;
     return { ...best,
         passportVerified: !!best.passportVerified && !conflicting && pool.length >= 2,
         agreed: pool.length >= 2 && !conflicting,
-        nameAgreed: !!best.name && pool.filter(r => r.name === best.name).length >= 2,
+        nameAgreed: !!best.name && names.size === 1 && pool.filter(r => r.name === best.name).length >= 2,
+        conflicts: [conflicting && 'Pasaport No', names.size > 1 && 'Ad Soyad', countries.size > 1 && 'Ülke'].filter(Boolean),
         readings: results.length, distinctReadings: groups.size,
         needsReview: !best.passportVerified || !!conflicting || pool.length < 2
     };
@@ -2221,6 +2206,7 @@ async function mrzReadFromFile(file, onProgress, isCancelled = () => false) {
                 let list = [];
                 try { list = mrzDetectCandidates(c) || []; } catch (e) { list = []; }
                 list.slice(0, 2).forEach(rect => cands.push({ deg: deg, rect: rect }));
+                c.width = c.height = 1;
             }
         }
         cands.sort((a, b) => b.rect.score - a.rect.score);
@@ -2237,14 +2223,17 @@ async function mrzReadFromFile(file, onProgress, isCancelled = () => false) {
             let canvas = null;
             try { canvas = mrzBandCanvas(img, c.deg, c.rect, 1900, false); } catch (e) { continue; }
             if (!canvas) continue;
-            const data = await mrzOcr(worker, canvas);
+            const canvasW = canvas.width, canvasH = canvas.height;
+            let data;
+            try { data = await mrzOcr(worker, canvas); } finally { canvas.width = canvas.height = 1; }
             if (!data) continue;
             const r = add(mrzParseFromData(data));
             const sc = mrzScore(r);
             if (r) { sawAny = true; }
-            const loc = mrzLocateFromSymbols(data, canvas.width, canvas.height);
+            const loc = mrzLocateFromSymbols(data, canvasW, canvasH);
             scoredCands.push({ deg: c.deg, rect: c.rect, flip: false, angle: (loc && loc.angle) || 0, score: sc });
-            if (results.filter(mrzIsSolid).length >= 2) break;
+            const consensus = mrzChooseResult(results);
+            if (consensus && consensus.passportVerified && consensus.nameAgreed && !consensus.conflicts.length) break;
         }
         if (!sawAny) {
             note('Fotoğraf yönü deneniyor…');
@@ -2277,11 +2266,10 @@ async function mrzReadFromFile(file, onProgress, isCancelled = () => false) {
             }
         }
         let chosen = mrzChooseResult(results);
-        if (!chosen || !chosen.name || !chosen.passportNo || !chosen.nationality || chosen.nationality === 'OTHER') {
-            const visual = await passportVisualOcr(worker, img, note, isCancelled);
-            chosen = mergePassportReadings(chosen, visual);
-        }
-        return chosen;
+        if (isCancelled()) return null;
+        const visual = await passportVisualOcr(worker, img, note, isCancelled);
+        if (isCancelled()) return null;
+        return mergePassportReadings(chosen, visual);
     } finally {
         try { URL.revokeObjectURL(img.__url); } catch (e) {}
     }
@@ -9326,6 +9314,7 @@ function App() {
             root.style.removeProperty('--ko-keyboard-overlap');
         };
     }, []);
+    const passportBusyRef = useRef(false);
     const [passportScan, setPassportScan] = useState(null); // {kind, msg, cur, total} tarama sürerken
     const [paxBatch, setPaxBatch] = useState(null);          // okunanların onay listesi
     const [pasteBox, setPasteBox] = useState(null);           // { text, single }
@@ -10254,7 +10243,7 @@ function App() {
     };
     const setPaxField = (f, v) => setPaxModal(m => m ? ({ ...m, [f]: v }) : m);
     const ocrReady = () => {
-        if (passportScan) return false;   // zaten tarama sürüyor
+        if (passportScan || passportBusyRef.current) return false;   // zaten tarama sürüyor
         return true;
     };
     const openPassportPicker = () => {
@@ -10268,11 +10257,14 @@ function App() {
     const cancelScan = () => { scanCancelRef.current = true; };
     const batchRow = (o) => ({
         name: o.name || '', id: o.id || '', phone: o.phone || '',
-        uyruk: o.uyruk || 'TR', verified: !!o.verified, note: o.note || '', sel: true
+        uyruk: o.uyruk || 'TR', verified: !!o.verified, note: (o.conflicts || []).length ? ('Kontrol: ' + o.conflicts.join(', ')) : (o.note || ''), sel: true
     });
     const handlePassportFiles = async (files) => {
-        const list = Array.from(files || []).filter(Boolean).slice(0, 12);
-        if (!list.length) return;
+        if (passportBusyRef.current || passportScan) return;
+        const list = Array.from(files || []).filter(f => f && (/^image\//i.test(f.type || '') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name || ''))).slice(0, 12);
+        if (!list.length) { tip('Lütfen bir pasaport fotoğrafı seçin'); return; }
+        passportBusyRef.current = true;
+        try {
         scanCancelRef.current = false;
         const results = [];
         let unread = 0;
@@ -10297,6 +10289,8 @@ function App() {
                     nameAgreed: !!parsed.nameAgreed,
                     visualAgreed: !!parsed.visualAgreed,
                     visualOnly: !!parsed.visualOnly,
+                    autoSafe: !!parsed.autoSafe,
+                    conflicts: parsed.conflicts || [],
                     note: parsed.visualOnly
                         ? 'Görünen bilgi alanlarından okundu.'
                         : (parsed.nameAgreed ? 'Ara harfler çıkarıldı.' : 'MRZ alanından okundu.')
@@ -10308,18 +10302,19 @@ function App() {
         scanCancelRef.current = false;
         if (!results.length) {
             if (cancelled) { tip('Tarama durduruldu'); return; }
-            setPaxModal({ idx: -1, name: '', phone: '', id: '', uyruk: 'TR', scan: { verified: false, hadName: false, hadNo: false, failed: true } });
-            tip('Pasaport net okunamadı — bilgileri elle girebilirsiniz');
+            setPaxModal({ idx: -1, name: '', phone: '', id: '', uyruk: 'OTHER', scan: { verified: false, hadName: false, hadNo: false, failed: true } });
+            tip('Okunabilen alanlar doldurulur; daha net fotoğraf seçebilir veya elle ekleyebilirsiniz');
             return;
         }
         if (results.length === 1 && list.length === 1) {
             const r = results[0];
-            if (r.name && r.id && r.uyruk && r.uyruk !== 'OTHER' && (r.nameAgreed || r.visualAgreed)) {
+            if (!cancelled && r.autoSafe) {
                 const passengers = paxReal();
                 const idKey = String(r.id).replace(/\s+/g, '').toUpperCase();
                 const nameKey = nlKey(r.name);
-                const at = passengers.findIndex(p => String(passengerIdDisplay(p)).replace(/\s+/g, '').toUpperCase() === idKey || (nameKey && nlKey(p.name || '') === nameKey));
-                const built = { ...emptyPassenger(), name: koTitleCaseTR(r.name), phone: '', uyruk: r.uyruk, ...splitPassengerId(r.id) };
+                const at = passengers.findIndex(p => String(passengerIdDisplay(p)).replace(/\s+/g, '').toUpperCase() === idKey && p.uyruk === r.uyruk);
+                if (at < 0 && passengers.length >= 25) { tip('En fazla 25 yolcu eklenebilir'); return; }
+                const built = { ...emptyPassenger(), name: koTitleCaseTR(r.name), phone: at >= 0 ? passengers[at].phone || '' : '', uyruk: r.uyruk, ...splitPassengerId(r.id) };
                 if (at >= 0) passengers[at] = { ...passengers[at], ...built };
                 else passengers.push(built);
                 sf({ passengers: passengers, passengerCount: passengers.length });
@@ -10328,12 +10323,13 @@ function App() {
             }
             setPaxModal({
                 idx: -1, name: r.name, phone: '', id: r.id, uyruk: r.uyruk,
-                scan: { verified: r.verified, checks: r.checks, agreed: r.agreed, nameAgreed: r.nameAgreed, visualAgreed: r.visualAgreed, hadName: !!r.name, hadNo: !!r.id }
+                scan: { verified: r.verified, checks: r.checks, agreed: r.agreed, nameAgreed: r.nameAgreed, visualAgreed: r.visualAgreed, conflicts: r.conflicts, hadName: !!r.name, hadNo: !!r.id }
             });
             tip(r.verified ? 'Pasaport okundu ✓' : 'Pasaport okundu — lütfen kontrol edin');
             return;
         }
         setPaxBatch({ kind: 'passport', items: results.map(batchRow), unread: unread, cancelled: cancelled });
+        } finally { passportBusyRef.current = false; setPassportScan(null); }
     };
     const passportFilesFromItems = async items => {
         const files = [];
@@ -10447,7 +10443,10 @@ function App() {
             const key = nlKey(nameTxt);
             const idTxt = (it.id || '').trim();
             const phTxt = (it.phone || '').trim();
-            const at = key ? list.findIndex(p => nlKey(p.name || '') === key) : -1;
+            const at = isPass && idTxt
+                ? list.findIndex(p => (passengerIdDisplay(p).replace(/\s/g, '').toUpperCase() === idTxt.replace(/\s/g, '').toUpperCase() && p.uyruk === it.uyruk)
+                    || (key && nlKey(p.name || '') === key && !passengerIdDisplay(p)))
+                : (key ? list.findIndex(p => nlKey(p.name || '') === key) : -1);
             if (at >= 0) {
                 const cur = list[at];
                 const next = { ...cur };
@@ -10483,7 +10482,14 @@ function App() {
         if (!nm) { tip('Ad soyad gerekli'); return; }
         const built = { ...emptyPassenger(), name: koTitleCaseTR(nm), phone: (m.phone || '').trim(), uyruk: m.uyruk || 'TR', ...splitPassengerId((m.id || '').trim()) };
         const list = paxReal();
-        if (m.idx === -1) list.push(built); else list[m.idx] = { ...(list[m.idx] || {}), ...built };
+        const scannedAt = m.scan && m.id ? list.findIndex(p => passportReadingKey(passengerIdDisplay(p)) === passportReadingKey(m.id) && p.uyruk === m.uyruk) : -1;
+        if (m.idx === -1 && scannedAt < 0) {
+            if (list.length >= 25) { tip('En fazla 25 yolcu eklenebilir'); return; }
+            list.push(built);
+        } else {
+            const at = m.idx === -1 ? scannedAt : m.idx;
+            list[at] = { ...(list[at] || {}), ...built, phone: built.phone || (list[at] || {}).phone || '' };
+        }
         sf({ passengers: list.length ? list : [emptyPassenger()], passengerCount: list.length });
         setPaxModal(null);
     };
@@ -14686,7 +14692,9 @@ function App() {
                     React.createElement("span", { style: { fontSize: 15, flexShrink: 0 } }, paxModal.scan.failed ? '⚠️' : (paxModal.scan.verified ? '✅' : '📷')),
                     React.createElement("span", null, paxModal.scan.failed
                         ? 'Pasaport net okunamadı. Ad soyad ve pasaport no’yu elle girip kaydedin.'
-                        : (paxModal.scan.verified
+                        : (paxModal.scan.conflicts && paxModal.scan.conflicts.length
+                            ? ('Fotoğraftaki okumalar farklı: ' + paxModal.scan.conflicts.join(', ') + '. Kaydetmeden önce kontrol edin.')
+                            : paxModal.scan.verified
                             ? ('Pasaport numarası doğrulandı' + (paxModal.scan.checks >= 4 ? ' (MRZ kontrol haneleri tam)' : '') + (paxModal.scan.agreed ? ' · iki okuma aynı sonucu verdi' : '') + '. Ad soyadı kontrol edip kaydedin.')
                             : 'Pasaport okundu ama numara kesin doğrulanamadı. Ad soyad ve pasaport numarasını kontrol edip kaydedin.'))),
                 React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 10 } },
