@@ -4163,7 +4163,20 @@ const appleCalendarTitle = t => {
     return tm + ' · ' + route;
 };
 const appleCalendarDescription = t => {
-    return 'Ayrıntılar için v500 uygulamasını açın.';
+    const lines = [];
+    const vehicleName = appleCalendarVehicle(t);
+    if (vehicleName) {
+        const vehicle = VEHS.find(v => v.id === (t && t.vehicle)
+            || v.n.toLocaleLowerCase('tr-TR') === vehicleName.toLocaleLowerCase('tr-TR'));
+        lines.push((vehicle ? vehicle.ico : '🚘') + ' Araç: ' + (vehicle ? vehicle.n : vehicleName));
+    }
+    if (transferCalendarBucket(t) === 'arrival') {
+        const flight = flightCodeClean(t && t.flightCode);
+        if (flight) lines.push('🛬 Uçuş: ' + flight);
+    }
+    if (lines.length) lines.push('');
+    lines.push('Ayrıntılar için v500 uygulamasını açın.');
+    return lines.join('\n');
 };
 const buildAppleCalendarIcs = (transfers, meta) => {
     const now = new Date();
@@ -11183,11 +11196,13 @@ function App() {
     const drvMsg = (t, withMaps) => {
         withMaps = false;
         const dt = new Date(t.date).toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        const paxList = (t.passengers || []).filter(p => p && ((p.name || '').trim() || passengerIdDisplay(p)));
+        const paxList = (t.passengers || []).filter(p => p && ((p.name || '').trim() || String(p.phone || '').trim() || passengerIdDisplay(p)));
         const px = paxList.map((p, i) => {
             let line = (i + 1) + '. ' + ((p.name || '').trim() || 'Misafir');
             const id = p.pasaport || p.tc || p.idNo || '';
             if (id) line += '  —  Pasaport: ' + id;
+            const phone = String(p.phone || '').trim();
+            if (phone) line += '\n   📞 Telefon: ' + koPhonePretty(phone);
             return line;
         }).join('\n');
         const taskType = ((TIPLER.find(x => x.id === t.transferType) || {}).n || 'Transfer').toLocaleUpperCase('tr-TR');
