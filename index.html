@@ -219,12 +219,17 @@ button,.lg-choice,.date-hdr,.tk-cell{transition:transform .17s cubic-bezier(.2,.
 html .app-shell .lg-home{display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;width:100%!important;max-width:none!important}
 html .app-shell .lg-home :where(div,button,span){box-sizing:border-box}
 html .app-shell .lg-home .ko-home-fixed{position:sticky!important;top:0!important;z-index:24!important;min-width:0!important;width:100%!important;gap:0!important;padding:0!important;margin:0!important;background:var(--bg)!important;box-shadow:none!important;isolation:isolate}
-html .app-shell .lg-home .ko-home-fixed .ko-navy-hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:14px 24px!important;min-height:0!important;width:100%!important;margin:0!important;padding:20px!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.14)!important;background:var(--ko-v26-hero)!important;box-shadow:0 5px 18px -16px rgba(8,47,51,.3)!important;overflow:hidden!important}
+html .app-shell .lg-home .ko-home-fixed .ko-navy-hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:12px 20px!important;min-height:0!important;width:100%!important;margin:0!important;padding:17px 18px!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.14)!important;background:var(--ko-v26-hero)!important;box-shadow:0 5px 18px -16px rgba(8,47,51,.3)!important;overflow:hidden!important}
 html .app-shell .lg-home .ko-navy-hero::before,html .app-shell .lg-home .ko-navy-hero::after,html .app-shell .lg-home .lg-period-row::before,html .app-shell .lg-home .lg-period-row::after{content:none!important;display:none!important}
-html .app-shell .lg-home .ko-hero-head{grid-column:1;grid-row:1;min-width:0!important;gap:14px!important;align-items:start!important}
+html .app-shell .view-home .lg-home .ko-home-fixed .ko-navy-hero>.ko-hero-head{grid-column:1;grid-row:1;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;gap:8px!important}
+html .app-shell .lg-home .ko-hero-identity{display:flex;flex-direction:column;gap:4px;min-width:0}
+html .app-shell .lg-home .ko-hero-date{font-size:11px;line-height:1.35;color:#C9DAD7;-webkit-text-fill-color:#C9DAD7;font-weight:400}
+html .app-shell .lg-home .ko-hero-status-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+html .app-shell .lg-home .ko-hero-sync{min-height:25px;padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.045);color:#DDEBE4;-webkit-text-fill-color:#DDEBE4;font-size:10px;font-weight:400;line-height:1.3;cursor:pointer}
+html .app-shell .lg-home .ko-hero-tools{display:flex;align-items:center;gap:5px}
 html .app-shell .lg-home .ko-brand-serif{font-size:25px!important;line-height:1.2!important;font-weight:400!important;letter-spacing:.01em!important;text-shadow:none!important}
-html .app-shell .lg-home .ko-hero-btn{height:38px!important;min-height:38px!important;width:38px!important;min-width:38px!important;border-radius:12px!important;box-shadow:none!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.2)!important}
-html .app-shell .lg-home .ko-hero-rates{grid-column:2;grid-row:1;align-self:end;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:330px!important;max-width:100%!important;gap:8px!important;margin:0!important}
+html .app-shell .lg-home .ko-hero-btn{display:grid!important;place-items:center!important;padding:0!important;height:27px!important;min-height:27px!important;width:29px!important;min-width:29px!important;border-radius:8px!important;line-height:1!important;font-size:14px!important;box-shadow:none!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.2)!important}
+html .app-shell .lg-home .ko-hero-rates{grid-column:2;grid-row:1;align-self:start;justify-self:end;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:330px!important;max-width:100%!important;gap:8px!important;margin:0!important}
 html .app-shell .lg-home .ko-hero-rate{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;min-height:32px!important;padding:6px 8px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:10px!important;box-shadow:none!important}
 html .app-shell .lg-home .ko-hero-rate span:first-child{font-size:10px!important;font-weight:450!important;line-height:1.3!important;letter-spacing:.3px!important;color:#D8E5DD!important;-webkit-text-fill-color:#D8E5DD!important;white-space:nowrap!important}
 html .app-shell .lg-home .ko-hero-rate span:last-child{font-size:12px!important;font-weight:450!important;line-height:1.3!important;letter-spacing:0!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;font-variant-numeric:tabular-nums;white-space:nowrap!important}
@@ -240,43 +245,29 @@ html .app-shell .lg-home .ko-home-scroll{position:relative!important;z-index:1!i
 html .app-shell .lg-home .lg-today-title-row{margin:0!important;padding:18px 1px 14px!important;gap:12px!important}
 html .app-shell .lg-home .ko-home-day-title{font-size:16px!important;font-weight:500!important;line-height:1.3!important;letter-spacing:-.15px!important;white-space:normal!important;text-align:center;overflow:visible!important;text-overflow:clip!important}
 html .app-shell .lg-home .ko-home-day-count{width:auto!important;min-width:25px!important;height:25px!important;padding:0 6px!important;font-size:12px!important;font-weight:500!important;background:#DDEBE6!important;color:#255D50!important;-webkit-text-fill-color:#255D50!important;border-radius:9px!important;box-shadow:none!important}
-html .app-shell .lg-home .lg-home-transfer-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
-html .app-shell .lg-home .ko-htx-card{min-width:0!important;margin:0!important;padding:13px 14px!important;background:#FFFFFF!important;border-top:1px solid #E0E8E5!important;border-right:1px solid #E0E8E5!important;border-bottom:1px solid #E0E8E5!important;border-left-width:3px!important;border-radius:17px!important;box-shadow:0 3px 9px -7px rgba(20,51,43,.2)!important;overflow:hidden!important;contain:none!important}
-html .app-shell .lg-home .ko-htx-grid{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;align-items:start!important;gap:10px 12px!important}
-html .app-shell .lg-home .ko-htx-time{grid-column:1;grid-row:1 / 3;align-self:start;min-width:0!important;width:46px!important;padding:9px 4px!important;gap:5px!important;border-radius:12px!important}
-html .app-shell .lg-home .ko-htx-time>span:first-child{font-size:13px!important;font-weight:500!important;line-height:1.2!important}
-html .app-shell .lg-home .ko-htx-mid{grid-column:2;grid-row:1;min-width:0!important;gap:4px!important}
-html .app-shell .lg-home .ko-htx-route{font-size:14px!important;font-weight:500!important;line-height:1.4!important;letter-spacing:-.1px!important;color:#233A34!important;-webkit-text-fill-color:#233A34!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
-html .app-shell .lg-home .ko-htx-meta{font-size:12px!important;line-height:1.4!important;font-weight:400!important;color:#687871!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
-html .app-shell .lg-home .ko-htx-meta>span:first-child{font-weight:450!important;color:#53675E!important}
-html .app-shell .lg-home .ko-htx-meta2{font-size:11px!important;font-weight:400!important;line-height:1.4!important;gap:3px 10px!important;color:#708179!important;margin-top:1px!important}
-html .app-shell .lg-home .ko-htx-money{grid-column:2;grid-row:2;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px 12px!important;flex-wrap:wrap!important;min-width:0!important;max-width:none!important;padding:0!important;align-self:center}
-html .app-shell .lg-home .ko-htx-money>div{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;text-align:left!important;min-width:0}
-html .app-shell .lg-home .ko-htx-amt{font-size:14px!important;line-height:1.35!important;font-weight:500!important;letter-spacing:-.1px!important;color:#2B453B!important;-webkit-text-fill-color:#2B453B!important;white-space:normal!important;overflow-wrap:anywhere}
-html .app-shell .lg-home .ko-htx-who{font-size:9px!important;line-height:1.3!important;font-weight:400!important;letter-spacing:.2px!important;margin:0!important;color:#7C8C84!important}
-html .app-shell .lg-home .ko-htx-status{min-height:26px!important;padding:4px 8px!important;border-radius:9px!important;font-size:10px!important;font-weight:450!important;line-height:1.3!important;letter-spacing:0!important;white-space:normal!important}
-html .app-shell .lg-home .ko-htx-agency{grid-column:1 / -1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:9px 14px!important;min-width:0!important;margin:1px 0 0!important;padding:10px 0 0!important;border-top:1px solid #ECF0ED!important}
-html .app-shell .lg-home .ko-htx-party{display:flex;flex-direction:column;align-items:start;gap:3px;min-width:0}
-html .app-shell .lg-home .ko-htx-party-label{font-size:9px;line-height:1.3;font-weight:400;letter-spacing:.25px;color:#8B9992;text-transform:uppercase}
-html .app-shell .lg-home .ko-htx-agency-val{max-width:none!important;font-size:11px!important;line-height:1.35!important;font-weight:450!important;color:#50655A!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
-html .app-shell .lg-home .ko-htx-group-hd{grid-column:1 / -1;min-height:26px!important;gap:7px!important;margin:6px 0 0!important;padding:3px 2px!important;background:transparent!important;border:0!important;border-radius:0!important}
-html .app-shell .lg-home .ko-htx-group-hd:not(:first-child){margin-top:12px!important;padding-top:4px!important;border:0!important}
-html .app-shell .lg-home .ko-htx-group-hd>span:nth-child(2){font-size:10px!important;font-weight:450!important;letter-spacing:.7px!important;color:#708077!important}
-html .app-shell .lg-home .ko-htx-group-hd>span:last-child{font-size:10px!important;font-weight:500!important}
-@media(min-width:1100px){html .app-shell .lg-home .lg-home-transfer-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:850px){html .app-shell .lg-home .ko-home-fixed .ko-navy-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}html .app-shell .lg-home .ko-hero-rates{grid-column:1;grid-row:2;width:100%!important}html .app-shell .lg-home .ko-home-fixed .lg-period-row{grid-row:3}}
+@media(max-width:850px){
+ html .app-shell .lg-home .ko-home-fixed .ko-navy-hero{grid-template-columns:minmax(0,1fr) 106px!important;gap:12px 14px!important}
+ html .app-shell .lg-home .ko-hero-rates{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr)!important;width:106px!important;gap:5px!important}
+ html .app-shell .lg-home .ko-hero-rate{min-height:26px!important;padding:4px 7px!important;justify-content:space-between!important}
+ html .app-shell .lg-home .ko-home-fixed .lg-period-row{grid-row:2}
+}
 @media(max-width:700px){
   html .app-shell main.main-cont.view-home{top:0!important;padding:0 0 90px!important;scroll-padding-bottom:90px!important}
-  html .app-shell .lg-home .ko-home-fixed .ko-navy-hero{padding:calc(var(--sa-t) + 13px) max(16px,var(--sa-r)) 16px max(16px,var(--sa-l))!important;border-radius:0 0 22px 22px!important;border-top:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important}
-  html .app-shell .lg-home .ko-brand-serif{font-size:24px!important}
+  html .app-shell .lg-home .ko-home-fixed .ko-navy-hero{padding:calc(var(--sa-t) + 12px) max(15px,var(--sa-r)) 14px max(15px,var(--sa-l))!important;border-radius:0 0 22px 22px!important;border-top:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important}
+  html .app-shell .lg-home .ko-brand-serif{font-size:23px!important}
   html .app-shell .lg-home .ko-home-scroll{padding:0 12px 20px!important}
   html .app-shell .lg-home .ko-hero-head{gap:10px!important}
   html .app-shell .lg-home .ko-home-fixed .lg-period-card{padding:10px!important}
   html .app-shell .lg-home .ko-home-fixed .lg-period-value{font-size:19px!important}
 }
-@media(max-width:370px){html .app-shell .lg-home .ko-home-fixed .lg-period-card{padding:8px!important}html .app-shell .lg-home .ko-home-fixed .lg-period-value{font-size:17px!important}html .app-shell .lg-home .ko-htx-grid{grid-template-columns:40px minmax(0,1fr)!important;column-gap:9px!important}html .app-shell .lg-home .ko-htx-time{width:40px!important}}
 @media(hover:hover){html .app-shell .lg-home .lg-period-card:hover{background:rgba(255,255,255,.18)!important}}
 @media(prefers-reduced-motion:reduce){html .app-shell .lg-home .lg-period-card{transition:none!important}}
+html .app-shell .lg-home .lg-home-transfer-list{display:flex!important;flex-direction:column!important;gap:9px!important}
+@media(min-width:851px){
+ html .app-shell .lg-home .ko-home-fixed .ko-navy-hero{position:relative!important}
+ html .app-shell .lg-home .ko-hero-tools{position:absolute!important;top:17px!important;right:18px!important;display:flex!important;gap:6px!important}
+ html .app-shell .lg-home .ko-hero-rates{margin-top:40px!important}
+}
 </style>
 <style id="ko-installed-layout-repair">
 html:has(#ko-app-splash:not(.is-hidden)),html:has(#ko-app-splash:not(.is-hidden)) body{background:#123D4A!important}
@@ -13192,9 +13183,11 @@ function App() {
                                 if (altText) parts.push(['Alt Acenta', altText]);
                                 if (!parts.length) return null;
                                 return React.createElement("div", { className: "ko-htx-agency", style: { gridColumn: '1 / -1', marginTop: 3, paddingTop: 8, borderTop: '1px solid rgba(46,58,78,.08)', display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap', minWidth: 0, fontSize: 9.5, lineHeight: 1.25 } },
-                                    parts.map((pr, i) => React.createElement("div", { key: 'ag' + i, className: "ko-htx-party" },
-                                        React.createElement("span", { className: "ko-htx-party-label" }, pr[0]),
-                                        React.createElement("span", { className: "ko-htx-agency-val" }, pr[1]))));
+                                    parts.map((pr, i) => React.createElement(React.Fragment, { key: 'ag' + i },
+                                        i > 0 && React.createElement("span", { style: { color: 'var(--p-ink-5)', fontWeight: 400 } }, '·'),
+                                        React.createElement("span", { style: { display: 'inline-flex', alignItems: 'baseline', gap: 4, minWidth: 0 } },
+                                            React.createElement("span", { style: { fontSize: 8, fontWeight: 600, letterSpacing: .4, textTransform: 'uppercase', color: 'var(--p-ink-4)', flexShrink: 0 } }, (pr[0] || '').toLocaleUpperCase('tr-TR')),
+                                            React.createElement("span", { className: "ko-htx-agency-val", style: { fontWeight: 500, color: 'var(--p-ink-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 132 } }, pr[1])))));
                             })()
                         )
                     );
@@ -13319,21 +13312,20 @@ function App() {
                 return React.createElement("div", { className: "lg-home" },
                     React.createElement("div", { className: "ko-home-fixed" },
                     React.createElement("div", { className: "lg-glass-card lg-greeting-card ko-navy-hero", style: { flexDirection: 'column', alignItems: 'stretch', gap: 0, padding: '15px 15px 13px', borderRadius: 22, position: 'relative', overflow: 'hidden' } },
-                        React.createElement("div", { className: "ko-hero-head", style: { width: '100%', display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', alignItems: 'start', gap: 12 } },
-                            React.createElement("div", { style: { minWidth: 0, paddingTop: 1 } },
-                                React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 7 } },
-                                    React.createElement("span", { className: "ko-brand-serif" }, "\u00D6lmez Transfer")),
-                                React.createElement("div", { style: { fontSize: 11, color: 'rgba(255,255,255,.76)', WebkitTextFillColor: 'rgba(255,255,255,.76)', marginTop: 4, lineHeight: 1.25 } }, todayFmt),
+                        React.createElement("div", { className: "ko-hero-head" },
+                            React.createElement("div", { className: "ko-hero-identity" },
+                                React.createElement("span", { className: "ko-brand-serif" }, "Ölmez Transfer"),
+                                React.createElement("div", { className: "ko-hero-date" }, todayFmt)),
+                            React.createElement("div", { className: "ko-hero-status-line" },
                                 React.createElement("button", {
-                                    type: "button",
+                                    type: "button", className: "ko-hero-sync",
                                     onClick: () => { if(cloudReconnectRef.current) cloudReconnectRef.current(); },
-                                    title: syncMessage || syncUi.text,
-                                    style: { display: 'inline-flex', alignItems: 'center', marginTop: 8, minHeight: 25, padding: '5px 9px', borderRadius: 999, border: '1px solid rgba(255,255,255,.34)', background: 'rgba(255,255,255,.13)', color: 'var(--p-white)', WebkitTextFillColor: 'var(--p-white)', fontSize: 10.5, fontWeight: 520, letterSpacing: .1, cursor: 'pointer' }
-                                }, syncUi.text)
-                            ),
-                            React.createElement("div", { style: { display: 'flex', gap: 6, flexShrink: 0, alignItems: 'center' } },
-                                React.createElement("button", { className: "lg-backup-btn ko-hero-btn", onClick: () => setBkpM(true), title: "Yedekleme", "aria-label": "Yedekleme", style: { width: 36, height: 36, minHeight: 36, padding: 0, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 } }, "⇩"),
-                                React.createElement("button", { className: "lg-refresh-btn ko-hero-btn", onClick: refreshRates, title: "Kurları yenile", "aria-label": "Kurları yenile", style: { width: 36, height: 36, minHeight: 36, padding: 0, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 } }, "↻")
+                                    title: syncMessage || syncUi.text
+                                }, syncUi.text),
+                                React.createElement("div", { className: "ko-hero-tools" },
+                                    React.createElement("button", { type: "button", className: "lg-backup-btn ko-hero-btn", onClick: () => setBkpM(true), title: "Yedekleme", "aria-label": "Yedekleme" }, "⇩"),
+                                    React.createElement("button", { type: "button", className: "lg-refresh-btn ko-hero-btn", onClick: refreshRates, title: "Kurları yenile", "aria-label": "Kurları yenile" }, "↻")
+                                )
                             )
                         ),
                         React.createElement("div", { className: "ko-hero-rates", style: { width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 6, marginTop: 11 } },
