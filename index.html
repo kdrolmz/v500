@@ -152,6 +152,27 @@ button,.lg-choice,.date-hdr,.tk-cell{transition:transform .17s cubic-bezier(.2,.
 .lg-home .lg-greeting-card{position:relative!important;top:auto!important;z-index:1!important}
 .ko-audit-collapsible>summary::-webkit-details-marker{display:none!important}.ko-audit-collapsible>summary::marker{content:""!important}.ko-audit-collapsible[open]>summary{border-bottom:1px solid rgba(30,74,73,.08)!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* Takvimler ve yüzeyler: ortak araç takvimi ölçüleri. */
+html .app-shell .ko-shared-calendar{--ko-cal-height:58px;--ko-cal-radius:12px;--ko-cal-pad:6px 2px 5px;--ko-cal-rows:15px 12px 11px;--ko-cal-gap:1px;--ko-cal-num:10.9px;--ko-cal-count:7.3px;--ko-cal-net:7.1px;background:#F5F8F6!important;border-radius:17px!important;padding:10px!important;box-shadow:0 2px 9px -7px rgba(19,57,43,.16)!important}
+html .app-shell .ko-shared-calendar .ko-arac-month-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;min-width:0}
+html .app-shell .ko-shared-calendar .ko-cal-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;margin:0 0 6px!important;padding:0!important;border:0!important}
+html .app-shell .ko-shared-calendar .ko-cal-weekdays>div{text-align:center!important;font-size:10px!important;font-weight:450!important;line-height:1.4!important;color:#72837B!important}
+html .app-shell .ko-shared-calendar .ko-arac-day{min-width:0!important;min-height:var(--ko-cal-height)!important;height:auto!important;aspect-ratio:auto!important;border-radius:var(--ko-cal-radius)!important;padding:var(--ko-cal-pad)!important;display:grid!important;grid-template-rows:var(--ko-cal-rows)!important;gap:var(--ko-cal-gap)!important;align-content:start!important;justify-items:center!important;text-align:center!important;transition:border-color .15s ease,background-color .15s ease!important}
+html .app-shell .ko-shared-calendar .ko-arac-cal-blank{min-height:var(--ko-cal-height)!important;border:0!important;background:transparent!important;pointer-events:none!important}
+html .app-shell .ko-shared-calendar .ko-arac-day-num{font-size:var(--ko-cal-num)!important;line-height:1.15!important;font-weight:450!important}
+html .app-shell .ko-shared-calendar .ko-arac-day-count{font-size:var(--ko-cal-count)!important;line-height:1.15!important;font-weight:400!important;background:transparent!important;padding:0!important;white-space:normal!important;overflow:visible!important}
+html .app-shell .ko-shared-calendar .ko-arac-day-net{font-size:var(--ko-cal-net)!important;line-height:1.2!important;font-weight:450!important;font-variant-numeric:tabular-nums;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere}
+html .app-shell .ko-shared-calendar .ko-arac-day-meta{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;min-width:0;width:100%}
+html .app-shell .ko-shared-calendar .ko-arac-day.is-selected{background:var(--ko-v26-hero-soft)!important;border-color:#C9AC65!important;box-shadow:0 0 0 1px #D3B671!important}
+html .app-shell main :is(.card,.tcard,.ko-account-firm-card,.ko-account-sheet-section,.ko-transfer-edit-sheet,.ko-debt-card,.ko-contact-card,.ko-system-health-card,.ko-arac-job-card,.ko-arac-day-panel,.tk-card,.tk-panel):not(.ko-navy-hero):not(.lg-greeting-card):not(.is-selected):not(.is-active){background:#FFFFFF!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 2px 8px -6px rgba(24,54,42,.16)!important}
+html .app-shell main :is(.ko-contact-card,.ko-debt-card,.ko-arac-job-card,.ko-system-health-card){border-radius:15px!important}
+html .app-shell main :is(.inp,input.inp,select.inp,textarea.inp){box-sizing:border-box!important;max-width:100%!important;min-width:0!important;box-shadow:none!important;background:#FFFFFF!important;border-color:#D7E1DB!important;color:#30473B!important;-webkit-text-fill-color:#30473B!important;line-height:1.35!important}
+html .app-shell main :is(.inp,input.inp,select.inp,textarea.inp):focus{outline:2px solid rgba(41,109,87,.16)!important;outline-offset:1px!important;border-color:#729F8B!important}
+html .app-shell main button:focus-visible{outline:2px solid #7BA68F;outline-offset:2px}
+html .app-shell main :is(.ko-contact-card,.ko-account-firm-card,.ko-arac-job-card,.ko-debt-card){min-width:0!important}
+@media(min-width:701px){html .app-shell .ko-shared-calendar{--ko-cal-height:90px;--ko-cal-radius:17px;--ko-cal-pad:10px 8px 8px;--ko-cal-rows:23px 17px 16px;--ko-cal-gap:5px;--ko-cal-num:13.8px;--ko-cal-count:10px;--ko-cal-net:9.8px}}
+@media(prefers-reduced-motion:reduce){html .app-shell .ko-shared-calendar .ko-arac-day{transition:none!important}}
 </style>
 <style id="ko-installed-safe-area">
 :root{--sa-l:env(safe-area-inset-left,0px);--sa-r:env(safe-area-inset-right,0px)}
@@ -5896,15 +5917,15 @@ function AracCalendarTab({ tip, aracK, setAracK, onDeleteTransfer }) {
                 React.createElement("input", { type: "month", value: monthKey, onChange: e => selectMonth(e.target.value || todayKey.slice(0, 7)), className: "inp", style: { height: 38, padding: '6px 10px', fontWeight: 450, color: NAV } }),
                 React.createElement("button", { type: "button", onClick: () => shiftMonth(1), title: "Sonraki ay", style: { height: 38, borderRadius: 11, border: '1px solid ' + BOR, background: 'var(--p-white)', color: NAV, fontWeight: 470, cursor: 'pointer' } }, "›"),
                 React.createElement("button", { type: "button", onClick: () => { setMonthKey(todayKey.slice(0, 7)); setSelectedDay(todayKey); }, style: { height: 38, borderRadius: 11, border: '1px solid rgba(46,62,102,.34)', background: 'var(--p-tint)', color: 'var(--p-brand)', fontWeight: 470, cursor: 'pointer' } }, "Bugün"))),
-        React.createElement("div", { className: "card ko-real-cal-card", style: { padding: 10, border: '1px solid rgba(60,60,67,.16)' } },
-            React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 5, marginBottom: 6 } }, weekdayLabels.map(w => React.createElement("div", { key: w, style: { textAlign: 'center', fontSize: 10.5, fontWeight: 450, color: SB } }, w))),
+        React.createElement("div", { className: "card ko-real-cal-card ko-shared-calendar", style: { padding: 10, border: '1px solid rgba(60,60,67,.16)' } },
+            React.createElement("div", { className: "ko-cal-weekdays", style: { display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 5, marginBottom: 6 } }, weekdayLabels.map(w => React.createElement("div", { key: w, style: { textAlign: 'center', fontSize: 10.5, fontWeight: 450, color: SB } }, w))),
             React.createElement("div", { className: "ko-arac-month-grid", style: { display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 5 } }, calendarDays.map(d => {
                 if (d.blank)
-                    return React.createElement("div", { key: d.key, "aria-hidden": "true", style: { minHeight: 50 } });
+                    return React.createElement("div", { key: d.key, "aria-hidden": "true", className: "ko-arac-cal-blank", style: { minHeight: 50 } });
                 const active = d.key === selectedDay;
                 const isToday = d.key === todayKey;
                 const hasWork = d.count > 0 || d.gider > 0;
-                return React.createElement("button", { key: d.key, type: "button", className: "ko-arac-day" + (active ? " is-selected" : "") + (hasWork ? " has-work" : "") + (isToday ? " is-today" : ""), onClick: () => { setSelectedDay(d.key); setShowTripForm(false); setExpenseOpen(false); }, style: { minHeight: 50, borderRadius: 12, border: '1px solid ' + (active ? 'var(--p-brand)' : hasWork ? 'rgba(60,60,67,.25)' : BOR), background: active ? 'var(--p-tint)' : hasWork ? 'var(--p-tint-3)' : 'var(--p-white)', color: TX, padding: 5, cursor: 'pointer', display: 'grid', gridTemplateRows: 'auto 1fr', alignItems: 'start', justifyContent: 'stretch', gap: 4, boxShadow: 'none', opacity: 1 } },
+                return React.createElement("button", { key: d.key, type: "button", "aria-pressed": active, className: "ko-arac-day" + (active ? " is-selected" : "") + (hasWork ? " has-work" : "") + (isToday ? " is-today" : ""), onClick: () => { setSelectedDay(d.key); setShowTripForm(false); setExpenseOpen(false); }, style: { minHeight: 50, borderRadius: 12, border: '1px solid ' + (active ? 'var(--p-brand)' : hasWork ? 'rgba(60,60,67,.25)' : BOR), background: active ? 'var(--p-tint)' : hasWork ? 'var(--p-tint-3)' : 'var(--p-white)', color: TX, padding: 5, cursor: 'pointer', display: 'grid', gridTemplateRows: 'auto 1fr', alignItems: 'start', justifyContent: 'stretch', gap: 4, boxShadow: 'none', opacity: 1 } },
                     React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 3 } },
                         React.createElement("span", { className: "ko-arac-day-num", style: { fontSize: 13, fontWeight: 450, color: TX, WebkitTextFillColor: TX } }, d.no),
                         false),
@@ -12432,7 +12453,7 @@ function App() {
         };
         const isCurrentMonth = monthKey === todayMonthKey;
         const weekNames = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
-        const dateRangeSection = React.createElement("div", { className: "lg-month-cal-card ko-real-cal-card" },
+        const dateRangeSection = React.createElement("div", { className: "lg-month-cal-card ko-real-cal-card ko-shared-calendar" },
             React.createElement("div", { className: "lg-month-cal-head" },
                 React.createElement("button", { className: "lg-month-nav", onClick: () => shiftMonth(-1), title: "Önceki ay" }, '‹'),
                 React.createElement("div", { className: "lg-month-title-wrap" },
@@ -12440,11 +12461,11 @@ function App() {
                     React.createElement("div", { className: "lg-month-title-sub" }, monthRows.length + ' transfer · ' + (monthProfit >= 0 ? '+' : '') + monthProfit.toLocaleString('tr-TR') + '₺')),
                 React.createElement("button", { className: "lg-month-nav", onClick: () => shiftMonth(1), title: "Sonraki ay" }, '›')),
             !isCurrentMonth && React.createElement("button", { className: "lg-month-today-btn", onClick: goToday }, 'Bugüne dön'),
-            React.createElement("div", { className: "lg-month-weekdays" }, weekNames.map(w => React.createElement("div", { key: w }, w))),
-            React.createElement("div", { className: "lg-month-grid" },
+            React.createElement("div", { className: "ko-cal-weekdays" }, weekNames.map(w => React.createElement("div", { key: w }, w))),
+            React.createElement("div", { className: "ko-arac-month-grid" },
                 monthCalendarDays.map((rd, idx) => {
                     if (!rd)
-                        return React.createElement("div", { key: 'blank-' + idx, "aria-hidden": "true", className: "lg-month-day", style: { visibility: 'hidden', pointerEvents: 'none', background: 'transparent', border: '0', boxShadow: 'none' } });
+                        return React.createElement("div", { key: 'blank-' + idx, "aria-hidden": "true", className: "ko-arac-cal-blank", style: { visibility: 'hidden', pointerEvents: 'none', background: 'transparent', border: '0', boxShadow: 'none' } });
                     const dk = fmtDateKey(rd);
                     const isToday = dk === todayKey;
                     const isSelected = dk === activeDayKey;
@@ -12455,16 +12476,16 @@ function App() {
                     const dayHasOlmezNet = dayTransfers.some(hasOlmezDisplayNet);
                     return React.createElement("button", {
                         key: dk,
-                        className: 'lg-month-day' + (isToday ? ' is-today' : '') + (isSelected ? ' is-selected ko-selected-gold' : '') + (cnt > 0 ? ' has-work' : ''),
+                        type: 'button', 'aria-pressed': isSelected, className: 'ko-arac-day' + (isToday ? ' is-today' : '') + (isSelected ? ' is-selected' : '') + (cnt > 0 ? ' has-work' : ''),
                         onClick: () => selectMonthDay(dk),
                         title: (cnt + ' transfer · ' + doneCnt + ' tamam')
                     },
                         React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 } },
-                            React.createElement("span", { className: "lg-month-day-num" }, rd.getDate()),
+                            React.createElement("span", { className: "ko-arac-day-num" }, rd.getDate()),
                             false),
                         React.createElement("div", { className: "ko-arac-day-meta" },
-                            React.createElement("span", { className: "lg-month-day-count" }, cnt > 0 ? cnt + ' transfer' : ''),
-                            cnt > 0 && dayHasOlmezNet && React.createElement("span", { className: "lg-month-day-net" + (dayProfit < 0 ? " is-neg" : "") }, (dayProfit >= 0 ? '+' : '') + dayProfit.toLocaleString('tr-TR') + '\u2009₺')));
+                            React.createElement("span", { className: "ko-arac-day-count" }, cnt > 0 ? cnt + ' transfer' : ''),
+                            cnt > 0 && dayHasOlmezNet && React.createElement("span", { className: "ko-arac-day-net" + (dayProfit < 0 ? " is-neg" : "") }, (dayProfit >= 0 ? '+' : '') + dayProfit.toLocaleString('tr-TR') + '\u2009₺')));
                 })),
             React.createElement("div", { className: 'ko-selected-date-only' }, rangeLabel),
             daySummaryTypes.length > 0 && React.createElement("div", { className: 'ko-day-type-summary', role: 'list', 'aria-label': 'Seçili gün transfer türleri' },
