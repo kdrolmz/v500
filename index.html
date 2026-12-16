@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="v500-release" content="2026-12-16-installed-visible-dock">
+<meta name="v500-release" content="2026-12-16-safe-navigation">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -356,14 +356,20 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
 }
 .ko-detail-close{flex:0 0 40px!important;min-width:40px!important;width:40px!important;height:40px!important;min-height:40px!important;display:grid!important;place-items:center!important;color:#17464A!important;-webkit-text-fill-color:#17464A!important;background:#FFF!important;border:1px solid #BCD0CB!important;border-radius:50%!important;font-size:22px!important;line-height:1!important;opacity:1!important;visibility:visible!important}
 
-/* Ana ekrana kurulmuş iPhone: alt bar doğrudan görünür ekranın altına bağlı. */
+/* Kurulu iPhone alt gezintisi: tek güvenli alan, tam görünen dokunma yüzeyleri. */
 @media(max-width:700px){
- html[data-ko-installed="1"]{--ko-dock-inset:8px}
- html[data-ko-installed="1"],html[data-ko-installed="1"] body,html[data-ko-installed="1"] #root,html[data-ko-installed="1"] .app-shell{height:var(--ko-installed-visible-height,100dvh)!important;max-height:var(--ko-installed-visible-height,100dvh)!important;min-height:0!important}
- html[data-ko-installed="1"] .app-shell .tabbar{position:fixed!important;inset:auto 0 0!important;bottom:var(--ko-installed-dock-bottom,0px)!important;top:var(--ko-installed-dock-top,auto)!important;left:0!important;right:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:4px 0 var(--ko-dock-inset)!important;transform:none!important;translate:none!important;contain:none!important;overflow:visible!important;background:#FFFFFF!important;border-radius:20px 20px 0 0!important}
- html[data-ko-installed="1"] .app-shell .tabbar .tabbar-inner{box-sizing:border-box!important;height:60px!important;min-height:60px!important;max-height:60px!important;margin:0 auto!important;padding:4px 8px!important;align-items:center!important;background:transparent!important}
- html[data-ko-installed="1"] .app-shell .tabbar .tab{min-height:48px!important;height:52px!important;margin:0!important}
- html[data-ko-installed="1"] .app-shell main.main-cont{padding-bottom:calc(76px + var(--ko-dock-inset))!important;scroll-padding-bottom:calc(76px + var(--ko-dock-inset))!important}
+ html[data-ko-installed="1"]{--ko-dock-safe:max(10px,env(safe-area-inset-bottom,0px));--ko-dock-content:64px}
+ html[data-ko-installed="1"] .app-shell{height:100dvh!important;max-height:100dvh!important;min-height:0!important}
+ html[data-ko-installed="1"] .app-shell .tabbar{position:fixed!important;inset:auto 0 0!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:4px 0 var(--ko-dock-safe)!important;transform:none!important;translate:none!important;contain:none!important;overflow:visible!important;background:#FFFFFF!important;border:0!important;border-top:1px solid #E1E9E5!important;border-radius:20px 20px 0 0!important;box-shadow:0 -4px 16px -12px rgba(22,52,42,.2)!important}
+ html[data-ko-installed="1"] .app-shell .tabbar .tabbar-inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;box-sizing:border-box!important;height:60px!important;min-height:60px!important;max-height:60px!important;width:100%!important;max-width:none!important;margin:0!important;padding:5px 8px!important;gap:5px!important;align-items:center!important;background:transparent!important;overflow:visible!important}
+ html[data-ko-installed="1"] .app-shell .tabbar .tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;min-height:48px!important;height:50px!important;margin:0!important;padding:5px 2px!important;border-radius:12px!important;overflow:visible!important;transform:none!important;touch-action:manipulation}
+ html[data-ko-installed="1"] .app-shell .tabbar .tab.is-active{background:#EDF5F0!important;border:1px solid #D7E5DC!important;box-shadow:none!important}
+ html[data-ko-installed="1"] .app-shell .tabbar .tab-icon{display:grid!important;place-items:center!important;width:21px!important;height:21px!important;min-height:21px!important;line-height:1!important;overflow:visible!important}
+ html[data-ko-installed="1"] .app-shell .tabbar .tab-icon svg{width:21px!important;height:21px!important}
+ html[data-ko-installed="1"] .app-shell .tabbar .tab-label{display:block!important;font-size:10px!important;font-weight:450!important;line-height:1.2!important;white-space:nowrap!important;overflow:visible!important;opacity:1!important}
+ html[data-ko-installed="1"] .app-shell .tabbar .tab-fab{align-self:center!important;justify-self:center!important;box-sizing:border-box!important;width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;margin:0!important;padding:0!important;transform:none!important;translate:none!important;border-radius:50%!important;border:1px solid #C9B783!important;background:#10353F!important;color:#FFFFFF!important;box-shadow:0 3px 8px -5px rgba(16,53,63,.5)!important;overflow:visible!important;font-size:29px!important;line-height:1!important}
+ html[data-ko-installed="1"] .app-shell .tabbar .tab-fab:active{transform:scale(.97)!important}
+ html[data-ko-installed="1"] .app-shell main.main-cont{padding-bottom:calc(var(--ko-dock-content) + var(--ko-dock-safe) + 12px)!important;scroll-padding-bottom:calc(var(--ko-dock-content) + var(--ko-dock-safe) + 12px)!important}
 }
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="./olmez-transfer-icon-192.png?v=20261105">
@@ -15136,52 +15142,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 
 
 
-<script id="ko-installed-visible-dock">
-(function () {
-  const root = document.documentElement;
-  if (root.getAttribute('data-ko-installed') !== '1' || !window.matchMedia('(max-width:700px)').matches) return;
-  let frame = 0, dock = null, waiting = null, sizeObserver = null;
-  const viewport = window.visualViewport;
-  function sync() {
-    frame = 0;
-    if (!window.matchMedia('(max-width:700px)').matches) return;
-    const visibleHeight = viewport ? viewport.height : window.innerHeight;
-    const focused = document.activeElement;
-    const editing = focused && (focused.matches('input,textarea,select') || focused.isContentEditable);
-    // Leave the existing passenger/keyboard layout in charge while typing.
-    if (editing && visibleHeight < window.innerHeight * .78) return;
-    const bottom = Math.round(viewport ? visibleHeight + viewport.offsetTop : (window.innerHeight || 0));
-    if (!bottom) return;
-    root.style.setProperty('--ko-installed-visible-height', bottom + 'px');
-    const current = document.querySelector('.app-shell .tabbar');
-    if (!current) return;
-    if (dock !== current) {
-      dock = current;
-      if (waiting) { waiting.disconnect(); waiting = null; }
-      if (sizeObserver) sizeObserver.disconnect();
-      if (typeof ResizeObserver !== 'undefined') { sizeObserver = new ResizeObserver(schedule); sizeObserver.observe(dock); }
-    }
-    const height = Math.ceil(dock.getBoundingClientRect().height);
-    if (!height) return;
-    root.style.setProperty('--ko-installed-dock-top', Math.max(0, bottom - height) + 'px');
-    root.style.setProperty('--ko-installed-dock-bottom', 'auto');
-  }
-  function schedule() { if (!frame) frame = requestAnimationFrame(sync); }
-  function start() {
-    if (!document.querySelector('.app-shell .tabbar') && typeof MutationObserver !== 'undefined') {
-      waiting = new MutationObserver(schedule);
-      waiting.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
-    }
-    schedule();
-  }
-  window.addEventListener('resize', schedule, { passive: true });
-  window.addEventListener('orientationchange', schedule, { passive: true });
-  window.addEventListener('pageshow', schedule);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(); });
-  if (viewport) { viewport.addEventListener('resize', schedule, { passive: true }); viewport.addEventListener('scroll', schedule, { passive: true }); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
-})();
-</script>
 </body>
 </html>
