@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="v500-release" content="2026-12-16-balanced-safe-navigation">
+<meta name="v500-release" content="2026-12-16-installed-full-height">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -358,9 +358,11 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
 
 /* Kurulu iPhone alt gezintisi: tek güvenli alan, tam görünen dokunma yüzeyleri. */
 @media(max-width:700px){
- html[data-ko-installed="1"]{--ko-dock-safe:0px;--ko-dock-content:64px}
- html[data-ko-installed="1"] .app-shell{height:100dvh!important;max-height:100dvh!important;min-height:0!important}
- html[data-ko-installed="1"] .app-shell .tabbar{position:fixed!important;inset:auto 0 0!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:4px 0 var(--ko-dock-safe)!important;transform:none!important;translate:none!important;contain:none!important;overflow:visible!important;background:#FFFFFF!important;border:0!important;border-top:1px solid #E1E9E5!important;border-radius:20px 20px 0 0!important;box-shadow:0 -4px 16px -12px rgba(22,52,42,.2)!important}
+ html[data-ko-installed="1"]{--ko-dock-safe:14px;--ko-dock-content:64px}
+ /* iOS standalone: dvh can be one status-bar shorter than the actual screen. */
+ html[data-ko-installed="1"],html[data-ko-installed="1"] body,html[data-ko-installed="1"] #root{height:100vh!important;max-height:100vh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ html[data-ko-installed="1"] .app-shell{position:relative!important;height:100vh!important;max-height:100vh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ html[data-ko-installed="1"] .app-shell .tabbar{position:absolute!important;inset:auto 0 0!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:4px 0 var(--ko-dock-safe)!important;transform:none!important;translate:none!important;contain:none!important;overflow:visible!important;background:#FFFFFF!important;border:0!important;border-top:1px solid #E1E9E5!important;border-radius:20px 20px 0 0!important;box-shadow:0 -4px 16px -12px rgba(22,52,42,.2)!important}
  html[data-ko-installed="1"] .app-shell .tabbar .tabbar-inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;box-sizing:border-box!important;height:60px!important;min-height:60px!important;max-height:60px!important;width:100%!important;max-width:none!important;margin:0!important;padding:5px 8px!important;gap:5px!important;align-items:center!important;background:transparent!important;overflow:visible!important}
  html[data-ko-installed="1"] .app-shell .tabbar .tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;min-height:48px!important;height:50px!important;margin:0!important;padding:5px 2px!important;border-radius:12px!important;overflow:visible!important;transform:none!important;touch-action:manipulation}
  html[data-ko-installed="1"] .app-shell .tabbar .tab.is-active{background:#EDF5F0!important;border:1px solid #D7E5DC!important;box-shadow:none!important}
