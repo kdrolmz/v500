@@ -235,14 +235,12 @@ html .app-shell .ko-home-fixed .lg-period-sub{color:#D1E0DC!important;-webkit-te
 
 
 .ot-captain{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
-.ot-captain .ot-modes,.ot-captain .ot-actions{display:flex;align-items:center;gap:6px;justify-content:space-between}
-.ot-captain .ot-modes{background:#f1f5f4;padding:3px;border-radius:14px}
-.ot-captain .ot-captain-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(165px,1fr) minmax(150px,.7fr);align-items:center;gap:8px}
+.ot-captain .ot-actions{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.ot-captain .ot-captain-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(165px,1fr) minmax(150px,.7fr);align-items:start;gap:8px}
 .ot-captain .ot-captain-grid>*{min-width:0!important;max-width:100%!important}
 body .ot-captain .ot-captain-grid input.inp{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font-size:16px!important;line-height:1.3!important;min-height:45px!important;text-align:left!important;color:#193138!important;-webkit-text-fill-color:#193138!important;background:white!important;border:1px solid #d1dfdc!important;border-radius:12px!important;padding:10px 11px!important}
-body .ot-captain .ot-modes button,body .ot-captain .ot-actions button,body .ot-msg-cap .ot-apply{display:flex;align-items:center;justify-content:center;margin:0!important;padding:9px 12px!important;border-radius:11px!important;min-height:42px!important;width:auto!important;max-width:100%;min-width:0!important;font-size:13px!important;line-height:1.3!important;font-weight:500!important;white-space:normal!important;cursor:pointer;color:#245850!important;-webkit-text-fill-color:currentColor!important;background:#fff!important;box-shadow:none!important;border:1px solid #d2e3df!important}
-body .ot-captain .ot-modes button{flex:1;border:0!important;background:transparent!important}
-body .ot-captain .ot-modes button[aria-pressed=true],body .ot-captain .ot-actions button[aria-pressed=true],body .ot-msg-cap .ot-apply{background:#103840!important;color:white!important;-webkit-text-fill-color:#fff!important}
+body .ot-captain .ot-actions button,body .ot-msg-cap .ot-apply{display:flex;align-items:center;justify-content:center;margin:0!important;padding:9px 12px!important;border-radius:11px!important;min-height:42px!important;width:auto!important;max-width:100%;min-width:0!important;font-size:13px!important;line-height:1.3!important;font-weight:500!important;white-space:normal!important;cursor:pointer;color:#245850!important;-webkit-text-fill-color:currentColor!important;background:#fff!important;box-shadow:none!important;border:1px solid #d2e3df!important}
+body .ot-captain .ot-actions button[aria-pressed=true],body .ot-msg-cap .ot-apply{background:#103840!important;color:white!important;-webkit-text-fill-color:#fff!important}
 .ot-msg-cap{margin:0 0 12px;padding:0 10px;border-radius:13px;background:#f5f8f7}
 .ot-msg-cap summary{padding:12px 0;cursor:pointer;font-size:14px;color:#17584b}
 body .ot-msg-cap .ot-apply{margin:9px 0!important;width:100%!important}
@@ -263,6 +261,21 @@ body .ot-msg-cap .ot-apply{margin:9px 0!important;width:100%!important}
 body .ko-transfer-edit-sheet .ot-quick-name{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px}
 body .ko-transfer-edit-sheet .ot-quick-name input{width:100%!important;font-size:16px!important;min-width:0!important}
 body .ko-transfer-edit-sheet .ot-quick-name button{font-size:12px!important;width:auto!important;min-height:44px!important;padding-inline:10px!important}
+
+.ot-captain .ot-captain-name{min-width:0;width:100%}
+.ot-captain .ot-results{overflow-y:auto;overscroll-behavior:contain;max-height:clamp(112px,24dvh,228px);margin-top:5px;border:1px solid #d6e5df;background:#fff;border-radius:13px}
+body .ot-captain .ot-results button[role=option]{display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;width:100%!important;min-height:48px!important;min-width:0!important;gap:10px;padding:8px 11px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:white!important;color:#19343c!important;-webkit-text-fill-color:currentColor!important;cursor:pointer;white-space:normal!important;overflow-wrap:anywhere;font-size:14px!important;line-height:1.3!important;font-weight:500!important}
+body .ot-captain .ot-results button[role=option]+button{border-top:1px solid #eef3f2!important}
+body .ot-captain .ot-results button[role=option]:is(:hover,:active,[aria-selected=true]){background:#ebf5f1!important}
+.ot-results .ot-initial{flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#e8f3ef;color:#226550}
+.ot-results small{display:block;font-size:12px;color:#51676b;margin-top:2px;font-variant-numeric:tabular-nums}
+.ot-msg-cap .ot-actions{justify-content:flex-end}
+
+.ko-driver-card .ot-vehicle{position:relative;min-width:0;margin:0 0 14px}
+body .ko-driver-card .ot-vehicle select{display:block!important;width:100%!important;box-sizing:border-box!important;max-width:100%!important;min-width:0!important;min-height:46px!important;appearance:none!important;-webkit-appearance:none!important;padding:11px 44px 11px 13px!important;background:#f2f8f6!important;color:#143f40!important;-webkit-text-fill-color:#143f40!important;border:1px solid #ccdfd9!important;border-radius:13px!important;font-size:16px!important;font-weight:500!important;line-height:1.35!important;text-align:left!important;box-shadow:none!important}
+.ko-driver-card .ot-vehicle svg{position:absolute;top:50%;right:14px;transform:translateY(-50%);pointer-events:none;color:#326558}
+.ko-driver-card .ot-vehicle select:focus-visible{outline:2px solid #56978a;outline-offset:2px}
+
 
 </style>
 <style id="ko-installed-safe-area">
@@ -9623,39 +9636,79 @@ function WaInbox({queue,setQueue,current,apply,contacts,form,records}){
      h(React.Fragment,null,btn('Geri',()=>{view('source');warn('')}),btn('Taslak Tut',()=>store(false), '',{disabled:!chosen.length}),btn(chosen.length>1?'İlkini Düzenle':'Düzenle',()=>store(true),'wai-primary'))))),document.body));
 }
 
-// Bir seferin bilgisi, kayıtlı kişi ve mesaj kopyası ayrı tutulur.
+// Ad alanı hem rehber araması hem de serbest giriş için kullanılır.
 function KoCaptainFields({value,change,rows,save,onlyMessage=false}){
  const h=React.createElement;
- const [manual,setManual]=useState(onlyMessage||!value.driverName||!rows.some(r=>contactDirectoryKey(r.name)===contactDirectoryKey(value.driverName)));
+ const [open,setOpen]=useState(false),[active,setActive]=useState(-1);
+ const listRef=useRef(null);
  const name=value.driverName||'',phone=value.driverPhone||'',plate=value.plate||'';
- const inBook=rows.some(r=>contactDirectoryKey(r.name)===contactDirectoryKey(name));
+ const key=contactDirectoryKey(name),listId=onlyMessage?'ot-message-options':'ot-trip-options';
+ const existing=rows.find(r=>contactDirectoryKey(r.name)===key);
+ const matches=[];
+ if(open&&key.length>=2){
+  const other=[],digits=key.replace(/\D/g,'');
+  for(const r of rows){
+   const label=contactDirectoryKey(r.name);
+   if(label.startsWith(key))matches.push(r);
+   else if(label.includes(key)||(digits.length>=2&&String(r.phone||'').replace(/\D/g,'').includes(digits)))other.push(r);
+  }
+  matches.push(...other);
+ }
+ const visible=matches.length>0;
  const button=(label,action,extra={})=>h('button',{type:'button',onClick:action,...extra},label);
  const input=(label,v,fn,props={})=>h('input',{className:'inp',value:v,onChange:e=>fn(e.target.value),placeholder:label,'aria-label':label,autoComplete:'off',...props});
- function mode(next){
-  if(next===manual)return;
-  if((name||phone||plate)&&!window.confirm('Bu bölümdeki ad, telefon ve plaka temizlensin mi?'))return;
-  change({driverName:'',driverPhone:'',plate:''});setManual(next);
+ function typeName(v){
+  const next=koTitleCaseLive(v);
+  const patch={driverName:next};
+  // Önceki kaptanın rehberden gelen telefonu yeni bir isme taşınmasın.
+  if(existing&&contactDirectoryKey(next)!==key&&phone&&phone===existing.phone)patch.driverPhone='';
+  change(patch);setOpen(true);setActive(-1);
  }
+ function pick(row){
+  change({driverName:row.name,driverPhone:row.phone||''});
+  setOpen(false);setActive(-1);
+ }
+ function keyDown(e){
+  if(e.nativeEvent?.isComposing)return;
+  if(e.key==='Escape'){setOpen(false);return}
+  if(!visible)return;
+  if(e.key==='Enter'&&matches[active]){e.preventDefault();pick(matches[active]);return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();
+  const n=e.key==='ArrowDown'?(active+1)%matches.length:(active<=0?matches.length-1:active-1);
+  setActive(n);listRef.current?.children[n]?.scrollIntoView({block:'nearest'});
+ }
+ const canSave=!!save&&!!key&&!existing&&/\p{L}/u.test(name);
  return h('div',{className:'ot-captain'},
-  h('div',{className:'ot-modes'},button('Tek seferlik',()=>mode(true),{'aria-pressed':manual}),button('Rehberden seç',()=>mode(false),{'aria-pressed':!manual})),
   h('div',{className:'ot-captain-grid'},
-   h('div',{className:'ot-captain-name'},manual?
-    input('Kaptan adı soyadı',name,v=>change({driverName:v}),{autoCapitalize:'words',onBlur:e=>change({driverName:contactDisplayName(e.target.value)})}):
-    h(SmartPick,{value:name,rows,placeholder:'İsim veya telefonla ara',
-     onChange:v=>{const dr=rows.find(r=>contactDirectoryKey(r.name)===contactDirectoryKey(v));change({driverName:v,driverPhone:dr?.phone||''})},
-     onSelect:d=>change({driverName:d.name,driverPhone:d.phone||''})})),
+   h('div',{className:'ot-captain-name'},
+    input('Kaptan adı soyadı',name,typeName,{
+     role:'combobox',autoCapitalize:'words',autoCorrect:'off',spellCheck:false,enterKeyHint:'next',
+     'aria-autocomplete':'list','aria-expanded':visible,'aria-controls':visible?listId:undefined,
+     'aria-activedescendant':visible&&matches[active]?listId+'-'+active:undefined,
+     onFocus:()=>{setOpen(!existing);setActive(-1)},onKeyDown:keyDown,
+     onBlur:()=>{setOpen(false);setActive(-1)}
+    }),
+    visible&&h('div',{className:'ot-results',role:'listbox',id:listId,'aria-label':'Kayıtlı kaptanlar',ref:listRef},
+     matches.map((r,i)=>button(h(React.Fragment,null,
+      h('span',{className:'ot-initial','aria-hidden':true},r.name.charAt(0).toLocaleUpperCase('tr-TR')),
+      h('span',null,r.name,r.phone&&h('small',null,r.phone))),()=>pick(r),{
+       key:r.name,id:listId+'-'+i,role:'option',tabIndex:-1,'aria-selected':i===active,
+       onMouseDown:e=>e.preventDefault()
+      })))
+   ),
    input('Telefon',phone,v=>change({driverPhone:v}),{type:'tel',inputMode:'tel'}),
    input('Plaka',plate,v=>change({plate:v.toUpperCase()}),{autoCapitalize:'characters',spellCheck:false})),
-  !onlyMessage&&h('div',{className:'ot-actions'},
-    button(PLAKA,()=>change({plate:isPlate16Transfer(value)?'':PLAKA}),{'aria-pressed':isPlate16Transfer(value),'aria-label':'16 LMZ 55 plakasını seç veya kaldır'}),
-    manual&&name.trim()&&!inBook&&button('Rehbere ekle',()=>{save(name.trim(),phone.trim());setManual(false)}))
+  (!onlyMessage||canSave)&&h('div',{className:'ot-actions'},
+   !onlyMessage&&button(PLAKA,()=>change({plate:isPlate16Transfer(value)?'':PLAKA}),{'aria-pressed':isPlate16Transfer(value),'aria-label':'16 LMZ 55 plakasını seç veya kaldır'}),
+   canSave&&button('Rehbere ekle',()=>{setOpen(false);save(contactDisplayName(name),phone.trim())}))
  );
 }
 function koMessageCaptain(t,info){
  const result={...t,...info};
  return {driverName:String(result.driverName||'').trim(),driverPhone:String(result.driverPhone||'').trim(),plate:inferPlate(result)};
 }
-function KoMessageCaptain({message,setMessage,rows,generate}){
+function KoMessageCaptain({message,setMessage,rows,generate,save}){
  const h=React.createElement;
  const [fields,setFields]=useState(message.once||{driverName:'',driverPhone:'',plate:''});
  const ref=useRef(null);
@@ -9675,9 +9728,26 @@ function KoMessageCaptain({message,setMessage,rows,generate}){
  }
  return h('details',{className:'ot-msg-cap',ref},
    h('summary',null,message.once?'Mesajdaki kaptanı düzenle':'Sadece bu mesaj için kaptan gir'),
-   h(KoCaptainFields,{value:fields,change:p=>setFields(prev=>({...prev,...p})),rows,onlyMessage:true}),
+   h(KoCaptainFields,{value:fields,change:p=>setFields(prev=>({...prev,...p})),rows,save,onlyMessage:true}),
    h('button',{type:'button',className:'ot-apply',disabled:![fields.driverName,fields.driverPhone,fields.plate].some(x=>String(x||'').trim()),onClick:place},'Mesaja uygula'));
 }
+
+function KoVehiclePicker({vehicle,change}){
+ const h=React.createElement;
+ const known=VEHS.some(v=>v.id===vehicle);
+ const update=e=>{
+  const id=e.currentTarget.value;
+  if(id!==vehicle&&VEHS.some(v=>!v.legacy&&v.id===id))change({vehicle:id});
+ };
+ return h('div',{className:'ot-vehicle'},
+   h('select',{value:vehicle||'',onChange:update,'aria-label':'Araç tipi'},
+    !known&&h('option',{value:vehicle||'',disabled:true},vehicle||'Araç seç'),
+    VEHS.filter(v=>!v.legacy||v.id===vehicle).map(v=>
+      h('option',{key:v.id,value:v.id,disabled:!!v.legacy},v.n+'  ·  '+v.cap+' kişi'))),
+   h('svg',{width:18,height:18,viewBox:'0 0 20 20',fill:'none','aria-hidden':true},
+    h('path',{d:'M6 7l4-4 4 4M6 13l4 4 4-4',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round',strokeLinejoin:'round'})));
+}
+
 
 function App() {
     useEffect(() => {
@@ -14644,7 +14714,9 @@ function App() {
                             React.createElement("span", { className: "ko-route-choice-label" }, r.n))))))),
                 wizStep === 1 && React.createElement("div", { className: "card ko-driver-card" },
                     React.createElement("span", { className: "lbl", style: { marginBottom: 7 } }, "\uD83D\uDE90 Ara\u00E7 Tipi"),
-                    React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 5, marginBottom: 12 } }, VEHS.filter(v => !v.legacy).map(v => (React.createElement("button", { key: v.id, className: "lg-choice" + (form.vehicle === v.id ? " is-active ko-selected-gold" : ""), onClick: () => sf({ vehicle: v.id }), style: { background: form.vehicle === v.id ? NAV : INP, color: form.vehicle === v.id ? 'var(--p-white)' : TX, border: 'none', borderRadius: 9, padding: '7px 2px', cursor: 'pointer', textAlign: 'center' } },
+                    IS_IOS && (/iPhone|iPod/i.test(navigator.userAgent) || Math.min(screen.width,screen.height)<=500)
+                        ? React.createElement(KoVehiclePicker,{vehicle:form.vehicle,change:sf})
+                        : React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 5, marginBottom: 12 } }, VEHS.filter(v => !v.legacy).map(v => (React.createElement("button", { key: v.id, className: "lg-choice" + (form.vehicle === v.id ? " is-active ko-selected-gold" : ""), onClick: () => sf({ vehicle: v.id }), style: { background: form.vehicle === v.id ? NAV : INP, color: form.vehicle === v.id ? 'var(--p-white)' : TX, border: 'none', borderRadius: 9, padding: '7px 2px', cursor: 'pointer', textAlign: 'center' } },
                         React.createElement("div", { style: { fontSize: 16, marginBottom: 1 } }, v.ico),
                         React.createElement("div", { style: { fontSize: '9px', fontWeight: 470 } }, v.n),
                         React.createElement("div", { style: { fontSize: '8px', opacity: .6 } }, v.cap))))),
@@ -15290,7 +15362,7 @@ function App() {
                     React.createElement("div", { style: { fontWeight: 450, fontSize: 15, color: TX } }, msgM.tp === 'drv' ? '👨🏻‍✈️ Kaptana' : msgM.tp === 'brd' ? '🪧 Tabela' : msgM.tp === 'recv' ? '🛬 Karşılamacıya' : msgM.tp === 'bos' ? '🚐 Boş güzergâh mesajı' : msgM.tp === 'capinfo' ? '🪪 İş Verene Kaptan Bilgisi' : '✉️ Misafire'),
                     React.createElement("button", { onClick: () => setMsgM(null), style: { background: INP, border: 'none', borderRadius: 16, width: 30, height: 30, cursor: 'pointer', fontSize: 14 } }, "\u2715")),
                 (msgM.tp === 'recv' || msgM.tp === 'capinfo') && React.createElement(KoMessageCaptain,{
-                    key:msgM.tp+'-'+msgM.t.id,message:msgM,setMessage:setMsgM,rows:formDriverRows,generate:msgM.tp==='recv'?receiverMsg:capInfoMsg
+                    key:msgM.tp+'-'+msgM.t.id,message:msgM,setMessage:setMsgM,rows:formDriverRows,save:(name,phone)=>{addDriverContact(name,phone);tip('Kaptan rehbere eklendi.')},generate:msgM.tp==='recv'?receiverMsg:capInfoMsg
                 }),
                 (msgM.tp === 'recv' || msgM.tp === 'bos')
                     ? React.createElement("textarea", { value: msgM.txt || '', onChange: e => setMsgM(m => ({ ...m, txt: e.target.value })), style: { width: '100%', minHeight: msgM.tp === 'bos' ? 140 : '46vh', maxHeight: '58vh', overflowY: 'auto', WebkitUserSelect: 'text', userSelect: 'text', background: 'var(--p-white)', borderRadius: 12, padding: 12, marginBottom: 12, border: '1px solid ' + BOR, resize: 'vertical', fontSize: 13, color: TX, lineHeight: 1.6, fontFamily: '-apple-system,BlinkMacSystemFont,sans-serif' } })
