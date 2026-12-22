@@ -229,11 +229,22 @@ body .ot-captain .ot-results button[role=option]:is(:hover,:active,[aria-selecte
 .ot-results small{display:block;font-size:12px;color:#51676b;margin-top:2px;font-variant-numeric:tabular-nums}
 .ot-msg-cap .ot-actions{justify-content:flex-end}
 
-.ko-driver-card .ot-vehicle{position:relative;min-width:0;margin:0 0 14px}
-body .ko-driver-card .ot-vehicle select{display:block!important;width:100%!important;box-sizing:border-box!important;max-width:100%!important;min-width:0!important;min-height:46px!important;appearance:none!important;-webkit-appearance:none!important;padding:11px 44px 11px 13px!important;background:#f2f8f6!important;color:#143f40!important;-webkit-text-fill-color:#143f40!important;border:1px solid #ccdfd9!important;border-radius:13px!important;font-size:16px!important;font-weight:500!important;line-height:1.35!important;text-align:left!important;box-shadow:none!important}
-.ko-driver-card .ot-vehicle svg{position:absolute;top:50%;right:14px;transform:translateY(-50%);pointer-events:none;color:#326558}
-.ko-driver-card .ot-vehicle select:focus-visible{outline:2px solid #56978a;outline-offset:2px}
-
+.ko-driver-card .ot-vehicle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;min-width:0;margin:0 0 14px}
+.ko-driver-card .ot-current{grid-column:1/-1;font-size:13px;color:#36565d}
+body .ko-driver-card .ot-vehicle button{
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ width:100%!important;min-width:0!important;min-height:72px!important;height:auto!important;
+ padding:7px 1px!important;margin:0!important;border-radius:13px!important;
+ color:#29454b!important;background:#f7fafa!important;border:1px solid #d9e4e3!important;
+ box-shadow:none!important;touch-action:manipulation;cursor:pointer;line-height:1.22!important
+}
+body .ko-driver-card .ot-vehicle button[aria-pressed="true"]{background:#10353f!important;border-color:#10353f!important;color:white!important}
+body .ko-driver-card .ot-vehicle button>*{pointer-events:none;color:inherit!important;-webkit-text-fill-color:currentColor!important;line-height:1.22!important;white-space:nowrap}
+body .ko-driver-card .ot-vehicle button span{font-size:17px!important}
+body .ko-driver-card .ot-vehicle button strong{font-size:12.5px!important;font-weight:550!important}
+body .ko-driver-card .ot-vehicle button small{font-size:10.5px!important;font-weight:400!important;opacity:.87}
+.ko-driver-card .ot-vehicle button:focus-visible{outline:2px solid #267a60;outline-offset:2px}
+@media(max-width:369px){.ko-driver-card .ot-vehicle{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 <style id="ko-installed-safe-area">
@@ -9332,20 +9343,28 @@ function KoMessageCaptain({message,setMessage,rows,generate,save}){
 
 function KoVehiclePicker({vehicle,change}){
  const h=React.createElement;
- const known=VEHS.some(v=>v.id===vehicle);
- const update=e=>{
-  const id=e.currentTarget.value;
-  if(id!==vehicle&&VEHS.some(v=>!v.legacy&&v.id===id))change({vehicle:id});
- };
- return h('div',{className:'ot-vehicle'},
-   h('select',{value:vehicle||'',onChange:update,'aria-label':'Araç tipi'},
-    !known&&h('option',{value:vehicle||'',disabled:true},vehicle||'Araç seç'),
-    VEHS.filter(v=>!v.legacy||v.id===vehicle).map(v=>
-      h('option',{key:v.id,value:v.id,disabled:!!v.legacy},v.n+'  ·  '+v.cap+' kişi'))),
-   h('svg',{width:18,height:18,viewBox:'0 0 20 20',fill:'none','aria-hidden':true},
-    h('path',{d:'M6 7l4-4 4 4M6 13l4 4 4-4',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round',strokeLinejoin:'round'})));
+ const touch=useRef(null);
+ const current=VEHS.find(v=>v.id===vehicle);
+ function track(e){
+  const t=touch.current;
+  if(t && e.pointerId===t.id && Math.hypot(e.clientX-t.x,e.clientY-t.y)>9)t.moved=true;
+ }
+ return h('div',{className:'ot-vehicle',role:'group','aria-label':'Araç tipi'},
+  vehicle && (!current||current.legacy) && h('span',{className:'ot-current'},'Kayıtlı araç · '+(current?.n||vehicle)),
+  VEHS.filter(v=>!v.legacy).map(v=>h('button',{
+    key:v.id,type:'button','aria-pressed':vehicle===v.id,
+    onPointerDown:e=>{
+     touch.current=e.pointerType==='mouse'?null:{id:e.pointerId,x:e.clientX,y:e.clientY,vehicle:v.id,moved:false};
+    },
+    onPointerMove:track,onPointerUp:track,
+    onPointerCancel:()=>{if(touch.current)touch.current.moved=true},
+    onClick:e=>{
+     const t=touch.current;touch.current=null;
+     if(e.detail!==0 && t && (t.moved||t.vehicle!==v.id))return;
+     if(vehicle!==v.id)change({vehicle:v.id});
+    }
+  },h('span',{'aria-hidden':true},v.ico),h('strong',null,v.n),h('small',null,v.cap+' kişi'))));
 }
-
 
 function App() {
     useEffect(() => {
