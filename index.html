@@ -11460,10 +11460,10 @@ function App() {
             if (url && name && !onlyLink) lines.push('🗺️ *'+location+':* '+format(url));
         }
         place('📍', start, t.pickup, t.pickupMaps);
-        (t.extraStops || []).filter(Boolean).forEach((v,i) => place('🛑',stop+' '+(i+1),v));
-        place(tour ? '🗺️' : '🏁',tour ? program : end,t.dropoff,t.dropoffMaps);
         const chosen = t.route && t.route !== 'free' && ROTALAR.find(r=>r.id===t.route);
         if (chosen) lines.push('🛣 *'+route+':* '+format(chosen.n));
+        (t.extraStops || []).filter(Boolean).forEach((v,i) => place('🛑',stop+' '+(i+1),v));
+        place(tour ? '🗺️' : '🏁',tour ? program : end,t.dropoff,t.dropoffMaps);
         return lines.length ? '\n'+lines.join('\n')+'\n' : '';
     };
     const drvMsg = (t, withMaps) => {
