@@ -475,40 +475,41 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   .view-hesap .of-search>input[type=search]{width:100%;min-width:0;min-height:44px;border:0!important;background:none!important;box-shadow:none!important;font-size:16px!important;margin:0!important;padding:0!important;outline:none;color:var(--of-ink)}
   .of-caret{display:block;flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);justify-self:center;color:#617a81}
   .of-split,.of-transfers{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
-  .of-split{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .of-split{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .of-section{border:1px solid var(--of-edge);border-radius:14px;background:white}
-  .of-bucket.credit,.of-sum.credit,.of-field.credit{--of-tone:var(--of-green);--of-bg:#eaf5f0;--of-edge:#cfe4dc}
-  .of-bucket.debit,.of-sum.debit,.of-field.debit{--of-tone:var(--of-red);--of-bg:#fbf0f1;--of-edge:#eddbdf}
-  .of-bucket{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:7px;background:var(--of-bg);border:1px solid var(--of-edge);border-radius:16px}
-  .of-bucket-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;color:var(--of-tone);padding:5px 5px 6px}
-  .of-bucket-top>b,.of-heading>b,.of-info>b{font-size:var(--of-size);font-weight:560;overflow-wrap:anywhere}
-  .of-bucket-top>strong{font-size:clamp(11px,3.6cqi,15px);white-space:nowrap;text-align:right;font-weight:540;flex-basis:100%}
-  .of-count{font-size:11px;border-radius:8px;padding:2px 6px;background:#ffffffcf;margin-left:auto}
-  .ko-account-root-card button.of-company{display:grid;grid-template-columns:minmax(0,1fr);text-align:right;align-content:space-between;gap:6px;padding:10px;width:100%;border:1px solid var(--of-edge);background:#fff;border-radius:12px;box-shadow:0 1px 3px #193d4905}
-  .of-company .of-heading,.of-company .of-sum{justify-items:end;text-align:right;gap:2px}
-  .of-company .of-heading>b{font-size:clamp(12px,3.45cqi,13px);font-weight:480;letter-spacing:-.08px}
-  .of-company .of-sum>b{font-size:clamp(11px,3.5cqi,13px);font-weight:530}
-  .of-company .of-initial,.of-company .of-caret{display:none}
-  .ko-account-root-card .of-company :is(.of-heading,.of-sum)>small{font-size:10.5px;font-weight:400}
+  .of-bucket.credit,.of-sum.credit,.of-field.credit{--of-tone:var(--of-green);--of-bg:#edf7f3;--of-edge:#d6e9e1}
+  .of-bucket.debit,.of-sum.debit,.of-field.debit{--of-tone:var(--of-red);--of-bg:#fcf1f2;--of-edge:#f0dcdf}
+  .of-bucket{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+  .of-bucket-top,.ko-account-root-card button.of-company{
+    display:grid;grid-template-columns:minmax(0,1fr);justify-items:end;align-content:center;
+    gap:4px;width:100%;padding:10px 12px;min-height:58px;border-radius:12px;text-align:right;
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-synthesis:none
+  }
+  .of-bucket-top{background:var(--of-bg);color:var(--of-tone);border:1px solid var(--of-edge)}
+  .of-bucket-top>span{font-size:12px;font-weight:450}
+  .of-bucket-top>strong{font-size:clamp(12px,3.65cqi,15px);font-weight:500}
+  .ko-account-root-card button.of-company{
+    border:1px solid #e3e9eb;background:#fff;box-shadow:0 1px 3px #152b3506;
+    color:#253b44;font-weight:400
+  }
+  .of-company .of-name{font-size:clamp(12px,3.4cqi,13.5px);letter-spacing:-.1px;font-weight:400;overflow-wrap:anywhere;white-space:normal}
+  .of-company .of-amount,.of-bucket-top>strong{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.1px}
+  .of-company .of-amount{font-weight:450;color:var(--of-tone);font-size:clamp(12px,3.55cqi,14px)}
+  .of-heading>b,.of-info>b{font-size:var(--of-size);font-weight:560;overflow-wrap:anywhere}
   .ko-account-root-card button.of-group{display:grid;align-items:center;gap:10px;width:100%;padding:13px}
   .of-section .of-group .of-heading b{color:var(--of-tone);font-weight:540}
   @container firm (min-width:700px){
-    .of-bucket{padding:10px;gap:9px}
-    .of-bucket-top>strong{margin-left:auto;flex-basis:auto}
-    .of-count{margin-left:0}
-    .ko-account-root-card button.of-company{grid-template-columns:34px auto minmax(0,1fr) 12px;align-items:center;gap:3px 11px;padding:11px 12px}
-    .of-company .of-heading{display:contents}
-    .of-company .of-heading>b{grid-area:1/3;justify-self:end}
-    .of-company .of-heading>small{grid-area:1/2/3/3;justify-self:start;text-align:left;max-width:72px}
-    .of-company .of-sum{grid-area:2/3;display:flex;align-items:baseline;justify-content:flex-end;gap:2px 8px;flex-wrap:wrap}
-    .of-company .of-sum>small{order:-1}
-    .of-company .of-initial{grid-area:1/1/3/2;display:grid;place-items:center;width:34px;height:34px;background:var(--of-bg);color:var(--of-tone);border-radius:11px;font-size:14px;font-weight:550}
-    .of-company .of-caret{grid-area:1/4/3/5;display:block}
+    .of-bucket{gap:8px}
+    .of-bucket-top,.ko-account-root-card button.of-company{
+      grid-template-columns:minmax(0,1fr) minmax(116px,max-content);gap:18px;align-items:center;
+      min-height:50px;padding:12px 16px
+    }
+    .of-bucket-top>span{font-size:13px}
   }
   @container firm (max-width:355px){
-    .of-split{gap:6px}.of-bucket{padding:4px}.of-bucket-top>strong{font-size:12px}
-    .ko-account-root-card button.of-company{padding:8px 6px}
-    .of-company .of-sum>b{font-size:11px}
+    .of-split{gap:7px}
+    .of-bucket-top,.ko-account-root-card button.of-company{padding:9px 7px}
+    .of-company .of-amount,.of-bucket-top>strong{font-size:clamp(10.5px,3.8cqi,12px)}
   }
   .of-heading,.of-sum,.of-info,.of-field,.of-date,.of-current>div{display:grid;gap:3px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;min-width:0}
   .ko-account-root-card [class^="of-"] small,.of-route,.of-empty{font-size:11.5px;font-weight:430;line-height:1.32;color:var(--of-dim);overflow-wrap:anywhere}
@@ -518,7 +519,8 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   .of-empty{padding:15px;text-align:center}
   .of-current{display:flex;gap:12px;align-items:center}
   .of-current>div{flex:1;text-align:right}
-  .of-current b{font-size:16px;font-weight:500;letter-spacing:-.15px}
+  .ko-account-root-card .of-current small.of-open-count{font-weight:400;font-size:11px;color:#5b6d74}
+  .of-current b{font-size:16px;font-weight:450;letter-spacing:-.15px}
   .of-current>button{display:grid;place-items:center;border-radius:13px;background:#f2f6f7!important;flex:none;width:44px;height:44px}
   .of-current .of-caret{transform:rotate(135deg);width:10px;height:10px;margin-left:4px}
   .of-transfers{gap:9px;margin-block:5px}
@@ -7841,6 +7843,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                 const hData = hesapData(sel);
                 const { ts, al, ver, net } = hData;
                 const debtRows = hData.debtRows || [];
+                const openRecordCount = ts.filter(t=>!t.firmSettled).length + debtRows.filter(d=>debtRemainingAmount(d)>0).length;
                 const debtAlTL = debtRows.filter(d => d.type !== 'borc').reduce((s, d) => s + debtRemainingTRY(d, rates), 0);
                 const debtVerTL = debtRows.filter(d => d.type === 'borc').reduce((s, d) => s + debtRemainingTRY(d, rates), 0);
                 const debtNetTL = debtAlTL - debtVerTL;
@@ -7885,7 +7888,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                 return React.createElement(React.Fragment, null,
                     el('div',{className:'of-current'},
                         el('button',{type:'button','aria-label':'Tüm firmalar',onClick:()=>{setDetayT(null);setFirmSearch('');}},caret()),
-                        el('div',null,el('b',null,sel),el('small',null,normalSirali.length+odeloKayitlar.length+' transfer'+(debtRows.length?' · '+debtRows.length+' ek hesap':'')))),
+                        el('div',null,el('b',null,sel),el('small',{className:'of-open-count'},openRecordCount ? openRecordCount+' açık kayıt' : 'Açık kayıt yok'))),
                     (function () {
                         const pos = displayNet >= 0;
                         const netTxt = jabir ? signedUsdText(displayNet)
@@ -7972,24 +7975,18 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
 	                    const signVal = jabirFirm ? netUsd : netVal;
 	                    const totalVal = jabirFirm ? netUsdTl : netVal;
 	                    if (openTs.length === 0 && openDebtRows.length === 0 || Math.abs(signVal) < 0.005) return null;
-                    return { firm, netVal, netUsd, netUsdTl, signVal, totalVal, transferCount: openTs.length, debtCount: openDebtRows.length };
+                    return { firm, signVal, totalVal, usd:jabirFirm };
                 }).filter(Boolean).sort((a, b) => Math.abs(b.totalVal) - Math.abs(a.totalVal) || String(a.firm).localeCompare(String(b.firm), 'tr'));
                 const alacakSummaries = firmSummaries.filter(x => x.signVal > 0);
                 const verecekSummaries = firmSummaries.filter(x => x.signVal < 0);
                 const totalAlacak = alacakSummaries.reduce((s, x) => s + Math.abs(x.totalVal), 0);
                 const totalVerecek = verecekSummaries.reduce((s, x) => s + Math.abs(x.totalVal), 0);
-                const firmCardUsdRate = buyingRate(rates,'USD');
-                const renderFirmRow = ({ firm, netVal, netUsd, netUsdTl, signVal, transferCount, debtCount }) => {
-                    const usd = isJabirFirm(firm) && firmCardUsdRate>0;
-                    const note = usd ? tl(netUsdTl) : firmCardUsdRate ? '≈ $'+fr(Math.abs(netVal)/firmCardUsdRate) : '';
-                    return el('button',{key:firm,type:'button',className:'of-company',onClick:()=>setSel(firm)},
-                        el('span',{className:'of-initial','aria-hidden':true},firm.trim().slice(0,1).toLocaleUpperCase('tr')),
-                        el('span',{className:'of-heading'},el('b',null,firm),
-                            el('small',null,[transferCount && transferCount+' açık kayıt',debtCount && debtCount+' ek hesap'].filter(Boolean).join(' · '))),
-                        valuePart(signVal,usd,note),caret());
-                };
+                const renderFirmRow = ({firm,signVal,usd}) =>
+                    el('button',{key:firm,type:'button',className:'of-company',onClick:()=>setSel(firm)},
+                        el('span',{className:'of-name'},firm),
+                        el('span',{className:'of-amount'},usd ? signedUsdText(signVal) : signedTL(signVal)));
                 const koFirmGroup = (kind,title,total,rows) => el('section',{className:'of-bucket '+kind},
-                    el('div',{className:'of-bucket-top'},el('b',null,title),textPart('count',rows.length),
+                    el('div',{className:'of-bucket-top'},el('span',null,title),
                         el('strong',null,tl(total))),
                     rows.length ? rows.map(renderFirmRow) : el('div',{className:'of-empty'},'Açık bakiye yok.'));
                 return el('div',{className:'of-split'},
