@@ -11329,13 +11329,13 @@ function App() {
     };
     const messagePlaces = (t,lang) => {
         const blocks=messagePlaceBlocks(t,lang);
-        return blocks.length ? '\n'+blocks.join('\n')+'\n' : '';
+        return blocks.length ? '\n'+blocks.join('\n\n')+'\n' : '';
     };
     const previewMessage = (text, message) => {
         if (!message || !['drv','cus'].includes(message.tp)) return text;
         const blocks=messagePlaceBlocks(message.t,message.tp==='drv' ? 'tr' : message.lang);
         if (blocks.length<2) return text;
-        const places=blocks.join('\n');
+        const places=blocks.join('\n\n');
         const start=text.indexOf(places);
         if (start<0) return text;
         const parts=[text.slice(0,start),blocks[0]];
