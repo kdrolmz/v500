@@ -221,6 +221,33 @@ body .ko-transfer-edit-sheet .ot-quick-name input{width:100%!important;font-size
 body .ko-transfer-edit-sheet .ot-quick-name button{font-size:12px!important;width:auto!important;min-height:44px!important;padding-inline:10px!important}
 
 .ot-captain .ot-captain-name{min-width:0;width:100%}
+.ot-name-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center}
+.ot-msg-cap .ot-name-entry{grid-template-columns:minmax(0,1fr)}
+body .ot-name-entry button.ot-new-captain{
+ display:grid!important;place-items:center;min-width:45px!important;width:45px!important;height:45px!important;
+ border:1px solid #c6deda!important;border-radius:12px!important;background:#eaf5f2!important;color:#124b43!important;
+ -webkit-text-fill-color:currentColor!important;font-size:24px!important;font-weight:400!important;line-height:1!important;
+ margin:0!important;padding:0!important;cursor:pointer;touch-action:manipulation
+}
+body .ot-name-entry button.ot-new-captain:active{background:#d5ebe5!important}
+.ot-create-captain{border:1px solid #d7e5e1;border-radius:13px;background:#f5faf8;padding:11px}
+.ot-create-captain strong,.ot-program-field>span,.ot-program-summary strong{font-size:13px;font-weight:500;color:#183b42}
+.ot-create-captain small{color:#52636b;overflow-wrap:anywhere}
+.ot-captain.ot-create-captain .ot-captain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body .ot-create-captain .ot-actions button.ot-confirm-captain{background:#103840!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+body .ot-create-captain .ot-actions button:disabled{opacity:.45!important}
+@media(max-width:700px){.ot-captain.ot-create-captain .ot-captain-grid{grid-template-columns:minmax(0,1fr)}}
+.ot-program-field{display:grid;grid-column:1/-1;min-width:0;gap:6px;padding:4px 0}
+.ot-program-field>span{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:0 2px}
+.ot-program-field small{font-size:11px;font-weight:400;color:#596f77}
+.ot-itinerary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-width:0;border:1px solid #cadbd9;border-radius:13px;background:#fff;padding:3px 4px 3px 12px;gap:6px}
+.ot-itinerary:focus-within{border-color:#50877f;box-shadow:0 0 0 3px rgba(44,119,108,.09)}
+body .ot-itinerary textarea[rows]{display:block;width:100%!important;min-width:0!important;box-sizing:border-box;min-height:24px!important;max-height:none!important;background:transparent!important;border:none!important;box-shadow:none!important;outline:none!important;margin:0!important;padding:0!important;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-transform:none!important;font:inherit;font-size:16px!important;font-weight:400!important;line-height:24px!important;color:#18383f!important;-webkit-text-fill-color:currentColor!important}
+body .ot-itinerary textarea[rows]::placeholder{color:#74888d!important;-webkit-text-fill-color:currentColor!important;font-size:13px!important;opacity:1}
+body .ot-itinerary button[type=button]{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-height:44px!important;padding:0 10px!important;border:0!important;border-radius:10px!important;box-shadow:none!important;background:#e9f4f1!important;color:#175f57!important;-webkit-text-fill-color:currentColor!important;white-space:nowrap!important;font:inherit;font-size:13px!important;font-weight:500!important;cursor:pointer;touch-action:manipulation}
+body .ot-itinerary button[type=button]:active{background:#d1e9e2!important}
+.ot-program-summary{grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid #deeae6;border-radius:11px;background:#f7fbfa}
+.ot-program-summary>div{overflow-wrap:anywhere;font-size:14px;color:#253b44;line-height:1.5;margin-top:4px}
 .ot-captain .ot-results{overflow-y:auto;overscroll-behavior:contain;max-height:clamp(112px,24dvh,228px);margin-top:5px;border:1px solid #d6e5df;background:#fff;border-radius:13px}
 body .ot-captain .ot-results button[role=option]{display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;width:100%!important;min-height:48px!important;min-width:0!important;gap:10px;padding:8px 11px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:white!important;color:#19343c!important;-webkit-text-fill-color:currentColor!important;cursor:pointer;white-space:normal!important;overflow-wrap:anywhere;font-size:14px!important;line-height:1.3!important;font-weight:500!important}
 body .ot-captain .ot-results button[role=option]+button{border-top:1px solid #eef3f2!important}
@@ -1137,7 +1164,7 @@ function uyrukOzeti(passengers) {
 const BF = {
     date: new Date().toISOString().split('T')[0], time: '09:00', flightCode: '',
     transferType: 'arrival', givenBy: '', assignedTo: '', altAcenta: '', altAcentaUcreti: '', brokerFirm: '', brokerFee: '', __showBroker: false,
-    pickup: '', dropoff: '', pickupMaps: '', dropoffMaps: '', extraStops: [], route: 'free', vehicle: 'vito', plate: '',
+    pickup: '', dropoff: '', pickupMaps: '', dropoffMaps: '', tourProgram: '', extraStops: [], route: 'free', vehicle: 'vito', plate: '',
     driverName: '', driverPhone: '',
     passengerCount: 1, passengers: [{ name: '', phone: '', idNo: '', tc: '', pasaport: '', uyruk: 'TR' }],
     childSeat: false, childSeatCount: 0,
@@ -1276,6 +1303,38 @@ const koLocMaps = (locText, mapsField) => {
     if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
     return { name: ex.name || String(locText || '').trim(), url };
 };
+// Tur adı düz metindir. Bağlantıyı yalnız ayrı konum satırında kullan.
+function koTourFields(t) {
+    if (!t || t.transferType!=='tour') return {};
+    const split = raw => {
+        const value=String(raw || '').trim();
+        const link=value.match(/(?:https?:\/\/|www\.|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|maps\.(?:google|apple)\.)[^\s]+/i);
+        const candidate=link ? link[0] : value;
+        const address=/^https?:\/\//i.test(candidate) ? candidate : 'https://'+candidate;
+        const valid=/^https?:\/\/(?:[a-z\d-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$/i.test(address);
+        if (!valid) return {text:value.replace(/^https?:\/{0,2}\s*/i,'').trim(),url:''};
+        return {text:value.replace(candidate,'').replace(/^[\s,;|·-]+|[\s,;|·-]+$/g,'').trim(),url:address};
+    };
+    const title=split(t.dropoff), map=split(t.dropoffMaps);
+    const dropoff=title.text || map.text;
+    const tourProgram=String(t.tourProgram||'').trim();
+    const legacy=map.text && map.text.toLocaleLowerCase('tr-TR')!==dropoff.toLocaleLowerCase('tr-TR') ? map.text : '';
+    return {dropoff,dropoffMaps:map.url || title.url,tourProgram:koProgramText([tourProgram,legacy].filter((v,i,all)=>v&&all.indexOf(v)===i).join('\n'))};
+}
+function koProgramText(raw,live=false) {
+    const value=String(raw || '').normalize('NFC');
+    // Keep links, times, decimal numbers and road identifiers intact.
+    const parts=value.replace(/(?:https?:\/\/|www\.|maps\.app\.goo\.gl\/)\S+|\d+,\d+|(?:[DdEe]|\d+)-\d+|[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*|[,;\n\r|•→–—-]+/gu,word=>{
+        if (/^(?:https?:\/\/|www\.|maps\.app\.goo\.gl\/)/i.test(word)||/^\d/.test(word)) return word;
+        if (/^[,;\n\r|•→–—-]/.test(word)) return '\n';
+        if (/^(?:AVM|VIP|SAW|İDO|FSM|İST|IST|TÜYAP|BTSO|BUDO)$/.test(word)) return word;
+        return word[0].toLocaleUpperCase('tr-TR')+word.slice(1).toLocaleLowerCase('tr-TR');
+    }).split('\n').map(part=>part.trim().replace(/[ \t]+/g,' '));
+    const text=parts.filter(Boolean).join(' - ');
+    if (!live || !text) return text;
+    if (!parts[parts.length-1]) return text+' - ';
+    return text+(/[ \t]$/.test(value)?' ':'');
+}
 const koTitleCaseLive = v => { const str = String(v || ''); return str.split(' ').map(w => w ? (w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')) : w).join(' '); };
 const addDeletedAracId = id => { if (!id) return; try { const cur = readDeletedAracIds(); cur.push(String(id)); writeDeletedAracIds(cur); } catch (e) { } };
 const DEFAULT_CROSS_RATES = { kopru: 2500, feribot: 1260 };
@@ -5377,7 +5436,7 @@ function LocIn({ lbl, field, value, sugg, show, onChange, onSel, onFocus, onBlur
     return (React.createElement("div", null,
         React.createElement("span", { className: "lbl" }, lbl),
         React.createElement("div", { style: { position: 'relative' } },
-            React.createElement("input", { className: "inp", value: value, onChange: e => onChange(field, koTitleCaseLive(e.target.value)), onFocus: onFocus, onBlur: onBlur, placeholder: lbl==='Tur programı'?'Örn. Bursa → Uludağ':"\u015Eehir veya havaliman\u0131", autoCapitalize: "words" }),
+            React.createElement("input", { className: "inp", value: value, onChange: e => onChange(field, lbl==='Tur Adı' && /https?:|maps\./i.test(e.target.value) ? e.target.value : koTitleCaseLive(e.target.value)), onFocus: onFocus, onBlur: onBlur, placeholder: lbl==='Tur Adı'?'Örn. Bursa Turu':"\u015Eehir veya havaliman\u0131", autoCapitalize: "words" }),
             show && sugg.length > 0 && (React.createElement("div", { style: { position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 99990, marginTop: 3, background: 'var(--p-white)', border: '1.5px solid ' + BOR, borderRadius: 12, boxShadow: '0 8px 24px rgba(0,0,0,.12)', maxHeight: 200, overflowY: 'auto' } }, sugg.map((s, i) => (React.createElement("button", { key: i, onMouseDown: () => onSel(field, s.n), style: { width: '100%', padding: '9px 13px', textAlign: 'left', background: 'none', border: 'none', borderBottom: '1px solid var(--p-tint-2)', cursor: 'pointer', display: 'flex', gap: 8, alignItems: 'center', color: TX, fontSize: '13px' } },
                 React.createElement("span", { style: { fontSize: 14 } }, s.i),
                 React.createElement("span", null, s.n)))))))));
@@ -9082,10 +9141,71 @@ function koTripSymbol(id,size=20){
 const koLocalDayKey=d=>[d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-');
 
 // Ad alanı hem rehber araması hem de serbest giriş için kullanılır.
+function KoProgramEditor({value,onChange}) {
+    const ref=React.useRef(null);
+    const fit=el=>{
+        el.style.height='auto';
+        el.style.height=el.scrollHeight+'px';
+    };
+    React.useLayoutEffect(()=>{
+        const el=ref.current;
+        if(!el) return;
+        fit(el);
+        const resize=()=>fit(el);
+        window.addEventListener('resize',resize);
+        return ()=>window.removeEventListener('resize',resize);
+    },[]);
+    const update=(el,raw,pos,live=true)=>{
+        const text=koProgramText(raw,live);
+        if (text!==el.value) {
+            const cursor=pos===raw.length?text.length:koProgramText(raw.slice(0,pos),live).length;
+            el.value=text;
+            el.setSelectionRange(cursor,cursor);
+        }
+        fit(el);
+        onChange(koProgramText(text));
+    };
+    const append=()=>{
+        const el=ref.current;
+        if(!el) return;
+        el.focus();
+        const text=koProgramText(el.value);
+        const next=text?text+' - ':'';
+        update(el,next,next.length);
+        el.setSelectionRange(next.length,next.length);
+    };
+    const input=e=>{
+        if (e.nativeEvent && e.nativeEvent.isComposing) return;
+        const el=e.currentTarget;
+        let raw=el.value, pos=el.selectionStart;
+        if(e.nativeEvent && e.nativeEvent.inputType==='deleteContentBackward' && pos===raw.length && raw.endsWith(' -')){
+            raw=raw.slice(0,-2); pos=raw.length;
+        }
+        update(el,raw,pos);
+    };
+    return React.createElement('div',{className:'ot-itinerary'},
+        React.createElement('textarea',{ref,rows:1,defaultValue:koProgramText(value),
+            placeholder:'Cumalıkızık - Ulu Cami - Uludağ','aria-label':'Tur Programı',
+            autoCapitalize:'words',autoCorrect:'off',spellCheck:false,enterKeyHint:'next',
+            onChange:input,onCompositionEnd:input,
+            onKeyDown:e=>{
+                if(e.key!=='Enter' || e.nativeEvent.isComposing) return;
+                e.preventDefault();
+                const el=e.currentTarget, pos=el.selectionStart;
+                const raw=el.value.slice(0,pos)+' - '+el.value.slice(el.selectionEnd);
+                update(el,raw,pos+3);
+            },
+            onBlur:e=>{const el=e.currentTarget;update(el,el.value,el.value.length,false);}
+        }),
+        React.createElement('button',{type:'button','aria-label':'Tur programına durak ekle',
+            onMouseDown:e=>e.preventDefault(),onClick:append},'＋ Durak')
+    );
+}
 function KoCaptainFields({value,change,rows,save,onlyMessage=false}){
  const h=React.createElement;
  const [open,setOpen]=useState(false),[active,setActive]=useState(-1);
  const listRef=useRef(null);
+ const [candidate,setCandidate]=useState(null);
  const name=value.driverName||'',phone=value.driverPhone||'',plate=value.plate||'';
  const key=contactDirectoryKey(name),listId=onlyMessage?'ot-message-options':'ot-trip-options';
  const existing=rows.find(r=>contactDirectoryKey(r.name)===key);
@@ -9124,9 +9244,32 @@ function KoCaptainFields({value,change,rows,save,onlyMessage=false}){
   setActive(n);listRef.current?.children[n]?.scrollIntoView({block:'nearest'});
  }
  const canSave=!!save&&!!key&&!existing&&/\p{L}/u.test(name);
+ if(candidate && !onlyMessage){
+  const label=contactDisplayName(candidate.name);
+  const duplicate=rows.find(r=>contactDirectoryKey(r.name)===contactDirectoryKey(label));
+  const valid=/\p{L}/u.test(label);
+  function confirm(){
+   if(!valid)return;
+   const row=duplicate || {name:label,phone:candidate.phone.trim()};
+   if(!duplicate)save(row.name,row.phone);
+   pick(row);
+   setCandidate(null);
+  }
+  return h('div',{className:'ot-captain ot-create-captain',role:'group','aria-label':'Yeni Kaptan'},
+   h('strong',null,'Yeni Kaptan'),
+   h('div',{className:'ot-captain-grid'},
+    input('Ad Soyad',candidate.name,v=>setCandidate(prev=>({...prev,name:koTitleCaseLive(v)})),{autoFocus:true,autoCapitalize:'words',enterKeyHint:'next'}),
+    input('Telefon',candidate.phone,v=>setCandidate(prev=>({...prev,phone:v})),{type:'tel',inputMode:'tel',enterKeyHint:'done',
+     onKeyDown:e=>{if(e.key==='Enter'){e.preventDefault();confirm()}}})),
+   duplicate&&h('small',{role:'status'},'Rehberde kayıtlı · '+duplicate.name+(duplicate.phone?' · '+duplicate.phone:'')),
+   h('div',{className:'ot-actions'},
+    button('Vazgeç',()=>setCandidate(null)),
+    button(duplicate?'Kayıtlı Kaptanı Seç':'Kaydet ve Seç',confirm,{disabled:!valid,className:'ot-confirm-captain'})));
+ }
  return h('div',{className:'ot-captain'},
   h('div',{className:'ot-captain-grid'},
    h('div',{className:'ot-captain-name'},
+    h('div',{className:'ot-name-entry'},
     input('Kaptan adı soyadı',name,typeName,{
      role:'combobox',autoCapitalize:'words',autoCorrect:'off',spellCheck:false,enterKeyHint:'next',
      'aria-autocomplete':'list','aria-expanded':visible,'aria-controls':visible?listId:undefined,
@@ -9134,6 +9277,10 @@ function KoCaptainFields({value,change,rows,save,onlyMessage=false}){
      onFocus:()=>{setOpen(!existing);setActive(-1)},onKeyDown:keyDown,
      onBlur:()=>{setOpen(false);setActive(-1)}
     }),
+    !onlyMessage&&save&&button('+',()=>{
+     setOpen(false);setActive(-1);
+     setCandidate({name:existing?'':name,phone:existing?'':phone});
+    },{className:'ot-new-captain','aria-label':'Yeni Kaptan Ekle',title:'Yeni Kaptan Ekle'})),
     visible&&h('div',{className:'ot-results',role:'listbox',id:listId,'aria-label':'Kayıtlı kaptanlar',ref:listRef},
      matches.map((r,i)=>button(h(React.Fragment,null,
       h('span',{className:'ot-initial','aria-hidden':true},r.name.charAt(0).toLocaleUpperCase('tr-TR')),
@@ -9249,7 +9396,7 @@ function App() {
     const [form, setForm] = useState(() => {
         try {
             const saved = JSON.parse(localStorage.getItem('ko_transfer_draft_v1') || 'null');
-            return saved && typeof saved === 'object' ? { ...BF, ...saved } : BF;
+            return saved && typeof saved === 'object' ? { ...BF, ...saved, ...koTourFields(saved) } : BF;
         } catch (e) {
             return BF;
         }
@@ -10352,7 +10499,15 @@ function App() {
     };
     const gS = v => { if (!v || v.length < 2)
         return []; const s = nm(v); return LOCS.filter(l => nm(l.n).includes(s) || nm(l.q || '').includes(s)).slice(0, 10); };
-    const chL = (f, v) => { sf({ [f]: v }); setSugg(p => ({ ...p, [f]: gS(v) })); setShowSg(p => ({ ...p, [f]: true })); };
+    const chL = (f, v) => {
+        if (form.transferType==='tour' && f==='dropoff') {
+            const parsed=koTourFields({transferType:'tour',dropoff:v});
+            if (parsed.dropoffMaps) {
+                sf({dropoff:parsed.dropoff || form.dropoff,dropoffMaps:parsed.dropoffMaps});
+                setShowSg(p=>({...p,dropoff:false}));return;
+            }
+        }
+        sf({ [f]: v }); setSugg(p => ({ ...p, [f]: gS(v) })); setShowSg(p => ({ ...p, [f]: true })); };
     const selL = (f, n) => { sf({ [f]: n }); setShowSg(p => ({ ...p, [f]: false })); };
     const uPC = n => { const v = Math.max(1, Math.min(25, n)); const p = [...form.passengers]; while (p.length < v)
         p.push(emptyPassenger()); while (p.length > v)
@@ -10786,10 +10941,10 @@ function App() {
                 releaseSubmitLock(); setWizStep(1); tip('Aracı firma ve pozitif TL tutarı girin. İşin bir tarafı Ölmez olmalı.'); return;
             }
         }
-        if (!form.pickup || !form.dropoff) {
+        if (!form.pickup || !form.dropoff || (form.transferType==='tour' && !koTourFields(form).dropoff)) {
             releaseSubmitLock();
             setWizStep(1);
-            tip(form.transferType==='tour'?'Alış yerini ve tur programını girin':'Alış ve bırakış girin');
+            tip(form.transferType==='tour'?'Alış yerini ve tur adını girin':'Alış ve bırakış girin');
             return;
         }
         const baseDate = new Date(form.date);
@@ -11041,7 +11196,7 @@ function App() {
         const passengers = ensureQuickPassengers(n);
         const draft = {
             ...BF,
-            ...n,
+            ...n, ...koTourFields(n),
             extraStops: Array.isArray(n.extraStops) ? n.extraStops : [],
             passengers,
             passengerCount: Math.max(1, parseInt(n.passengerCount, 10) || passengers.length || 1)
@@ -11069,7 +11224,7 @@ function App() {
         } : {};
         setForm({
             ...BF,
-            ...n,
+            ...n, ...koTourFields(n),
             id: n.id,
             date: n.date || BF.date,
             time: n.time || BF.time,
@@ -11305,12 +11460,13 @@ function App() {
     };
     const getQ = locName => { const l = LOCS.find(x => x.n === locName); return l && l.q ? l.q : locName; };
     const MSG_RULE = '──────────────────';
-    const messagePlaceBlocks = (t, lang='tr') => {
+    const messagePlaceBlocks = (t, lang='tr', captain=false) => {
+        const info=koTourFields(t);
         const tour = t.transferType === 'tour';
         const [start, end, program, location, stop, route] =
-            lang==='ar' ? ['نقطة الانطلاق','نقطة الوصول','برنامج الجولة','الموقع','محطة','المسار'] :
-            lang==='en' ? ['Pickup location','Drop-off location','Tour itinerary','Map','Stop','Route'] :
-            ['Alış yeri','Bırakış yeri','Tur programı','Konum','Ara durak','Rota'];
+            lang==='ar' ? ['نقطة الانطلاق','نقطة الوصول','الجولة','الموقع','محطة','المسار'] :
+            lang==='en' ? ['Pickup location','Drop-off location','Tour','Map','Stop','Route'] :
+            ['Alış yeri','Bırakış yeri','Tur','Konum','Ara durak','Rota'];
         const format = v => lang==='ar' ? '\u2066'+v+'\u2069' : v;
         function place(icon, label, text, map) {
             const {name, url} = koLocMaps(text, map);
@@ -11324,16 +11480,20 @@ function App() {
             place('📍', start, t.pickup, t.pickupMaps),
             chosen && '🛣 *'+route+':* '+format(chosen.n),
             (t.extraStops || []).filter(Boolean).map((v,i)=>place('🛑',stop+' '+(i+1),v)).filter(Boolean).join('\n'),
-            place(tour ? '🗺️' : '🏁',tour ? program : end,t.dropoff,t.dropoffMaps)
+            tour ? [
+                info.dropoff && '🗺️ *'+program+':* '+format(info.dropoff),
+                info.dropoffMaps && '🗺️ *'+location+':* '+format(info.dropoffMaps)
+            ].filter(Boolean).join('\n') : place('🏁',end,t.dropoff,t.dropoffMaps),
+            tour && captain && info.tourProgram && '📋 *Tur Programı:* '+info.tourProgram
         ].filter(Boolean);
     };
-    const messagePlaces = (t,lang) => {
-        const blocks=messagePlaceBlocks(t,lang);
+    const messagePlaces = (t,lang,captain=false) => {
+        const blocks=messagePlaceBlocks(t,lang,captain);
         return blocks.length ? '\n'+blocks.join('\n\n')+'\n' : '';
     };
     const previewMessage = (text, message) => {
         if (!message || !['drv','cus'].includes(message.tp)) return text;
-        const blocks=messagePlaceBlocks(message.t,message.tp==='drv' ? 'tr' : message.lang);
+        const blocks=messagePlaceBlocks(message.t,message.tp==='drv' ? 'tr' : message.lang,message.tp==='drv');
         if (blocks.length<2) return text;
         const places=blocks.join('\n\n');
         const start=text.indexOf(places);
@@ -11363,7 +11523,7 @@ function App() {
         msg += '🗓️ *Tarih:* ' + dt + '\n';
         msg += '🕒 *Saat:* ' + (t.time || '—') + '\n';
         if (flight) msg += '✈️ *Uçuş:* ' + flight + '\n';
-        msg += messagePlaces(t, 'tr');
+        msg += messagePlaces(t, 'tr', true);
         const kisi = paxList.length || t.passengerCount || 0;
         if (px) msg += '\n*MİSAFİR LİSTESİ (' + kisi + ' KİŞİ)*\n' + MSG_RULE + '\n' + px + '\n';
         else if (kisi) msg += '\n*MİSAFİR (' + kisi + ' KİŞİ)*\n' + MSG_RULE + '\n';
@@ -11609,7 +11769,10 @@ function App() {
                     field('İş Veren', input({ list: quickAgencyListId, defaultValue: partyLabel(q.givenBy), onBlur: e => quickInputSet({ givenBy: partyValue(e.target.value) }), placeholder: 'Acenta / Ölmez' })),
                     field('İşi Alan', input({ list: quickAgencyListId, defaultValue: partyLabel(q.assignedTo), onBlur: e => quickInputSet({ assignedTo: partyValue(e.target.value) }), placeholder: 'Acenta / Ölmez' })),
                     field('Alış', input({ defaultValue: q.pickup || '', onBlur: e => quickInputSet({ pickup: e.target.value }), placeholder: 'Alış noktası' }), true),
-                    field(q.transferType==='tour'?'Tur programı':'Bırakış yeri', input({ defaultValue: q.dropoff || '', onBlur: e => quickInputSet({ dropoff: e.target.value }), placeholder: q.transferType==='tour'?'Tur programı':'Bırakış noktası' }), true),
+                    field(q.transferType==='tour'?'Tur Adı':'Bırakış yeri', input({ defaultValue: q.dropoff || '', onBlur: e => quickInputSet({ dropoff: e.target.value }), placeholder: q.transferType==='tour'?'Örn. Bursa Turu':'Bırakış noktası' }), true),
+                    q.transferType==='tour' && React.createElement("div",{className:"ot-program-field"},
+                        React.createElement("span",null,"Tur Programı",React.createElement("small",null,"Yalnızca kaptana")),
+                        React.createElement(KoProgramEditor,{key:q.id||'new',value:q.tourProgram||'',onChange:v=>quickInputSet({tourProgram:v})})),
                     field('Yolcu', input({ defaultValue: pax.name || '', onBlur: e => quickPassengerInputSet('name', e.target.value), placeholder: 'Yolcu adı' })),
                     field('Yolcu Tel', input({ defaultValue: pax.phone || '', onBlur: e => quickPassengerInputSet('phone', e.target.value), placeholder: 'Telefon', inputMode: 'tel', autoComplete: 'tel' })),
                     field('TC / Pasaport', input({ defaultValue: passengerIdDisplay(pax), onBlur: e => quickPassengerIdInputSet(e.target.value), placeholder: 'TC veya Pasaport No' })),
@@ -12128,7 +12291,8 @@ function App() {
         const gvn = partyLabel(t.givenBy) || '—';
         const asg = partyLabel(t.assignedTo) || '—';
         const pickupLM = koLocMaps(t.pickup, t.pickupMaps);
-        const dropoffLM = koLocMaps(t.dropoff, t.dropoffMaps);
+        const programInfo = koTourFields(t);
+        const dropoffLM = t.transferType==='tour' ? {name:programInfo.dropoff,url:programInfo.dropoffMaps} : koLocMaps(t.dropoff, t.dropoffMaps);
         const pickup = pickupLM.name || '—';
         const dropoff = dropoffLM.name || '—';
         const pasName = (t.passengers && t.passengers[0] && t.passengers[0].name) || '';
@@ -12278,6 +12442,9 @@ function App() {
                         ),
                         t.altAcenta && React.createElement("span", { style: { background: 'var(--p-tint-2)', color: 'var(--p-ink)', WebkitTextFillColor: 'var(--p-ink)', border: '1px solid var(--p-accent)', borderRadius: 6, padding: '3px 7px', fontSize: 10, fontWeight: 450 } }, 'Alt: ' + t.altAcenta)
                     ),
+                    programInfo.tourProgram && React.createElement("div", {className:"ot-program-summary"},
+                        React.createElement("strong",null,"Tur Programı · Kaptan"),
+                        React.createElement("div",null,programInfo.tourProgram)),
                     t.notes && React.createElement("div", { style: { gridColumn: '1 / -1', background: 'var(--p-white)', borderRadius: 9, padding: '8px 10px', border: '1px solid var(--p-line-3)' } },
                         React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'uppercase' } }, '📝 Not'),
                         React.createElement("div", { style: { fontSize: 12, color: TX, marginTop: 2, lineHeight: 1.4 } }, t.notes)
@@ -14194,9 +14361,12 @@ function App() {
                         React.createElement("input", { className: "inp", value: s, onChange: e => { const st = [...form.extraStops]; st[i] = e.target.value; sf({ extraStops: st }); }, placeholder: 'Ara Durak ' + (i + 1), style: { flex: 1 } }),
                         React.createElement("button", { onClick: () => sf({ extraStops: form.extraStops.filter((_, j) => j !== i) }), style: { background: 'var(--p-neg-soft)', color: R, border: 'none', borderRadius: 8, padding: '9px 11px', fontSize: 13, flexShrink: 0, cursor: 'pointer' } }, "\u2715")))),
                     React.createElement("button", { onClick: () => sf({ extraStops: [...(form.extraStops || []), ''] }), style: { background: 'transparent', color: NAV, border: '1.5px dashed ' + BOR, borderRadius: 11, padding: '0 12px', minHeight: 40, fontWeight: 500, fontSize: 12.5, cursor: 'pointer' } }, "+ Ara Durak"),
-                    React.createElement(LocIn, { field: "dropoff", lbl: form.transferType==='tour'?'Tur programı': "\uD83C\uDFAF B\u0131rak\u0131\u015F Noktas\u0131", value: form.dropoff, sugg: sugg.dropoff, show: showSg.dropoff, onChange: chL, onSel: selL, onFocus: () => { if (form.dropoff.length > 1)
+                    React.createElement(LocIn, { field: "dropoff", lbl: form.transferType==='tour'?'Tur Adı': "\uD83C\uDFAF B\u0131rak\u0131\u015F Noktas\u0131", value: form.dropoff, sugg: sugg.dropoff, show: showSg.dropoff, onChange: chL, onSel: selL, onFocus: () => { if (form.dropoff.length > 1)
                             setShowSg(p => ({ ...p, dropoff: true })); }, onBlur: () => setTimeout(() => setShowSg(p => ({ ...p, dropoff: false })), 180) }),
-                    React.createElement("input", { className: "inp", value: form.dropoffMaps || '', onChange: e => sf({ dropoffMaps: e.target.value }), placeholder: form.transferType==='tour'?'Tur konumu (isteğe bağlı)':'🎯 Varış maps adresi / linki (ops.)', inputMode: 'url', style: { fontSize: 12, marginTop: -2 } }),
+                    form.transferType==='tour' && React.createElement("div",{className:"ot-program-field"},
+                        React.createElement("span",null,"Tur Programı",React.createElement("small",null,"Yalnızca kaptana")),
+                        React.createElement(KoProgramEditor,{key:form.id||'new',value:form.tourProgram||'',onChange:v=>sf({tourProgram:v})})),
+                    React.createElement("input", { className: "inp", value: form.dropoffMaps || '', onChange: e => sf({ dropoffMaps: e.target.value }), placeholder: form.transferType==='tour'?'Tur konumu bağlantısı (isteğe bağlı)':'🎯 Varış maps adresi / linki (ops.)', inputMode: 'url', style: { fontSize: 12, marginTop: -2 } }),
                     React.createElement("div", null,
                         React.createElement("span", { className: "lbl" }, "\uD83D\uDEE4\uFE0F Rota"),
                         React.createElement("div", { className: "ko-route-choices", style: { display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 5 } }, ROTALAR.filter(r => r.id !== 'free').map(r => (React.createElement("button", { key: r.id, type: "button", className: "lg-choice ko-route-choice" + (form.route === r.id ? " is-active ko-selected-gold" : ""), 'aria-pressed': form.route === r.id, onClick: () => sf({ route: form.route === r.id ? BF.route : r.id, routeBridge: '' }), style: { background: form.route === r.id ? NAV : INP, color: form.route === r.id ? 'var(--p-white)' : TX, border: 'none', borderRadius: 8, padding: '7px 3px', cursor: 'pointer', fontSize: '10px', fontWeight: 450, textAlign: 'left' } },
@@ -14554,7 +14724,7 @@ function App() {
                     const bags = bagCount(form);
                     const amt = moneyValue(form.paymentAmount);
                     const curSym = form.paymentCurrency === 'USD' ? '$' : form.paymentCurrency === 'EUR' ? '€' : form.paymentCurrency === 'KWD' ? 'KD' : '₺';
-                    const routeTxt = (form.pickup ? shortLoc(form.pickup) : 'Alış') + ' → ' + (form.dropoff ? shortLoc(form.dropoff) : form.transferType==='tour'?'Tur programı':'Bırakış');
+                    const routeTxt = (form.pickup ? shortLoc(form.pickup) : 'Alış') + ' → ' + (form.dropoff ? shortLoc(form.dropoff) : form.transferType==='tour'?'Tur Adı':'Bırakış');
                     const payTxt = form.paymentToMe ? 'Ödeme bana' : (form.paymentCollect === 'no' ? 'Tahsilat yok' : (amt > 0 ? (curSym + fr(amt)) : 'Tutar yok'));
                     const summary = wizStep === 1
                         ? (routeTxt + ' · ' + (form.date ? koPrettyDate(form.date) : '—') + ' ' + (form.time || ''))
