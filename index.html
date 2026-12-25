@@ -474,43 +474,31 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   .of-search>span:after{content:"";position:absolute;right:-5px;bottom:-2px;background:#576c75;width:6px;height:1.6px;transform:rotate(45deg)}
   .view-hesap .of-search>input[type=search]{width:100%;min-width:0;min-height:44px;border:0!important;background:none!important;box-shadow:none!important;font-size:16px!important;margin:0!important;padding:0!important;outline:none;color:var(--of-ink)}
   .of-caret{display:block;flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);justify-self:center;color:#617a81}
-  .of-split,.of-transfers{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
-  .of-split{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .of-transfers{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
   .of-section{border:1px solid var(--of-edge);border-radius:14px;background:white}
-  .of-bucket.credit,.of-sum.credit,.of-field.credit{--of-tone:var(--of-green);--of-bg:#edf7f3;--of-edge:#d6e9e1}
-  .of-bucket.debit,.of-sum.debit,.of-field.debit{--of-tone:var(--of-red);--of-bg:#fcf1f2;--of-edge:#f0dcdf}
-  .of-bucket{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
-  .of-bucket-top,.ko-account-root-card button.of-company{
-    display:grid;grid-template-columns:minmax(0,1fr);justify-items:end;align-content:center;
-    gap:4px;width:100%;padding:10px 12px;min-height:58px;border-radius:12px;text-align:right;
-    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-synthesis:none
-  }
-  .of-bucket-top{background:var(--of-bg);color:var(--of-tone);border:1px solid var(--of-edge)}
-  .of-bucket-top>span{font-size:12px;font-weight:450}
-  .of-bucket-top>strong{font-size:clamp(12px,3.65cqi,15px);font-weight:500}
-  .ko-account-root-card button.of-company{
-    border:1px solid #e3e9eb;background:#fff;box-shadow:0 1px 3px #152b3506;
-    color:#253b44;font-weight:400
-  }
-  .of-company .of-name{font-size:clamp(12px,3.4cqi,13.5px);letter-spacing:-.1px;font-weight:400;overflow-wrap:anywhere;white-space:normal}
-  .of-company .of-amount,.of-bucket-top>strong{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.1px}
-  .of-company .of-amount{font-weight:450;color:var(--of-tone);font-size:clamp(12px,3.55cqi,14px)}
+  .of-sum.credit,.of-field.credit{--of-tone:var(--of-green);--of-bg:#edf7f3;--of-edge:#d6e9e1}
+  .of-sum.debit,.of-field.debit{--of-tone:var(--of-red);--of-bg:#fcf1f2;--of-edge:#f0dcdf}
   .of-heading>b,.of-info>b{font-size:var(--of-size);font-weight:560;overflow-wrap:anywhere}
   .ko-account-root-card button.of-group{display:grid;align-items:center;gap:10px;width:100%;padding:13px}
   .of-section .of-group .of-heading b{color:var(--of-tone);font-weight:540}
-  @container firm (min-width:700px){
-    .of-bucket{gap:8px}
-    .of-bucket-top,.ko-account-root-card button.of-company{
-      grid-template-columns:minmax(0,1fr) minmax(116px,max-content);gap:18px;align-items:center;
-      min-height:50px;padding:12px 16px
-    }
-    .of-bucket-top>span{font-size:13px}
+  .view-hesap .ko-account-root-card .ko-account-firm-bucket{
+    min-width:0;border-color:var(--ko-side-line)!important;background:var(--ko-side-paper)!important;box-shadow:none!important
   }
-  @container firm (max-width:355px){
-    .of-split{gap:7px}
-    .of-bucket-top,.ko-account-root-card button.of-company{padding:9px 7px}
-    .of-company .of-amount,.of-bucket-top>strong{font-size:clamp(10.5px,3.8cqi,12px)}
+  .view-hesap .ko-account-root-card .ko-account-split-grid .ko-account-firm-bucket-head{
+    background:var(--ko-side-surface)!important;border-color:var(--ko-side-line)!important;
+    border-inline-start:3px solid var(--ko-side-accent)!important
   }
+  .view-hesap .ko-account-root-card .ko-account-firm-bucket :is(.ko-account-firm-bucket-title,.ko-account-firm-bucket-total){
+    color:var(--ko-side-ink)!important;-webkit-text-fill-color:var(--ko-side-ink)!important
+  }
+  .view-hesap .ko-account-root-card .ko-account-firm-bucket .ko-account-firm-card{border-color:var(--ko-side-line)!important;background:#fff!important;box-shadow:none!important}
+  .view-hesap .ko-account-root-card .ko-account-firm-bucket .ko-account-firm-card-title :is(.is-pos,.is-neg,.ko-account-firm-tl-chip){
+    color:var(--ko-side-ink)!important;-webkit-text-fill-color:var(--ko-side-ink)!important
+  }
+  .view-hesap .ko-account-root-card .ko-account-firm-bucket .ko-account-firm-tl-chip{white-space:nowrap!important}
+
+  .view-hesap .ko-account-root-card :is(.ko-account-firm-bucket-title,.ko-account-firm-bucket-count,.ko-account-firm-card-copy small,.ko-account-summary-net,.ko-account-summary-line,.ko-account-action-head,.ko-acc-kicker,.ko-acc-kicker>span,.of-open-count,.of-field>small,.of-agency small,.of-gain,.of-share),
+  .app-shell .lg-profit-detail-label{ text-transform:none!important }
   .of-heading,.of-sum,.of-info,.of-field,.of-date,.of-current>div{display:grid;gap:3px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;min-width:0}
   .ko-account-root-card [class^="of-"] small,.of-route,.of-empty{font-size:11.5px;font-weight:430;line-height:1.32;color:var(--of-dim);overflow-wrap:anywhere}
   .of-sum{text-align:right;white-space:nowrap}
@@ -576,7 +564,6 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   .of-notes>span{white-space:nowrap}
   .of-gain{margin-left:auto;color:#245368;font-weight:500}
   @container firm (min-width:700px){
-    .of-split{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .of-job{grid-template-columns:minmax(0,1fr) minmax(320px,43%);padding:13px 16px;gap:5px 18px;align-items:center}
     .of-job-top{align-items:center}
     .of-figures{border-top:none;padding-top:0}
@@ -591,7 +578,7 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
     .ko-account-root-card button.of-edit{grid-template-columns:48px minmax(0,1fr);gap:7px}
     .ko-account-root-card button.of-settle{width:60px}
   }
-  @media(hover:hover){.ko-account-root-card button:is(.of-company,.of-edit):hover{background:#f7fafb}}
+  @media(hover:hover){.ko-account-root-card button.of-edit:hover{background:#f7fafb}}
 
   .view-hesap .ko-account-root-card .ko-acc-kicker{
     display:flex;align-items:center;gap:9px;color:#536466!important;-webkit-text-fill-color:#536466!important
@@ -7618,13 +7605,13 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
         const field = (label,value,sub,cls='') => el('span',{className:'of-field '+cls},
             el('small',null,label),el('b',null,value),sub && el('small',null,sub));
         const agency = String(t.altAcenta || '').trim();
-        const party = alt ? 'Verilen ücret' : agency && !special ? 'Anlaşma' : 'Araç';
+        const party = alt ? 'Verilen Ücret' : agency && !special ? 'Anlaşma' : 'Araç';
         const type = (TIPLER.find(x=>x.id === t.transferType)||{}).n;
         const driver = agency && accountFirmKey(agency) === accountFirmKey(t.driverName) ? '' : t.driverName;
         const meta = [type === 'Tur' && /tur$/i.test(route) ? '' : type,vehicle,driver].filter(v=>v && v!=='—').join(' · ');
         const agencyFee = transferAltAcentaTRYValue(t);
         const agencyFX = foreign(t.altAcentaRaw, t.altAcentaCurrency);
-        const agencyLabel = agencyFee > 0 ? (agencyFX ? agencyFX+' · ' : '')+tl(agencyFee) : 'Ücret girilmedi';
+        const agencyLabel = agencyFee > 0 ? (agencyFX ? agencyFX+' · ' : '')+tl(agencyFee) : 'Ücret Girilmedi';
         return el('article',{key:[t.id || idx,t.kaynak,t.yon].join('-'),className:'of-job'+(settled?' closed':'')},
             el('div',{className:'of-job-top'},
                 el('button',{type:'button',className:'of-edit',onClick:()=>openTransferFromHesap(t),
@@ -7638,16 +7625,16 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                     onClick:()=>togSettle(t.id,keys,!settled)},settled?'Kapalı':'Açık')),
             el('div',{className:'of-figures'},
                 !broker && field('Müşteri',tl(amount),collected),
-                field(broker ? 'Aracı payı' : party,tl(fee),cost),
-                field(Math.abs(n)<.005?'Net bakiye':n>0?'Alacak':'Borç',usd?signedUsdText(n):signedTL(n),
+                field(broker ? 'Aracı Payı' : party,tl(fee),cost),
+                field(Math.abs(n)<.005?'Net Bakiye':n>0?'Alacak':'Borç',usd?signedUsdText(n):signedTL(n),
                     usd ? tl(accountRowUsdTlEquivalent(t)) : null,'of-net '+ink(n))),
             agency && !special && el('div',{className:'of-agency'},
-                el('span',null,el('small',null,'Alt acenta'),el('b',null,partyLabel(agency))),
-                !alt && el('span',{className:'of-agency-fee'},el('small',null,'Verilen ücret'),el('b',null,agencyLabel))),
+                el('span',null,el('small',null,'Alt Acenta'),el('b',null,partyLabel(agency))),
+                !alt && el('span',{className:'of-agency-fee'},el('small',null,'Verilen Ücret'),el('b',null,agencyLabel))),
             (showShare || kdv.active || (!broker && (profit!==0 || agency))) && el('div',{className:'of-notes'},
-                showShare && textPart('share','Nete dahil hakediş '+signedTL(alt?share:-share)),
-                kdv.active && textPart('tax','KDV hariç '+tl(kdv.base)+' · KDV '+tl(kdv.amount)),
-                !broker && (profit!==0 || agency) && el('span',{className:'of-gain '+ink(profit)},'Ölmez neti ',el('b',null,signedTL(profit)))));
+                showShare && textPart('share','Nete Dahil Hakediş '+signedTL(alt?share:-share)),
+                kdv.active && textPart('tax','KDV Hariç '+tl(kdv.base)+' · KDV '+tl(kdv.amount)),
+                !broker && (profit!==0 || agency) && el('span',{className:'of-gain '+ink(profit)},'Ölmez Kalan ',el('b',null,signedTL(profit)))));
     };
     const renderAccountBox = (opts, children) => {
         const open = !!opts.open;
@@ -7720,7 +7707,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                         React.createElement("input", { className: "inp", value: adjForm.note, onChange: e => setAdjForm(f => ({ ...f, note: e.target.value })) }))),
                 React.createElement("div", { className: "ko-payment-footer" },
                     React.createElement("span", { "aria-live": "polite" },
-                        received ? 'Alacaktan düşer' : 'Borçtan düşer',
+                        received ? 'Alacaktan Düşer' : 'Borçtan Düşer',
                         amount > 0 && React.createElement("b", null, paymentTlText(amount))),
                     React.createElement("button", { type: "submit", className: "ko-payment-save", disabled: !(amount > 0) }, "Ödemeyi Kaydet"))),
             rows.length > 0 && React.createElement("details", { className: "ko-payment-history" },
@@ -7767,7 +7754,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
         const { count, toplamHakedis, aldigim, verdigim, payAl, payVer, net } = summary;
         const bosMu = count === 0;
         const grup = (baslik, arr, isPlus) => arr.length ? React.createElement("div", { style: { marginBottom: 10 } },
-            React.createElement("div", { style: { fontSize: 10.5, fontWeight: 600, color: SB, letterSpacing: .1 + 'em', textTransform: 'uppercase', marginBottom: 6 } }, baslik),
+            React.createElement("div", { style: { fontSize: 10.5, fontWeight: 600, color: SB, letterSpacing: .1 + 'em', textTransform: 'none', marginBottom: 6 } }, baslik),
             React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 5 } },
                 arr.map(x => React.createElement("div", {
                     key: x.id, className: "ko-account-commission-row"
@@ -7782,7 +7769,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                         React.createElement("div", { style: { fontSize: 10.5, color: SB, marginTop: 1 } }, 'hakediş ' + fr(x.total) + '₺')))))) : null;
         return renderAccountBox({
             title: 'Tur Hakedişleri', tone: 'commissions',
-            sub: bosMu ? 'Açık hakediş yok' : count + ' açık tur · Transfer netine dahil',
+            sub: bosMu ? 'Açık Hakediş Yok' : count + ' Açık Tur · Transfer Netine Dahil',
             accent: 'var(--p-accent)',
             open: openHakedisPanel,
             onToggle: () => setOpenHakedisPanel(v => !v),
@@ -7792,22 +7779,22 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
             React.createElement(FirmCommissionEditor, { key: firm, rows, sT, tip }),
             bosMu
                 ? React.createElement("div", { style: { fontSize: 11, color: SB, textAlign: 'center', padding: '12px 8px', background: INP, borderRadius: 10, border: '1px dashed ' + BOR, lineHeight: 1.45 } },
-                    'Bu firmada açık tur hakedişi yok.')
+                    'Bu firmada Açık Tur hakedişi yok.')
                 : React.createElement(React.Fragment, null,
                     grup('Hakediş · firmadan alacağım', verdigim, true),
                     grup('Hakediş · firmaya ödeyeceğim', aldigim, false),
                     React.createElement("div", { style: { borderTop: '1px solid ' + BOR, paddingTop: 9, marginTop: 2 } },
                         React.createElement("div", { className: "ko-account-detail-amount", style: { color: SB } },
-                            React.createElement("span", null, 'Toplam hakediş (' + count + ' açık tur)'),
+                            React.createElement("span", null, 'Toplam Hakediş (' + count + ' Açık Tur)'),
                             React.createElement("span", { style: { fontVariantNumeric: 'tabular-nums' } }, fr(toplamHakedis) + '₺')),
                         payAl > 0 && React.createElement("div", { className: "ko-account-detail-amount", style: { color: SB } },
-                            React.createElement("span", null, 'Firmadan alınacak'),
+                            React.createElement("span", null, 'Firmadan Alınacak'),
                             React.createElement("span", { style: { color: G, fontVariantNumeric: 'tabular-nums' } }, '+' + fr(payAl) + '₺')),
                         payVer > 0 && React.createElement("div", { className: "ko-account-detail-amount", style: { color: SB } },
-                            React.createElement("span", null, 'Firmaya ödenecek'),
+                            React.createElement("span", null, 'Firmaya Ödenecek'),
                             React.createElement("span", { style: { color: R, fontVariantNumeric: 'tabular-nums' } }, '−' + fr(payVer) + '₺')),
                         React.createElement("div", { className: "ko-account-detail-amount", style: { marginTop: 7, padding: '7px 9px', borderRadius: 10, background: net >= 0 ? 'var(--p-pos-soft)' : 'var(--p-neg-soft)', border: '1px solid ' + (net >= 0 ? 'var(--p-pos-bd)' : 'var(--p-neg-bd)') } },
-                            React.createElement("span", { style: { fontSize: 11, fontWeight: 500, color: TX } }, 'Net hakediş payı'),
+                            React.createElement("span", { style: { fontSize: 11, fontWeight: 500, color: TX } }, 'Net Hakediş Payı'),
                             React.createElement("span", { style: { color: net >= 0 ? G : R } }, hesapMoney(net)))))));
     };
     const renderHesapBolum = (baslik, liste, direction) => {
@@ -7883,12 +7870,12 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                     : otherMovement.net + debtNetTL;
                 const koKicker = (txt, extra) => React.createElement("div", {
                     key: 'k' + txt, className: "ko-acc-kicker",
-                    style: Object.assign({ fontSize: 10.5, fontWeight: 640, color: SB, textTransform: 'uppercase', padding: '4px 2px 0' }, extra || {})
+                    style: Object.assign({ fontSize: 10.5, fontWeight: 640, color: SB, textTransform: 'none', padding: '4px 2px 0' }, extra || {})
                 }, React.createElement("span", null, txt));
                 return React.createElement(React.Fragment, null,
                     el('div',{className:'of-current'},
                         el('button',{type:'button','aria-label':'Tüm firmalar',onClick:()=>{setDetayT(null);setFirmSearch('');}},caret()),
-                        el('div',null,el('b',null,sel),el('small',{className:'of-open-count'},openRecordCount ? openRecordCount+' açık kayıt' : 'Açık kayıt yok'))),
+                        el('div',null,el('b',null,sel),el('small',{className:'of-open-count'},openRecordCount ? openRecordCount+' Açık Kayıt' : 'Açık Kayıt Yok'))),
                     (function () {
                         const pos = displayNet >= 0;
                         const netTxt = jabir ? signedUsdText(displayNet)
@@ -7903,7 +7890,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                             className: "ko-account-flat-ledger ko-account-balance " + (displayNet === 0 ? 'is-balanced' : pos ? 'is-rec' : 'is-pay')
                         },
                             React.createElement("button", { type: "button", className: "ko-account-summary-net", "aria-expanded": openFirmBalance, onClick: () => setOpenFirmBalance(v => !v) },
-                                React.createElement("span", null, displayNet === 0 ? 'Açık bakiye yok' : pos ? 'Ölmez alacaklı' : 'Ölmez borçlu'),
+                                React.createElement("span", null, displayNet === 0 ? 'Açık Bakiye Yok' : pos ? 'Ölmez Alacaklı' : 'Ölmez Borçlu'),
                                 React.createElement("b", { className: "ko-account-summary-total" }, netTxt,
                                     jabir ? React.createElement("small", null, '(' + fmtTl(displayTlNet) + ')') : null),
                                 React.createElement("span", { className: "ko-account-summary-chevron", "aria-hidden": true }, openFirmBalance ? '−' : '+')),
@@ -7915,7 +7902,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                                     React.createElement("span", null, "Transfer Ayı"),
                                     React.createElement("input", { type: "month", className: "ko-hesap-month-input", value: ay, onChange: e => setAy(e.target.value) })),
                                 React.createElement("div", { className: "ko-account-summary-lines" },
-                                    cell('m0', 'Açık kayıt', String(mtsOpen.length), TX),
+                                    cell('m0', 'Açık Kayıt', String(mtsOpen.length), TX),
                                     cell('mnet', 'Aylık Net', jabir ? signedUsdText(monthUsdTotals.net) : signedTL(mAl - mVer),
                                         (jabir ? monthUsdTotals.net : mAl - mVer) >= 0 ? G : R,
                                         jabir ? '(' + fmtTl(monthUsdTlTotals.net) + ')' : null),
@@ -7932,7 +7919,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                     koKicker('Diğer Hesap İşlemleri', { marginTop: 6 }),
                     React.createElement("section", { className: "ko-account-flat-ledger ko-account-other-ledger", "aria-label": "Diğer Hesap İşlemleri" },
                         React.createElement("button", { type: "button", className: "ko-account-summary-net", "aria-expanded": openOtherFirmAccounts, onClick: () => setOpenOtherFirmAccounts(v => !v) },
-                            React.createElement("span", null, "Diğer işlemlerin neti"),
+                            React.createElement("span", null, "Diğer İşler"),
                             React.createElement("b", { className: "ko-account-summary-total", style: { '--ko-balance-ink': otherNet < 0 ? R : otherNet > 0 ? G : TX } },
                                 jabir ? signedUsdText(otherNet) : signedTL(otherNet)),
                             React.createElement("span", { className: "ko-account-summary-chevron", "aria-hidden": true }, openOtherFirmAccounts ? '−' : '+')),
@@ -7941,7 +7928,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                         brokerRows.length > 0 && renderHesapBolum('Aracı firma payları', brokerRows),
                         renderHakedisPanel(sel, ts, firmOpenCommissionSummary(sel, ts)),
                         debtRows.length > 0 && renderAccountBox({
-                            title: 'Ek alacak ve borçlar',
+                            title: 'Ek Alacak ve Borçlar',
                             sub: openDebtPanel ? null : debtRows.length + ' bağımsız kayıt bu firmayla birleşti',
                             accent: 'var(--p-info)',
                             open: openDebtPanel,
@@ -7975,23 +7962,49 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
 	                    const signVal = jabirFirm ? netUsd : netVal;
 	                    const totalVal = jabirFirm ? netUsdTl : netVal;
 	                    if (openTs.length === 0 && openDebtRows.length === 0 || Math.abs(signVal) < 0.005) return null;
-                    return { firm, signVal, totalVal, usd:jabirFirm };
+                    return { firm, signVal, totalVal, usd:jabirFirm, transferCount:openTs.length, debtCount:openDebtRows.length };
                 }).filter(Boolean).sort((a, b) => Math.abs(b.totalVal) - Math.abs(a.totalVal) || String(a.firm).localeCompare(String(b.firm), 'tr'));
                 const alacakSummaries = firmSummaries.filter(x => x.signVal > 0);
                 const verecekSummaries = firmSummaries.filter(x => x.signVal < 0);
                 const totalAlacak = alacakSummaries.reduce((s, x) => s + Math.abs(x.totalVal), 0);
                 const totalVerecek = verecekSummaries.reduce((s, x) => s + Math.abs(x.totalVal), 0);
-                const renderFirmRow = ({firm,signVal,usd}) =>
-                    el('button',{key:firm,type:'button',className:'of-company',onClick:()=>setSel(firm)},
-                        el('span',{className:'of-name'},firm),
-                        el('span',{className:'of-amount'},usd ? signedUsdText(signVal) : signedTL(signVal)));
-                const koFirmGroup = (kind,title,total,rows) => el('section',{className:'of-bucket '+kind},
-                    el('div',{className:'of-bucket-top'},el('span',null,title),
-                        el('strong',null,tl(total))),
-                    rows.length ? rows.map(renderFirmRow) : el('div',{className:'of-empty'},'Açık bakiye yok.'));
-                return el('div',{className:'of-split'},
-                    koFirmGroup('credit','Alacaklar',totalAlacak,alacakSummaries),
-                    koFirmGroup('debit','Borçlar',totalVerecek,verecekSummaries));
+                const firmCardUsdRate = buyingRate(rates,'USD');
+                const renderFirmRow = ({firm,signVal,totalVal,usd,transferCount,debtCount}) => {
+                    const isRec = signVal >= 0;
+                    const cardUsd = firmCardUsdRate>0 ? Math.abs(totalVal)/firmCardUsdRate : null;
+                    return React.createElement("button", {
+                        key: firm,
+                        type: "button",
+                        className: "ko-account-firm-card " + (isRec ? 'is-rec' : 'is-pay'),
+                        onClick: () => setSel(firm)
+                    },
+                        React.createElement("div", { className: "ko-account-firm-card-title" },
+                            React.createElement("div", { className: "ko-account-firm-card-copy" },
+                                React.createElement("b", null, firm),
+                                React.createElement("small", null, transferCount + " Transfer" + (debtCount ? " · " + debtCount + " Ek Hesap" : ""))),
+                            usd
+                                ? React.createElement("span", { className: isRec ? "is-pos" : "is-neg" },
+                                    signedUsdText(signVal),
+                                    React.createElement("span", { style: { fontSize: 10.5, fontWeight: 450, opacity: .75, marginLeft: 3 } }, '(' + fmtTl(totalVal) + ')'))
+                                : React.createElement("div", { className: (isRec ? "is-pos" : "is-neg") + " ko-account-firm-amount-stack" },
+                                    React.createElement("span", { className: "ko-account-firm-tl-chip" }, signedTL(signVal)),
+                                    firmCardUsdRate>0 && React.createElement("span", { className: "ko-account-firm-usd-chip" }, '(' + fmtUsdPrecise(cardUsd) + ')'))));
+                };
+                const koFirmGroup = (kind, title, total, rows) => React.createElement("section", { key: kind, className: "ko-account-firm-bucket is-" + kind },
+                    React.createElement("div", { className: "ko-account-firm-bucket-head" },
+                        React.createElement("div", { className: "ko-account-firm-bucket-title" }, title),
+                        React.createElement("div", { className: "ko-account-firm-bucket-count" },
+                            rows.length ? rows.length + ' Firma' : 'Boş'),
+                        React.createElement("div", { className: "ko-account-firm-bucket-total" },
+                            (kind === 'rec' ? '+' : '−') + cardLira(total) + " ₺")),
+                    React.createElement("div", { className: "ko-account-firm-bucket-cards" },
+                        rows.length
+                            ? rows.map(renderFirmRow)
+                            : React.createElement("div", { className: "ko-account-firm-bucket-empty" }, "Yok")));
+                return React.createElement("div", { className: "ko-account-split-grid" },
+                    koFirmGroup('rec', 'Alacak', totalAlacak, alacakSummaries),
+                    koFirmGroup('pay', 'Verecek', totalVerecek, verecekSummaries),
+                    null);
             })()
         )));
 }
@@ -12148,7 +12161,7 @@ function App() {
         if (vehiclePayNum > 0) _payRows.push(['İşi Yapan', cardLira(vehiclePayNum) + '₺' + (t.vehiclePaid ? '  ✓' : ''), 500, (e => { e.stopPropagation(); toggleVehiclePaid(t.id); }), t.vehiclePaid ? '#0B7C55' : 'var(--p-ink-2)']);
         if (_altPay > 0) {
             _payRows.push(['Alt Acenta', cardLira(_altPay) + '₺', 500, null, 'var(--p-ink-2)']);
-            if (!isOpen && hasOlmezDisplayNet(t)) _payRows.push(['Ölmez neti', (tk<0?'−':'')+cardLira(tk)+'₺', 570, null, tk<0?R:G]);
+            if (!isOpen && hasOlmezDisplayNet(t)) _payRows.push(['Ölmez Kalan', (tk<0?'−':'')+cardLira(tk)+'₺', 570, null, tk<0?R:G]);
         }
         if (remDisp) _payRows.push(['Kalan', remDisp.main, 620, null, 'var(--p-brand)']);
         return React.createElement("div", { key: t.id, className: 'tcard ' + typeClass + ' status-' + (t.status || 'normal') + (_isCompleted ? ' is-completed' : '') + (_payDone ? ' is-paid' : '') + (isOpen ? ' is-open' : ''), "data-transfer-id": t.id, style: { borderLeft: '3px solid ' + _tc } },
@@ -12183,7 +12196,7 @@ function App() {
                             : React.createElement("span", { style: { fontSize: 10.5, color: 'var(--p-ink-5)', WebkitTextFillColor: 'var(--p-ink-5)' } }, '—')),
                     React.createElement("div", { className: 'tcard-payment-column', style: { display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 } },
                         _payRows.map(r => React.createElement(r[3] ? "button" : "div", { key: r[0], onClick: r[3] || undefined, style: { display: 'block', minWidth: 0, background: 'transparent', border: 'none', padding: 0, textAlign: 'left', cursor: r[3] ? 'pointer' : 'default', width: '100%' } },
-                            React.createElement("div", { style: { fontSize: 8, fontWeight: 600, letterSpacing: .4, textTransform: 'uppercase', color: 'var(--p-ink-4)', WebkitTextFillColor: 'var(--p-ink-4)', lineHeight: 1.2 } }, r[0].toLocaleUpperCase('tr-TR')),
+                            React.createElement("div", { style: { fontSize: 8, fontWeight: 600, letterSpacing: .4, textTransform: 'none', color: 'var(--p-ink-4)', WebkitTextFillColor: 'var(--p-ink-4)', lineHeight: 1.2 } }, r[0]),
                             React.createElement("div", { style: { fontSize: 11.5, fontWeight: r[2] || 520, color: r[4] || 'var(--p-ink-2)', WebkitTextFillColor: r[4] || 'var(--p-ink-2)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.3, marginTop: 1, wordBreak: 'break-word' } }, r[1]))))
                 )
             ),
@@ -12195,12 +12208,12 @@ function App() {
                         return null;
                     const plateNet = isPlate16 ? getPlate16RemainingAmount(t) : null;
                     const potKar = isPlate16 && plateNet !== null ? plateNet : olmezPotentialKar(t);
-                    const lbl = isPlate16 ? '🚐 16 LMZ 55 Net' : '💰 Ölmez Net';
+                    const lbl = isPlate16 ? '🚐 16 LMZ 55 Net' : '💰 Ölmez Kalan';
                     const netColor = potKar > 0 ? G : (potKar < 0 ? R : SB);
                     const netBg    = potKar > 0 ? 'var(--p-tint-2)' : (potKar < 0 ? 'var(--p-neg-soft)' : 'var(--p-tint-3)');
                     const netBord  = potKar > 0 ? 'var(--p-line-3)' : (potKar < 0 ? 'var(--p-neg-bd)' : 'var(--p-line-3)');
                     return React.createElement("div", { style: { background: netBg, border: '1px solid ' + netBord, borderRadius: 10, padding: '9px 13px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 } },
-                        React.createElement("div", { style: { fontSize: 10, color: SB, fontWeight: 450, letterSpacing: .4, textTransform: 'uppercase' } }, lbl),
+                        React.createElement("div", { style: { fontSize: 10, color: SB, fontWeight: 450, letterSpacing: .4, textTransform: 'none' } }, lbl),
                         React.createElement("div", { style: { fontSize: 16, fontWeight: 450, color: netColor, fontVariantNumeric: 'tabular-nums' } }, (potKar >= 0 ? '+' : '') + (potKar < 0 ? '−' : '') + cardLira(potKar) + '₺'));
                 })(),
                 React.createElement("div", { className: 'ko-transfer-expanded-facts', style: { display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 7, marginBottom: 10 } },
@@ -12221,7 +12234,7 @@ function App() {
                         React.createElement("div", { style: { fontSize: 12, fontWeight: 470, color: TX, marginTop: 2 } }, rt.n)
                     ),
                     React.createElement("div", { style: { background: 'var(--p-white)', borderRadius: 9, padding: '8px 10px', border: '1px solid var(--p-line-3)' } },
-                        React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'uppercase' } }, '💰 Müşteri Ücreti'),
+                        React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'none' } }, '💰 Müşteri Ücreti'),
                         React.createElement("div", { style: { fontSize: 12, fontWeight: 470, color: TX, marginTop: 2, fontVariantNumeric: 'tabular-nums' } }, payCollectTxt)
                     ),
                     kdvInfo.enabled && React.createElement("div", { style: { gridColumn: '1 / -1', background: 'var(--p-tint-3)', borderRadius: 9, padding: '8px 10px', border: '1px solid var(--p-line-3)' } },
@@ -12230,12 +12243,12 @@ function App() {
                             "KDV'siz " + fr(kdvInfo.base) + "\u20BA · KDV +" + fr(kdvInfo.amount) + "\u20BA · Dahil " + fr(kdvInfo.total) + "\u20BA")
                     ),
                     React.createElement("div", { style: { background: 'var(--p-white)', borderRadius: 9, padding: '8px 10px', border: '1px solid var(--p-line-3)' } },
-                        React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'uppercase' } }, '🚐 Araç Ücreti'),
+                        React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'none' } }, '🚐 Araç Ücreti'),
                         React.createElement("div", { style: { fontSize: 12, fontWeight: 470, color: TX, marginTop: 2, fontVariantNumeric: 'tabular-nums' } }, vehiclePayTxt)
                     ),
                     hasOlmezDisplayNet(t) && React.createElement("div", { style: { gridColumn: '1 / -1', background: tk >= 0 ? 'var(--p-tint-2)' : 'var(--p-neg-soft)', borderRadius: 9, padding: '9px 12px', border: '1px solid ' + (tk >= 0 ? 'var(--p-line-3)' : 'var(--p-neg-bd)'), display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
                         React.createElement("div", null,
-                            React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'uppercase' } }, '📊 Net Kâr (Ölmez)'),
+                            React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'none' } }, '📊 Ölmez Kalan'),
                             React.createElement("div", { style: { fontSize: 10, color: SB, fontWeight: 450, marginTop: 2 } }, t.altAcenta ? 'Alt acenta sonrası' : 'Müşteri − Araç ücreti')
                         ),
                         React.createElement("div", { style: { fontSize: 16, fontWeight: 450, color: tk >= 0 ? G : R, fontVariantNumeric: 'tabular-nums' } }, (tk >= 0 ? '+' : '') + (tk < 0 ? '−' : '') + cardLira(tk) + ' ₺')
@@ -12332,7 +12345,7 @@ function App() {
                 mainCard("Yıllık Net Kar", String(yyyyNK), dy.total, 'year')),
             det && React.createElement("div", { className: "lg-glass-card", style: { padding: '11px 13px' } },
                 React.createElement("div", { style: { fontSize: 11.5, fontWeight: 450, color: 'var(--p-ink)', marginBottom: 4 } }, det.title),
-                detailRow("Ölmez Net Kar", det.olmez),
+                detailRow("Ölmez Kalan", det.olmez),
                 detailRow(PLAKA + " Net (gider sonrası)", det.plate.net),
                 detailRow("Toplam Net Kar", det.total, true),
                 det.months && React.createElement("div", { style: { marginTop: 9, display: 'flex', flexDirection: 'column', gap: 6 } },
@@ -13293,7 +13306,7 @@ function App() {
                                     parts.push(['Alt Acenta', altText + (fee>0 ? ' · '+cardLira(fee)+'\u00a0₺' : '')]);
                                     if (fee>0 && hasOlmezDisplayNet(t)) {
                                         const amount=transferNetAmount(t);
-                                        parts.push(['Ölmez neti',(amount<0?'−':'')+cardLira(amount)+' ₺']);
+                                        parts.push(['Ölmez Kalan',(amount<0?'−':'')+cardLira(amount)+' ₺']);
                                     }
                                 }
                                 if (!parts.length) return null;
@@ -13301,7 +13314,7 @@ function App() {
                                     parts.map((pr, i) => React.createElement(React.Fragment, { key: 'ag' + i },
                                         i > 0 && React.createElement("span", { style: { color: 'var(--p-ink-5)', fontWeight: 400 } }, '·'),
                                         React.createElement("span", { style: { display: 'inline-flex', alignItems: 'baseline', gap: 4, minWidth: 0 } },
-                                            React.createElement("span", { style: { fontSize: 8, fontWeight: 600, letterSpacing: .4, textTransform: 'uppercase', color: 'var(--p-ink-4)', flexShrink: 0 } }, (pr[0] || '').toLocaleUpperCase('tr-TR')),
+                                            React.createElement("span", { style: { fontSize: 8, fontWeight: 600, letterSpacing: .4, textTransform: 'none', color: 'var(--p-ink-4)', flexShrink: 0 } }, pr[0]),
                                             React.createElement("span", { className: "ko-htx-agency-val", style: { fontWeight: 500, color: 'var(--p-ink-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 132 } }, pr[1])))));
                             })()
                         )
@@ -13399,7 +13412,7 @@ function App() {
                             React.createElement("div", { className: "lg-period-panel-count" }, d.count + " transfer")
                         ),
                         React.createElement("div", { className: "lg-profit-detail-row" },
-                            React.createElement("div", { className: "lg-profit-detail-label" }, "Ölmez Net Kar"),
+                            React.createElement("div", { className: "lg-profit-detail-label" }, "Ölmez Kalan"),
                             React.createElement("div", { className: detailValueClass(d.olmez) }, fmtTLHomeSigned(d.olmez))
                         ),
                         React.createElement("div", { className: "lg-profit-detail-row" },
@@ -13658,7 +13671,7 @@ function App() {
                                 React.createElement("div", { style: { height: 12 } }),
                                 React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 14 } },
                                     React.createElement("div", { style: { background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 10, padding: '10px 8px', textAlign: 'center' } },
-                                        React.createElement("div", { style: { fontSize: 10.5, fontWeight: 470, color: 'var(--ink-3)', letterSpacing: .4, textTransform: 'uppercase', marginBottom: 4 } }, 'ÖLMEZ NET'),
+                                        React.createElement("div", { style: { fontSize: 10.5, fontWeight: 470, color: 'var(--ink-3)', letterSpacing: .4, textTransform: 'none', marginBottom: 4 } }, 'Ölmez Kalan'),
                                         React.createElement("div", { style: { fontSize: 14, fontWeight: 450, color: colorFor(olmezKarYear), fontVariantNumeric: 'tabular-nums', letterSpacing: 0 } }, fmtTL(olmezKarYear)),
                                         React.createElement("div", { style: { fontSize: 10, color: 'var(--ink-4)', marginTop: 3, fontWeight: 450 } }, 'Komisyon kazancı')
                                     ),
@@ -14472,7 +14485,7 @@ function App() {
                                         : 'none'
                             }
                         },
-                            React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 450, letterSpacing: .6, marginBottom: 3 } }, "ÖLMEZ NET KÂRI"),
+                            React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 450, letterSpacing: .6, marginBottom: 3 } }, "Ölmez Kalan"),
                             React.createElement("div", { style: { fontSize: 24, fontWeight: 450, color: fNet > 0 ? G : fNet === 0 ? SB : R, letterSpacing: 0 } },
                                 fNet >= 0 ? '+' : '−',
                                 previewTL(fNet),
