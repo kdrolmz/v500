@@ -11305,26 +11305,44 @@ function App() {
     };
     const getQ = locName => { const l = LOCS.find(x => x.n === locName); return l && l.q ? l.q : locName; };
     const MSG_RULE = '──────────────────';
-    const messagePlaces = (t, lang='tr') => {
+    const messagePlaceBlocks = (t, lang='tr') => {
         const tour = t.transferType === 'tour';
         const [start, end, program, location, stop, route] =
             lang==='ar' ? ['نقطة الانطلاق','نقطة الوصول','برنامج الجولة','الموقع','محطة','المسار'] :
             lang==='en' ? ['Pickup location','Drop-off location','Tour itinerary','Map','Stop','Route'] :
             ['Alış yeri','Bırakış yeri','Tur programı','Konum','Ara durak','Rota'];
         const format = v => lang==='ar' ? '\u2066'+v+'\u2069' : v;
-        const lines = [];
         function place(icon, label, text, map) {
             const {name, url} = koLocMaps(text, map);
+            if (!name && !url) return '';
             const onlyLink = url && (name === url || 'https://'+name === url);
-            if (name || url) lines.push(icon+' *'+label+':* '+format(onlyLink || !name ? url : name));
-            if (url && name && !onlyLink) lines.push('🗺️ *'+location+':* '+format(url));
+            const address = icon+' *'+label+':* '+format(onlyLink || !name ? url : name);
+            return url && name && !onlyLink ? address+'\n🗺️ *'+location+':* '+format(url) : address;
         }
-        place('📍', start, t.pickup, t.pickupMaps);
         const chosen = t.route && t.route !== 'free' && ROTALAR.find(r=>r.id===t.route);
-        if (chosen) lines.push('🛣 *'+route+':* '+format(chosen.n));
-        (t.extraStops || []).filter(Boolean).forEach((v,i) => place('🛑',stop+' '+(i+1),v));
-        place(tour ? '🗺️' : '🏁',tour ? program : end,t.dropoff,t.dropoffMaps);
-        return lines.length ? '\n'+lines.join('\n')+'\n' : '';
+        return [
+            place('📍', start, t.pickup, t.pickupMaps),
+            chosen && '🛣 *'+route+':* '+format(chosen.n),
+            (t.extraStops || []).filter(Boolean).map((v,i)=>place('🛑',stop+' '+(i+1),v)).filter(Boolean).join('\n'),
+            place(tour ? '🗺️' : '🏁',tour ? program : end,t.dropoff,t.dropoffMaps)
+        ].filter(Boolean);
+    };
+    const messagePlaces = (t,lang) => {
+        const blocks=messagePlaceBlocks(t,lang);
+        return blocks.length ? '\n'+blocks.join('\n')+'\n' : '';
+    };
+    const previewMessage = (text, message) => {
+        if (!message || !['drv','cus'].includes(message.tp)) return text;
+        const blocks=messagePlaceBlocks(message.t,message.tp==='drv' ? 'tr' : message.lang);
+        if (blocks.length<2) return text;
+        const places=blocks.join('\n');
+        const start=text.indexOf(places);
+        if (start<0) return text;
+        const parts=[text.slice(0,start),blocks[0]];
+        for (let i=1;i<blocks.length;i++) {
+            parts.push('\n',React.createElement('span',{key:i,'aria-hidden':true,style:{display:'block',height:3}}),blocks[i]);
+        }
+        return [...parts,text.slice(start+places.length)];
     };
     const drvMsg = (t, withMaps) => {
         withMaps = false;
@@ -14839,7 +14857,7 @@ function App() {
                 (msgM.tp === 'recv' || msgM.tp === 'bos')
                     ? React.createElement("textarea", { value: msgM.txt || '', onChange: e => setMsgM(m => ({ ...m, txt: e.target.value })), style: { width: '100%', minHeight: msgM.tp === 'bos' ? 140 : '46vh', maxHeight: '58vh', overflowY: 'auto', WebkitUserSelect: 'text', userSelect: 'text', background: 'var(--p-white)', borderRadius: 12, padding: 12, marginBottom: 12, border: '1px solid ' + BOR, resize: 'vertical', fontSize: 13, color: TX, lineHeight: 1.6, fontFamily: '-apple-system,BlinkMacSystemFont,sans-serif' } })
                     : React.createElement("div", { className: "ko-premium-message-preview", style: { background: INP, borderRadius: 12, padding: 12, marginBottom: 12, border: '1px solid ' + BOR, maxHeight: '50vh', overflowY: 'auto' } },
-                        React.createElement("pre", { className: "ko-premium-message-text" + ((msgM.tp === 'cus' && (msgM.lang || 'tr') === 'ar') ? ' is-rtl' : ''), dir: (msgM.tp === 'cus' && (msgM.lang || 'tr') === 'ar') ? 'rtl' : 'ltr', style: { whiteSpace: 'pre-wrap', fontSize: 12, color: TX, fontFamily: '-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif', lineHeight: 1.6, margin: 0 } }, activeMsg)),
+                        React.createElement("pre", { className: "ko-premium-message-text" + ((msgM.tp === 'cus' && (msgM.lang || 'tr') === 'ar') ? ' is-rtl' : ''), dir: (msgM.tp === 'cus' && (msgM.lang || 'tr') === 'ar') ? 'rtl' : 'ltr', style: { whiteSpace: 'pre-wrap', fontSize: 12, color: TX, fontFamily: '-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif', lineHeight: 1.6, margin: 0 } }, previewMessage(activeMsg,msgM))),
                 msgM.tp === 'cus' && (React.createElement("div", { className: "ko-message-language", style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, background: 'var(--p-tint-3)', border: '1px solid ' + BOR, borderRadius: 12, padding: '10px 12px', marginBottom: 12 } },
                     React.createElement("div", null,
                         React.createElement("div", { style: { fontWeight: 450, fontSize: 12, color: NAV } }, "🌐 Misafir mesaj dili"),
