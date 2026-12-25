@@ -65,9 +65,9 @@ button,.lg-choice,.date-hdr,.tk-cell{transition:transform .17s cubic-bezier(.2,.
 .lg-greeting-main::before{position:absolute;left:0;top:50%;width:35px;height:35px;border-radius:11px;font-size:20px;transform:translateY(-50%)}
 .ko-auth-brand::before{width:60px;height:60px;margin:0 auto 11px;border-radius:18px;font-size:32px}
 .tab-fab{background:linear-gradient(145deg,#24766E,#103F4A)!important;border-color:rgba(219,192,128,.72)!important;color:#FFF!important;-webkit-text-fill-color:#FFF!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -11px rgba(7,54,58,.66)!important}
-#ko-app-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 34%,rgba(54,126,116,.26),transparent 34%),linear-gradient(145deg,#0C2936,#123F49 55%,#1E625D);opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
-#ko-app-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}.ko-splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;color:#FFF;padding:24px}.ko-splash-mark{width:92px;height:92px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22));animation:ko-splash-mark .72s cubic-bezier(.2,.75,.25,1) both}.ko-splash-title{margin-top:18px;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:600;letter-spacing:.01em}.ko-splash-sub{margin-top:5px;color:rgba(241,248,246,.72);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}.ko-splash-line{width:84px;height:2px;margin-top:18px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.13)}.ko-splash-line::after{content:"";display:block;width:48%;height:100%;border-radius:inherit;background:linear-gradient(90deg,transparent,#E5C983,transparent);animation:ko-splash-line 1.05s ease-in-out infinite}
-@keyframes ko-splash-mark{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}@keyframes ko-splash-line{from{transform:translateX(-110%)}to{transform:translateX(220%)}}
+#ko-app-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#10353F;color:#fff;pointer-events:none}
+#ko-app-splash.is-hidden{display:none}.ko-splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;color:#FFF;padding:24px}.ko-splash-mark{width:92px;height:92px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22));animation:ko-splash-mark .72s cubic-bezier(.2,.75,.25,1) both}.ko-splash-title{margin-top:18px;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:600;letter-spacing:.01em}.ko-splash-sub{margin-top:5px;color:rgba(241,248,246,.72);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+@keyframes ko-splash-mark{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
 @media(max-width:700px){.tcard{margin-bottom:10px!important;border-radius:16px!important}.tcard-header{border-radius:15px}.tcard-primary-grid{grid-template-columns:56px minmax(0,1fr) auto!important;gap:9px!important}.tcard-time-box{width:56px!important;min-width:56px!important;max-width:56px!important;flex:none!important}.tcard-time-box>div:first-child{white-space:nowrap!important;font-size:13px!important;letter-spacing:-.025em!important}.tcard-account-grid{padding:9px 8px 2px!important;gap:0 12px!important}.tcard-route-premium{font-size:13.4px!important}.tcard-status-stack{gap:4px!important}.lg-greeting-main{padding-left:40px!important}.lg-greeting-main::before{width:32px;height:32px;border-radius:10px;font-size:18px}}
 /* Premium acenta ve kaptan rehberi */
 .ko-directory-premium{--dir-green:#1E6E65;--dir-green-deep:#174E50;--dir-green-soft:#EAF4F1;--dir-ink:#213237;--dir-muted:#566b6c;--dir-line:rgba(35,76,77,.13)}
@@ -374,8 +374,10 @@ html .app-shell .lg-home .lg-home-transfer-list{display:flex!important;flex-dire
 </style>
 <style id="ko-installed-layout-repair">
 html:has(#ko-app-splash:not(.is-hidden)),html:has(#ko-app-splash:not(.is-hidden)) body{background:#10353F!important}
-#ko-app-splash{inset:0!important;width:100%!important;height:100dvh!important;min-height:100%!important;padding:var(--sa-t) 0 var(--sa-b)!important;box-sizing:border-box!important}
-#ko-app-splash{background:#10353F!important}
+#ko-app-splash{box-sizing:border-box;padding:var(--sa-t) 0 var(--sa-b);border:0;box-shadow:none}
+html:has(#ko-app-splash:not(.is-hidden)) #root{visibility:hidden}
+html[data-ko-installed="1"] :is(body,#root,.app-shell,.main-cont,.ko-home-scroll){scrollbar-width:none}
+html[data-ko-installed="1"] :is(body,#root,.app-shell,.main-cont,.ko-home-scroll)::-webkit-scrollbar{width:0;height:0;display:none}
 html .app-shell .ko-pro-search-card{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow:hidden!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#FBFDFC!important}
 html .app-shell .ko-pro-search-card input{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 html .app-shell main.main-cont{scroll-behavior:auto!important;transform:none!important;background-attachment:scroll!important;scrollbar-gutter:auto}
@@ -403,8 +405,8 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   html[data-ko-page="other"],html[data-ko-page="other"] body,html[data-ko-page="other"] .app-shell{background:#FFFFFF!important}
   html[data-ko-page="other"] .app-shell main.main-cont:not(.view-home){inset:var(--sa-t) 0 0!important;top:var(--sa-t)!important;height:auto!important;padding-top:12px!important;overflow-x:hidden!important;overflow-y:auto!important;isolation:isolate!important;scroll-padding-top:12px!important}
   /* iPhone'da saatin arkasında düz renk kullan. Alt gezinme kendi beyaz zeminini korur. */
-  html[data-ko-page="home"],html[data-ko-page="home"] body{background:var(--ko-v26-hero)!important}
-  html[data-ko-page="home"] .app-shell{background:var(--ko-v26-hero)!important}
+  html[data-ko-page="home"],html[data-ko-page="home"] body{background:linear-gradient(to bottom,#10353F 0 calc(var(--sa-t) + 2px),white calc(var(--sa-t) + 2px))!important}
+  html[data-ko-page="home"] .app-shell{background:#fff!important}
   .app-shell>.ko-home-status-area{
     display:block;position:fixed;top:0;left:0;right:0;width:100%;
     height:max(6px,var(--sa-t));z-index:30;pointer-events:none;
@@ -465,24 +467,49 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   }
   .ko-account-root-card button[class^="of-"]:active{transform:none!important;opacity:1;filter:brightness(.96)}
   .ko-account-root-card button[class^="of-"]:focus-visible{outline:2px solid #317969;outline-offset:-3px}
+  .of-rate-notice{padding:8px 12px;margin-bottom:8px;border-radius:10px;background:#fff5df;color:#704919;font-size:12px}
   .of-search{display:flex;align-items:center;gap:12px;padding:0 14px;background:#f7f9fa;border:1px solid #d9e3e6;border-radius:13px;margin-bottom:10px}
   .of-search:focus-within{border-color:#669f97;background:white;box-shadow:0 0 0 3px #e7f3f0}
   .of-search>span{border:1.6px solid #576c75;border-radius:50%;width:14px;height:14px;position:relative;flex:none;margin:-2px 2px 0 0}
   .of-search>span:after{content:"";position:absolute;right:-5px;bottom:-2px;background:#576c75;width:6px;height:1.6px;transform:rotate(45deg)}
   .view-hesap .of-search>input[type=search]{width:100%;min-width:0;min-height:44px;border:0!important;background:none!important;box-shadow:none!important;font-size:16px!important;margin:0!important;padding:0!important;outline:none;color:var(--of-ink)}
   .of-caret{display:block;flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);justify-self:center;color:#617a81}
-  .of-split,.of-transfers{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
-  .of-bucket,.of-section{border:1px solid var(--of-edge);border-radius:15px;background:white}
+  .of-split,.of-transfers{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+  .of-split{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .of-section{border:1px solid var(--of-edge);border-radius:14px;background:white}
   .of-bucket.credit,.of-sum.credit,.of-field.credit{--of-tone:var(--of-green);--of-bg:#eaf5f0;--of-edge:#cfe4dc}
   .of-bucket.debit,.of-sum.debit,.of-field.debit{--of-tone:var(--of-red);--of-bg:#fbf0f1;--of-edge:#eddbdf}
-  .of-bucket-top{display:flex;align-items:center;gap:7px;padding:12px 14px;color:var(--of-tone);background:var(--of-bg);border-radius:14px 14px 0 0}
+  .of-bucket{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:7px;background:var(--of-bg);border:1px solid var(--of-edge);border-radius:16px}
+  .of-bucket-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;color:var(--of-tone);padding:5px 5px 6px}
   .of-bucket-top>b,.of-heading>b,.of-info>b{font-size:var(--of-size);font-weight:560;overflow-wrap:anywhere}
-  .of-bucket-top>strong{margin-left:auto;font-weight:590;font-size:14px;white-space:nowrap}
-  .of-count{font-size:11px;padding:2px 6px;border-radius:7px;background:#ffffffcd}
-  .ko-account-root-card :is(button.of-company,button.of-group){display:grid;align-items:center;gap:11px;grid-template-columns:32px minmax(0,1fr) max-content 12px;width:100%;padding:11px 13px;border-radius:0}
-  .ko-account-root-card button.of-company+.of-company{border-top:1px solid var(--of-line)}
-  .of-company:last-child{border-radius:0 0 14px 14px!important}
-  .of-initial{display:grid;place-items:center;width:32px;height:32px;background:var(--of-bg);color:var(--of-tone);border-radius:11px;font-size:14px;font-weight:550}
+  .of-bucket-top>strong{font-size:clamp(11px,3.6cqi,15px);white-space:nowrap;text-align:right;font-weight:540;flex-basis:100%}
+  .of-count{font-size:11px;border-radius:8px;padding:2px 6px;background:#ffffffcf;margin-left:auto}
+  .ko-account-root-card button.of-company{display:grid;grid-template-columns:minmax(0,1fr);text-align:right;align-content:space-between;gap:6px;padding:10px;width:100%;border:1px solid var(--of-edge);background:#fff;border-radius:12px;box-shadow:0 1px 3px #193d4905}
+  .of-company .of-heading,.of-company .of-sum{justify-items:end;text-align:right;gap:2px}
+  .of-company .of-heading>b{font-size:clamp(12px,3.45cqi,13px);font-weight:480;letter-spacing:-.08px}
+  .of-company .of-sum>b{font-size:clamp(11px,3.5cqi,13px);font-weight:530}
+  .of-company .of-initial,.of-company .of-caret{display:none}
+  .ko-account-root-card .of-company :is(.of-heading,.of-sum)>small{font-size:10.5px;font-weight:400}
+  .ko-account-root-card button.of-group{display:grid;align-items:center;gap:10px;width:100%;padding:13px}
+  .of-section .of-group .of-heading b{color:var(--of-tone);font-weight:540}
+  @container firm (min-width:700px){
+    .of-bucket{padding:10px;gap:9px}
+    .of-bucket-top>strong{margin-left:auto;flex-basis:auto}
+    .of-count{margin-left:0}
+    .ko-account-root-card button.of-company{grid-template-columns:34px auto minmax(0,1fr) 12px;align-items:center;gap:3px 11px;padding:11px 12px}
+    .of-company .of-heading{display:contents}
+    .of-company .of-heading>b{grid-area:1/3;justify-self:end}
+    .of-company .of-heading>small{grid-area:1/2/3/3;justify-self:start;text-align:left;max-width:72px}
+    .of-company .of-sum{grid-area:2/3;display:flex;align-items:baseline;justify-content:flex-end;gap:2px 8px;flex-wrap:wrap}
+    .of-company .of-sum>small{order:-1}
+    .of-company .of-initial{grid-area:1/1/3/2;display:grid;place-items:center;width:34px;height:34px;background:var(--of-bg);color:var(--of-tone);border-radius:11px;font-size:14px;font-weight:550}
+    .of-company .of-caret{grid-area:1/4/3/5;display:block}
+  }
+  @container firm (max-width:355px){
+    .of-split{gap:6px}.of-bucket{padding:4px}.of-bucket-top>strong{font-size:12px}
+    .ko-account-root-card button.of-company{padding:8px 6px}
+    .of-company .of-sum>b{font-size:11px}
+  }
   .of-heading,.of-sum,.of-info,.of-field,.of-date,.of-current>div{display:grid;gap:3px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;min-width:0}
   .ko-account-root-card [class^="of-"] small,.of-route,.of-empty{font-size:11.5px;font-weight:430;line-height:1.32;color:var(--of-dim);overflow-wrap:anywhere}
   .of-sum{text-align:right;white-space:nowrap}
@@ -490,7 +517,8 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   .of-sum.flat,.of-field.flat{--of-tone:var(--of-dim)}
   .of-empty{padding:15px;text-align:center}
   .of-current{display:flex;gap:12px;align-items:center}
-  .of-current b{font-size:17px;font-weight:580;letter-spacing:-.3px}
+  .of-current>div{flex:1;text-align:right}
+  .of-current b{font-size:16px;font-weight:500;letter-spacing:-.15px}
   .of-current>button{display:grid;place-items:center;border-radius:13px;background:#f2f6f7!important;flex:none;width:44px;height:44px}
   .of-current .of-caret{transform:rotate(135deg);width:10px;height:10px;margin-left:4px}
   .of-transfers{gap:9px;margin-block:5px}
@@ -503,9 +531,28 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   .of-group .of-caret{transform:rotate(45deg)}
   .of-group[aria-expanded=true] .of-caret{transform:rotate(225deg)}
   .of-group .of-heading>small{color:var(--of-tone)}
-  .of-job{padding:11px 12px;background:#fff;display:grid;gap:9px;font-size:12px}
-  .of-job:last-child{border-radius:0 0 14px 14px}
-  .of-job+.of-job{border-top:1px solid #d0dce0}
+  .of-jobs{display:grid;gap:8px;padding-top:8px}
+  .of-job{padding:11px 12px;background:#fff;display:grid;gap:9px;font-size:12px;border:1px solid #dfe6e8;border-radius:13px;box-shadow:0 2px 6px #17364606}
+  .of-section:has(.of-jobs){background:transparent;border:none}
+  .of-section:has(.of-jobs) button.of-group[aria-expanded=true]{border-radius:13px;border:1px solid var(--of-edge)}
+  .of-agency{display:flex;align-items:center;gap:5px 12px;justify-content:space-between;flex-wrap:wrap;background:#f4f7f8;border-radius:9px;padding:7px 9px}
+  .of-agency>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;overflow-wrap:anywhere}
+  .of-agency b,.of-gain b{font-weight:560}
+  .of-agency .of-agency-fee{margin-left:auto;justify-content:flex-end;font-variant-numeric:tabular-nums}
+  .of-gain.credit{color:var(--of-green)}.of-gain.debit{color:var(--of-red)}
+  html .app-shell .lg-home .ko-hero-rates .ko-hero-rate{padding-inline:3px!important;gap:4px!important;cursor:pointer}
+  html .app-shell .lg-home .ko-hero-rates .ko-hero-rate span:last-child{font-size:11.5px!important}
+  @media (max-width:460px) {
+    html .app-shell .lg-home .ko-hero-rates .ko-hero-rate span:last-child{font-size:clamp(10px,2.66vw,11.5px)!important;letter-spacing:0!important}
+  }
+  @media (max-width:360px) {
+    html .app-shell .lg-home .ko-hero-rates .ko-hero-rate{flex-direction:column!important;gap:1px!important;height:auto!important}
+  }
+  .ko-card-try{display:block;color:#47626b;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ko-htx-agency .ko-htx-agency-val{max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important}
+  .ko-htx-card .ko-htx-agency{flex-wrap:wrap!important;overflow:visible!important;height:auto!important}
+
+  .of-notes:empty{display:none}
   .of-job-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
   .ko-account-root-card button.of-edit{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;padding:0;width:100%;min-height:44px;border-radius:8px}
   .of-date{background:#f1f5f6;text-align:center;align-content:center;border-radius:9px;padding:6px 1px;font-size:11.5px}
@@ -531,13 +578,11 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
     .of-job{grid-template-columns:minmax(0,1fr) minmax(320px,43%);padding:13px 16px;gap:5px 18px;align-items:center}
     .of-job-top{align-items:center}
     .of-figures{border-top:none;padding-top:0}
-    .of-notes{grid-column:2}
-    .of-current b{font-size:18px}
+    .of-agency{grid-column:1}.of-notes{grid-column:2}
+    .of-current b{font-size:17px}
   }
   @container firm (max-width:345px){
-    .ko-account-root-card button.of-company,.ko-account-root-card button.of-group{padding:10px 8px;gap:7px}
-    .ko-account-root-card button.of-company{grid-template-columns:minmax(0,1fr) max-content 10px}
-    .of-initial{display:none}
+    .ko-account-root-card button.of-group{padding:10px 8px;gap:7px}
     .of-job{padding:10px 8px}
     .of-figures>.of-field>b,.of-sum>b{font-size:12px}
     .of-job-top{gap:5px}
@@ -568,7 +613,7 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
     color:var(--ko-side-ink)!important;-webkit-text-fill-color:currentColor!important
   }
   .view-hesap .ko-debt-manager .ko-account-firm-bucket-total{
-    grid-column:1/-1;margin:0!important;font-size:14px!important;font-weight:540!important;
+    grid-column:1/-1;margin:0!important;text-align:right!important;font-size:14px!important;font-weight:520!important;
     letter-spacing:0!important;line-height:1.35!important
   }
   .view-hesap .ko-debt-manager .ko-debt-split-grid :is(.ko-account-firm-bucket-title,.ko-account-firm-bucket-total,.ko-debt-primary-chip){
@@ -583,8 +628,11 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
   .view-hesap .ko-debt-manager .ko-debt-firm-card .ko-account-firm-card-title{
     display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px!important;min-height:0!important;padding:0!important
   }
+  .view-hesap .ko-debt-manager .ko-debt-firm-card .ko-account-firm-card-copy{
+    align-items:flex-end!important;text-align:right!important
+  }
   .view-hesap .ko-debt-manager .ko-account-firm-card-copy b{
-    font-size:11.5px!important;font-weight:540!important;line-height:1.3!important;
+    font-size:11.5px!important;text-align:right!important;overflow-wrap:anywhere;font-weight:480!important;line-height:1.3!important;
     color:#253b3b!important;-webkit-text-fill-color:currentColor!important
   }
   .view-hesap .ko-debt-manager .ko-account-firm-card-copy small,
@@ -592,8 +640,8 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
     font-size:10px!important;font-weight:450!important;line-height:1.25!important;opacity:1!important;
     color:#536568!important;-webkit-text-fill-color:currentColor!important
   }
-  .view-hesap .ko-debt-manager .ko-debt-balance-stack{position:static!important;justify-self:end;align-items:flex-end;gap:3px!important}
-  .view-hesap .ko-debt-manager .ko-debt-primary-chip{font-size:11.5px!important;font-weight:550!important;line-height:1.2!important}
+  .view-hesap .ko-debt-manager .ko-debt-balance-stack{position:static!important;justify-self:end;text-align:right!important;align-items:flex-end;gap:3px!important}
+  .view-hesap .ko-debt-manager .ko-debt-primary-chip{font-size:11.5px!important;font-weight:520!important;line-height:1.2!important}
   .view-hesap .ko-debt-manager .ko-debt-body{
     display:flex;flex-direction:column;gap:10px!important;margin-top:8px!important;padding:0!important;
     background:transparent!important;border:0!important;box-shadow:none!important
@@ -762,7 +810,7 @@ html .mo .ko-home-detail-sheet{display:flex!important;flex-direction:column!impo
 <link rel="apple-touch-icon" sizes="180x180" href="./olmez-transfer-touch-icon.png?v=20261105">
 </head>
 <body>
-<div id="ko-app-splash" aria-hidden="true"><div class="ko-splash-inner"><div class="ko-splash-mark"><img src="./olmez-transfer-icon-512.png?v=20261105" width="92" height="92" alt=""></div><div class="ko-splash-title">Ölmez Transfer</div><div class="ko-splash-sub">Profesyonel Operasyon</div><div class="ko-splash-line"></div></div></div>
+<div id="ko-app-splash" aria-hidden="true"><div class="ko-splash-inner"><div class="ko-splash-mark"><img src="./olmez-transfer-icon-512.png?v=20261105" width="92" height="92" alt=""></div><div class="ko-splash-title">Ölmez Transfer</div><div class="ko-splash-sub">Profesyonel Operasyon</div></div></div>
 <div id="root"></div>
 <script data-ko-premium-visuals="1">(function(){var s=document.getElementById('ko-app-splash');if(!s)return;var seen=false;try{seen=sessionStorage.getItem('ko_splash_seen')==='1';sessionStorage.setItem('ko_splash_seen','1')}catch(e){}var done=false;function hide(){if(done)return;done=true;s.classList.add('is-hidden');setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s)},520)}var delay=seen?180:720;window.addEventListener('load',function(){setTimeout(hide,delay)},{once:true});setTimeout(hide,2200)})();</script>
 <script>
@@ -2740,6 +2788,43 @@ async function nlReadNamesFromFile(file, onProgress) {
 }
 const fr = n => Math.abs(Math.round(moneyValue(n))).toLocaleString('tr-TR');
 const fn = n => (moneyValue(n) >= 0 ? '+' : '') + Math.round(moneyValue(n)).toLocaleString('tr-TR');
+function upperFive(value) {
+    const n = moneyValue(value);
+    const steps = Math.abs(n) / 5;
+    return Math.sign(n) * Math.ceil(steps - Number.EPSILON * steps) * 5;
+}
+function cardLira(value) {
+    return Math.abs(upperFive(value)).toLocaleString('tr-TR');
+}
+const fxCodes = ['USD','EUR','KWD'];
+function buyingRate(r,code) {
+    return r && Number.isFinite(r.fxBuyingAt) && r.fxBuyingAt>0 && fxCodes.includes(code)
+        && Number.isFinite(r[code]) && r[code]>0 ? r[code] : 0;
+}
+function usableQuote(r,code) {
+    return buyingRate(r,code)>0 && Date.now()-r.fxBuyingAt<=86400000 && r.fxBuyingAt<=Date.now()+300000;
+}
+function readQuote(d) {
+    if (!d || !d.meta || d.meta.base !== 'TRY' || !d.data) throw Error('Kur kaynağı geçersiz');
+    const fxBuyingAt = Date.parse(String(d.meta.updated_at).replace(' ','T')+'+03:00');
+    if (!Number.isFinite(fxBuyingAt) || fxBuyingAt>Date.now()+300000 || fxBuyingAt<=0) throw Error('Kur tarihi geçersiz');
+    const out = {fxBuyingAt};
+    for (const code of fxCodes) {
+        const row = d.data[code];
+        if (!row || row.symbol!==code || row.type!=='currency' || !Number.isFinite(row.buying) || row.buying<=0 ||
+            !Number.isFinite(row.selling) || row.selling<row.buying) throw Error(code+' alış verisi geçersiz');
+        out[code]=row.buying;
+    }
+    return out;
+}
+function mergeBuyingRates(prev,next) {
+    const merged = {...prev,...next};
+    const valid = r => fxCodes.every(c=>buyingRate(r,c)>0) && r.fxBuyingAt<=Date.now()+300000;
+    const source = valid(next) && (!valid(prev) || next.fxBuyingAt>prev.fxBuyingAt) ? next : valid(prev) ? prev : null;
+    for (const c of fxCodes) merged[c]=source ? source[c] : 0;
+    merged.fxBuyingAt=source ? source.fxBuyingAt : 0;
+    return prev && Object.keys(merged).every(k=>merged[k]===prev[k]) ? prev : merged;
+}
 function moneyValue(v) {
     if (typeof v === 'number')
         return Number.isFinite(v) ? v : 0;
@@ -2921,7 +3006,7 @@ const isJabirFirm = v => {
 };
 const usdRateNow = () => {
     const lr = (typeof window !== 'undefined' && window.__KO_RATES) || {};
-    return moneyValue(lr.USD) || 44.35;
+    return moneyValue(lr.USD);
 };
 const tlToUsdAmount = tl => {
     const r = usdRateNow();
@@ -2929,7 +3014,7 @@ const tlToUsdAmount = tl => {
 };
 const fmtUsd = n => '$' + Math.abs(Math.round(moneyValue(n))).toLocaleString('tr-TR');
 const fmtUsdPrecise = n => '$' + Math.abs(moneyValue(n)).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const fmtTl = n => Math.abs(Math.round(moneyValue(n))).toLocaleString('tr-TR') + '₺';
+const fmtTl = n => cardLira(n) + '₺';
 const paymentAmountFormat = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
 const paymentTlText = (amount, signed = false) =>
     (amount < 0 ? '−' : signed && amount > 0 ? '+' : '') + paymentAmountFormat.format(Math.abs(amount)) + ' ₺';
@@ -3421,7 +3506,7 @@ const mergeSnapshots = (preferred, fallback, deletedIds) => {
         adj: mergeById('adj'),
         au: mergeById('au').sort((a,b) => String(b.at || b.updatedAt || '').localeCompare(String(a.at || a.updatedAt || ''))).slice(0, KO_AUDIT_LIMIT),
         tr: mergeById('tr').sort((a,b) => String(b.deletedAt || b.updatedAt || '').localeCompare(String(a.deletedAt || a.updatedAt || ''))).slice(0, KO_TRASH_LIMIT),
-        r: (newer && newer.r) || (older && older.r),
+        r: mergeBuyingRates(older && older.r,newer && newer.r),
         ru: (newer && newer.ru) || (older && older.ru),
         cr: (newer && newer.cr) || (older && older.cr),
     };
@@ -4480,9 +4565,9 @@ function transferCustomerTRYValue(t) {
     if (currency === 'TRY') return raw;
     if (raw > 0) {
         const liveRates = (typeof window !== 'undefined' && window.__KO_RATES) || {};
-        const rate = currency === 'USD' ? (moneyValue(liveRates.USD) || 44.35)
-            : currency === 'EUR' ? (moneyValue(liveRates.EUR) || 51.50)
-                : currency === 'KWD' ? (moneyValue(liveRates.KWD) || 144.40)
+        const rate = currency === 'USD' ? (moneyValue(liveRates.USD))
+            : currency === 'EUR' ? (moneyValue(liveRates.EUR))
+                : currency === 'KWD' ? (moneyValue(liveRates.KWD))
                     : 1;
         return raw * rate;
     }
@@ -4513,9 +4598,9 @@ function noCollectTRYValue(t) {
     if (currency === 'TRY')
         return raw;
     const liveRates = (typeof window !== 'undefined' && window.__KO_RATES) || {};
-    const rate = currency === 'USD' ? (moneyValue(liveRates.USD) || 44.35)
-        : currency === 'EUR' ? (moneyValue(liveRates.EUR) || 51.50)
-            : currency === 'KWD' ? (moneyValue(liveRates.KWD) || 144.40)
+    const rate = currency === 'USD' ? (moneyValue(liveRates.USD))
+        : currency === 'EUR' ? (moneyValue(liveRates.EUR))
+            : currency === 'KWD' ? (moneyValue(liveRates.KWD))
                 : 0;
     return rate > 0 ? raw * rate : 0;
 }
@@ -4530,29 +4615,29 @@ function transferCustomerDisplay(t) {
         if (!(noRaw > 0))
             return { isForeign: false, currency: 'TRY', main: '—', sub: '' };
         if (noCur === 'TRY')
-            return { isForeign: false, currency: 'TRY', main: fr(noRaw) + '₺', sub: '' };
-        const noTl = Math.round(noCollectTRYValue(t));
+            return { isForeign: false, currency: 'TRY', main: cardLira(noRaw) + '₺', sub: '' };
+        const noTl = noCollectTRYValue(t);
         return {
             isForeign: true,
             currency: noCur,
             main: currencySymbolFor(noCur) + Math.abs(Math.round(noRaw)).toLocaleString('tr-TR'),
-            sub: noTl > 0 ? fr(noTl) + '₺' : ''
+            sub: noTl > 0 ? cardLira(noTl) + '₺' : ''
         };
     }
     const currency = String((t && t.paymentCurrency) || 'TRY').toUpperCase();
     const raw = moneyValue(t && t.paymentAmount);
     if (currency === 'TRY' || raw <= 0) {
-        const tl = Math.round(transferCustomerTRYValue(t));
-        return { isForeign: false, currency: 'TRY', main: (tl ? fr(tl) + '₺' : '—'), sub: '' };
+        const tl = transferCustomerTRYValue(t);
+        return { isForeign: false, currency: 'TRY', main: (tl ? cardLira(tl) + '₺' : '—'), sub: '' };
     }
     const sym = currencySymbolFor(currency);
-    const tlVal = Math.round(transferCustomerTRYValue(t));
+    const tlVal = transferCustomerTRYValue(t);
     const mainTxt = sym + Math.abs(Math.round(raw)).toLocaleString('tr-TR');
     return {
         isForeign: true,
         currency: currency,
         main: mainTxt,
-        sub: tlVal > 0 ? fr(tlVal) + '₺' : ''
+        sub: tlVal > 0 ? cardLira(tlVal) + '₺' : ''
     };
 }
 function remainingFromFirmTRY(t) {
@@ -4563,9 +4648,9 @@ function remainingFromFirmTRY(t) {
         return 0;
     const cur = String(t.remainingCurrency || 'TRY').toUpperCase();
     const lr = (typeof window !== 'undefined' && window.__KO_RATES) || {};
-    const rate = cur === 'USD' ? (moneyValue(lr.USD) || 44.35)
-        : cur === 'EUR' ? (moneyValue(lr.EUR) || 51.50)
-            : cur === 'KWD' ? (moneyValue(lr.KWD) || 144.40)
+    const rate = cur === 'USD' ? (moneyValue(lr.USD))
+        : cur === 'EUR' ? (moneyValue(lr.EUR))
+            : cur === 'KWD' ? (moneyValue(lr.KWD))
                 : 1;
     return raw * rate;
 }
@@ -4575,9 +4660,9 @@ function remainingFromFirmDisplay(t) {
         return null;
     const cur = String(t.remainingCurrency || 'TRY').toUpperCase();
     if (cur === 'TRY')
-        return { isForeign: false, main: fr(raw) + '₺', sub: '' };
-    const tl = Math.round(remainingFromFirmTRY(t));
-    return { isForeign: true, main: currencySymbolFor(cur) + Math.abs(Math.round(raw)).toLocaleString('tr-TR'), sub: tl > 0 ? fr(tl) + '₺' : '' };
+        return { isForeign: false, main: cardLira(raw) + '₺', sub: '' };
+    const tl = remainingFromFirmTRY(t);
+    return { isForeign: true, main: currencySymbolFor(cur) + Math.abs(Math.round(raw)).toLocaleString('tr-TR'), sub: tl > 0 ? cardLira(tl) + '₺' : '' };
 }
 function normalizeKdvRate(v) {
     const n = Math.round(moneyValue(v));
@@ -4728,7 +4813,7 @@ function accountRawUsdNet(t) {
     return moneyValue(t && t.netOl) < 0 ? -collected : collected;
 }
 function accountRowUsdAmount(t) {
-    if (t && t.kaynak === 'broker') return moneyValue(t.netOl) / accountUsdRateForRow(t);
+    if (t && t.kaynak === 'broker') { const rate=accountUsdRateForRow(t); return rate>0 ? moneyValue(t.netOl)/rate : 0; }
     const rawUsdNet = accountRawUsdNet(t);
     if (rawUsdNet !== null) {
         const kdv = accountKdvInfoForRow(t);
@@ -6150,8 +6235,8 @@ function debtRemainingAmount(d) {
 function debtAmountToTRY(amount, currency, rates) {
     const cur = String(currency || 'TRY').toUpperCase();
     const n = moneyValue(amount);
-    if (cur === 'USD') return n * (moneyValue(rates && rates.USD) || 44.35);
-    if (cur === 'EUR') return n * (moneyValue(rates && rates.EUR) || 51.50);
+    if (cur === 'USD') return n * (moneyValue(rates && rates.USD));
+    if (cur === 'EUR') return n * (moneyValue(rates && rates.EUR));
     if (DEBT_GOLD_CODES.includes(cur)) return n * moneyValue(rates && rates[cur]);
     return n;
 }
@@ -7497,11 +7582,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
     // Yalnız gösterim. Hesap tutarları kayıtlı TL değerlerinden ve firma satırından gelir.
     const el = React.createElement;
     const tlFormat = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
-    const tlCents = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const tl = amount => {
-        const raw = Math.abs(moneyValue(amount));
-        return (Math.round(raw * 100) % 100 ? tlCents : tlFormat).format(raw) + ' ₺';
-    };
+    const tl = amount => cardLira(amount) + ' ₺';
     const signedTL = amount => (amount < -0.0049 ? '−' : amount > 0.0049 ? '+' : '') + tl(amount);
     const ink = amount => Math.abs(amount) < 0.005 ? 'flat' : amount > 0 ? 'credit' : 'debit';
     const caret = () => el('span', {className:'of-caret', 'aria-hidden':true});
@@ -7510,7 +7591,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
         el('b', null, usd ? signedUsdText(amount) : signedTL(amount)),
         secondary && el('small', null, secondary));
     const renderHesapSheetRow = (t, idx) => {
-        const usd = isJabirFirm(sel);
+        const usd = isJabirFirm(sel) && buyingRate(rates,'USD')>0;
         const n = usd ? accountRowUsdAmount(t) : moneyValue(t.netOl);
         const alt = t.kaynak === 'alt';
         const broker = t.kaynak === 'broker';
@@ -7534,9 +7615,14 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
         const showShare = !special && !usd && share>0 && (split || altAcentaTahsilEtti(t));
         const field = (label,value,sub,cls='') => el('span',{className:'of-field '+cls},
             el('small',null,label),el('b',null,value),sub && el('small',null,sub));
-        const party = alt ? 'Alt acenta' : altAcentaTahsilEtti(t) ? 'Anlaşma' : 'Araç';
+        const agency = String(t.altAcenta || '').trim();
+        const party = alt ? 'Verilen ücret' : agency && !special ? 'Anlaşma' : 'Araç';
         const type = (TIPLER.find(x=>x.id === t.transferType)||{}).n;
-        const meta = [type === 'Tur' && /tur$/i.test(route) ? '' : type,vehicle,t.driverName].filter(v=>v && v!=='—').join(' · ');
+        const driver = agency && accountFirmKey(agency) === accountFirmKey(t.driverName) ? '' : t.driverName;
+        const meta = [type === 'Tur' && /tur$/i.test(route) ? '' : type,vehicle,driver].filter(v=>v && v!=='—').join(' · ');
+        const agencyFee = transferAltAcentaTRYValue(t);
+        const agencyFX = foreign(t.altAcentaRaw, t.altAcentaCurrency);
+        const agencyLabel = agencyFee > 0 ? (agencyFX ? agencyFX+' · ' : '')+tl(agencyFee) : 'Ücret girilmedi';
         return el('article',{key:[t.id || idx,t.kaynak,t.yon].join('-'),className:'of-job'+(settled?' closed':'')},
             el('div',{className:'of-job-top'},
                 el('button',{type:'button',className:'of-edit',onClick:()=>openTransferFromHesap(t),
@@ -7553,10 +7639,13 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                 field(broker ? 'Aracı payı' : party,tl(fee),cost),
                 field(Math.abs(n)<.005?'Net bakiye':n>0?'Alacak':'Borç',usd?signedUsdText(n):signedTL(n),
                     usd ? tl(accountRowUsdTlEquivalent(t)) : null,'of-net '+ink(n))),
-            (showShare || kdv.active || (!broker && profit!==0)) && el('div',{className:'of-notes'},
+            agency && !special && el('div',{className:'of-agency'},
+                el('span',null,el('small',null,'Alt acenta'),el('b',null,partyLabel(agency))),
+                !alt && el('span',{className:'of-agency-fee'},el('small',null,'Verilen ücret'),el('b',null,agencyLabel))),
+            (showShare || kdv.active || (!broker && (profit!==0 || agency))) && el('div',{className:'of-notes'},
                 showShare && textPart('share','Nete dahil hakediş '+signedTL(alt?share:-share)),
                 kdv.active && textPart('tax','KDV hariç '+tl(kdv.base)+' · KDV '+tl(kdv.amount)),
-                !broker && profit!==0 && textPart('gain', (profit>0?'Ölmez kârı ':'Ölmez zararı ')+tl(profit))));
+                !broker && (profit!==0 || agency) && el('span',{className:'of-gain '+ink(profit)},'Ölmez neti ',el('b',null,signedTL(profit)))));
     };
     const renderAccountBox = (opts, children) => {
         const open = !!opts.open;
@@ -7722,21 +7811,21 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
     const renderHesapBolum = (baslik, liste, direction) => {
         const sectionKey = firmSlug(sel || 'firma') + '::' + firmSlug(baslik || 'bolum');
         const isOpen = !!openHesapSections[sectionKey];
-        const jabir = isJabirFirm(sel);
+        const jabir = isJabirFirm(sel) && buyingRate(rates,'USD')>0;
         const amount = jabir ? accountUsdSummary(liste).net : hesapSum(liste).net;
         const out = direction === 'out', incoming = direction === 'in';
-        const label = out ? 'Verdiğim işler' : incoming ? 'Aldığım işler' : baslik;
-        const chain = out ? 'Ölmez → '+sel : incoming ? sel+' → Ölmez' : '';
+        const label = out ? 'Ölmez → '+sel : incoming ? sel+' → Ölmez' : baslik;
         return el('section',{className:'of-section '+(out?'out':incoming?'in':'extra')},
             el('button',{type:'button',className:'of-group', 'aria-expanded':isOpen,
                 onClick:()=>setOpenHesapSections(p=>({...p,[sectionKey]:!p[sectionKey]}))},
-                el('span',{className:'of-heading'},el('b',null,label),chain && el('small',null,chain)),
+                el('span',{className:'of-heading'},el('b',null,label)),
                 valuePart(amount,jabir,jabir?tl(accountUsdTlSummary(liste).net):''),caret()),
             isOpen && (liste.length ? el('div',{className:'of-jobs'},liste.map(renderHesapSheetRow))
                 : el('div',{className:'of-empty'},'Bu yönde kayıt yok.')));
     };
     const [openFirms, setOpenFirms] = useState(true);
     return (React.createElement("div", { className: "card ko-account-root-card ko-account-module is-firm" },
+        !usableQuote(rates,'USD') && el('div',{role:'status',className:'of-rate-notice'}, rates && rates.fxBuyingAt ? 'Son alış kuru 24 saatten eski. Kura bağlı tutarları kontrol edin.' : 'Alış kuru bekleniyor. Kura bağlı toplamlar eksik olabilir.'),
         el('label',{className:'of-search'},
             el('span',{'aria-hidden':true}),
             el('input',{value:ara,type:'search',onChange:e=>setFirmSearch(e.target.value),
@@ -7766,12 +7855,12 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                 const benimVerdiklerim = normalSirali.filter(t => hesapDisplayDirection(t) === 'benVerdim');
                 const odeloKayitlar = sirali.filter(t => t.kaynak === 'odelo');
                 const isBalenturAccount = isBalenturFirm(sel);
-                const jabir = isJabirFirm(sel);
+                const jabir = isJabirFirm(sel) && buyingRate(rates,'USD')>0;
                 const usdTotals = jabir ? accountUsdSummary(ts) : null;
                 const monthUsdTotals = jabir ? accountUsdSummary(mts) : null;
                 const usdTlTotals = jabir ? accountUsdTlSummary(ts) : null;
                 const monthUsdTlTotals = jabir ? accountUsdTlSummary(mts) : null;
-                const usdRate = moneyValue(rates && rates.USD) || 44.35;
+                const usdRate = buyingRate(rates,'USD');
                 const displayNet = jabir ? usdTotals.net + (debtNetTL / usdRate) : net;
                 const usdBalance = jabir ? firmBalancesAfterPayments(usdTotals.al + debtAlTL / usdRate, usdTotals.ver + debtVerTL / usdRate, ts, accountRowUsdAmount) : null;
                 const tlBalance = jabir ? firmBalancesAfterPayments(usdTlTotals.al + debtAlTL, usdTlTotals.ver + debtVerTL, ts, row => row.netOl) : null;
@@ -7854,7 +7943,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                             accent: 'var(--p-info)',
                             open: openDebtPanel,
                             onToggle: () => setOpenDebtPanel(v => !v),
-                            value: (debtNetTL >= 0 ? '+' : '−') + fr(Math.abs(Math.round(debtNetTL))) + '₺',
+                            value: (debtNetTL >= 0 ? '+' : '−') + cardLira(debtNetTL) + '₺',
                             valueTone: debtNetTL >= 0 ? 'pos' : 'neg'
                         },
                             React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 7 } },
@@ -7876,8 +7965,8 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                         const openDebtRows = debtRows.filter(d => debtRemainingAmount(d) > 0);
                         const debtNetTL = openDebtRows.reduce((s, d) => s + (d.type === 'borc' ? -1 : 1) * debtRemainingTRY(d, rates), 0);
 	                    const netVal = accountNet;
-	                    const jabirFirm = isJabirFirm(firm);
-                        const usdRate = moneyValue(rates && rates.USD) || 44.35;
+	                    const jabirFirm = isJabirFirm(firm) && buyingRate(rates,'USD')>0;
+                        const usdRate = buyingRate(rates,'USD');
 	                    const netUsd = jabirFirm ? accountUsdSummary(openTs).net + (debtNetTL / usdRate) : null;
 	                    const netUsdTl = jabirFirm ? accountUsdTlSummary(openTs).net + debtNetTL : null;
 	                    const signVal = jabirFirm ? netUsd : netVal;
@@ -7889,10 +7978,10 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
                 const verecekSummaries = firmSummaries.filter(x => x.signVal < 0);
                 const totalAlacak = alacakSummaries.reduce((s, x) => s + Math.abs(x.totalVal), 0);
                 const totalVerecek = verecekSummaries.reduce((s, x) => s + Math.abs(x.totalVal), 0);
-                const firmCardUsdRate = moneyValue(rates && rates.USD) || 44.35;
+                const firmCardUsdRate = buyingRate(rates,'USD');
                 const renderFirmRow = ({ firm, netVal, netUsd, netUsdTl, signVal, transferCount, debtCount }) => {
-                    const usd = isJabirFirm(firm);
-                    const note = usd ? tl(netUsdTl) : '≈ '+fmtUsdPrecise(Math.abs(netVal)/firmCardUsdRate);
+                    const usd = isJabirFirm(firm) && firmCardUsdRate>0;
+                    const note = usd ? tl(netUsdTl) : firmCardUsdRate ? '≈ $'+fr(Math.abs(netVal)/firmCardUsdRate) : '';
                     return el('button',{key:firm,type:'button',className:'of-company',onClick:()=>setSel(firm)},
                         el('span',{className:'of-initial','aria-hidden':true},firm.trim().slice(0,1).toLocaleUpperCase('tr')),
                         el('span',{className:'of-heading'},el('b',null,firm),
@@ -9142,7 +9231,7 @@ function App() {
     }, [tab]);
     const [openKarPanel, setOpenKarPanel] = useState(false);
     const [rates, setRates] = useState({
-        USD: 44.35, EUR: 51.50, KWD: 144.40,
+        USD: 0, EUR: 0, KWD: 0, fxBuyingAt: 0,
         GOLD_GRAM: 7215.54, GOLD_QUARTER: 11652.08,
         GOLD_FULL: 46465.79, GOLD_ATA: 48176.19
     });
@@ -9161,7 +9250,7 @@ function App() {
     const [deletedAgencyContacts, setDeletedAgencyContacts] = useState([]);
     const [deletedDriverContacts, setDeletedDriverContacts] = useState([]);
     const [contactSyncMeta, setContactSyncMeta] = useState({ ag: {}, dr: {} });
-    const [lastRateUpdate, setLastRateUpdate] = useState('');
+    const lastRateUpdate = rates.fxBuyingAt ? new Date(rates.fxBuyingAt).toISOString() : '';
     const [editId, setEditId] = useState(null);
     const [agIn, setAgIn] = useState(false);
     const [newAg, setNewAg] = useState('');
@@ -9590,29 +9679,24 @@ function App() {
     const refreshRates = (options) => {
         const silent = !!(options && options.silent);
         if (rateRefreshBusyRef.current) return Promise.resolve(false);
+        if (!silent && navigator.onLine === false) tip('Çevrimdışı · Alış kuru yenilenemedi');
         if (navigator.onLine === false) return Promise.resolve(false);
         rateRefreshBusyRef.current = true;
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timeout = setTimeout(() => { if (controller) controller.abort(); }, 12000);
-        const url = 'https://open.er-api.com/v6/latest/TRY?_=' + Date.now();
-        return fetch(url, { cache: 'no-store', signal: controller ? controller.signal : undefined })
-            .then(r => {
-                if (!r.ok) throw new Error('Kur servisi yanıt vermedi.');
-                return r.json();
-            }).then(d => {
-                const source = d && d.rates;
-                const usd = source ? 1 / Number(source.USD) : NaN;
-                const eur = source ? 1 / Number(source.EUR) : NaN;
-                const kwd = source ? 1 / Number(source.KWD) : NaN;
-                if (![usd, eur, kwd].every(Number.isFinite) || usd <= 0 || eur <= 0 || kwd <= 0)
-                    throw new Error('Kur verisi geçersiz.');
-                setRates(prev => ({ ...prev, USD: +usd.toFixed(2), EUR: +eur.toFixed(2), KWD: +kwd.toFixed(2) }));
-                setLastRateUpdate(new Date().toISOString());
-                if (!silent) tip('Kur güncellendi');
+        const url = 'https://finans.truncgil.com/api/v1/rates?type=currency&symbols=USD,EUR,KWD';
+        return fetch(url, {cache:'no-store',signal:controller ? controller.signal : undefined})
+            .then(r => { if(!r.ok) throw Error('Kur servisi yanıt vermedi'); return r.json(); })
+            .then(data => {
+                const quote = readQuote(data);
+                if (quote.fxBuyingAt < rates.fxBuyingAt) throw Error('Önceki fiyat daha güncel');
+                setRates(prev => mergeBuyingRates(prev,quote));
+                if (!usableQuote(quote,'USD')) throw Error('Alış kuru 24 saatten eski');
+                if (!silent) tip('Döviz alış • '+new Date(quote.fxBuyingAt).toLocaleString('tr-TR'));
                 return true;
             }).catch(err => {
                 console.warn('[RATES] Kur güncellenemedi', err);
-                if (!silent) tip('Kur alınamadı; son güvenli kur korunuyor');
+                if (!silent) tip('Alış kuru yenilenemedi');
                 return false;
             }).finally(() => {
                 clearTimeout(timeout);
@@ -9643,7 +9727,6 @@ function App() {
                 if (!Object.values(nextGold).every(v => Number.isFinite(v) && v > 0))
                     throw new Error('Altın verisi geçersiz.');
                 setRates(prev => ({ ...prev, ...nextGold }));
-                setLastRateUpdate(new Date().toISOString());
                 if (!silent) tip('Altın fiyatları güncellendi');
                 return true;
             }).catch(err => {
@@ -9661,8 +9744,8 @@ function App() {
             refreshRates({ silent: true }),
             refreshGoldRates({ silent: true })
         ]).then(results => {
-            const ok = results.some(Boolean);
-            if (!silent) tip(ok ? 'Döviz ve altın fiyatları güncellendi' : 'Fiyatlar alınamadı; son güvenli değerler korunuyor');
+            const ok = results.every(Boolean);
+            if (!silent) tip(ok ? 'Döviz ve altın fiyatları güncellendi' : results[0] ? 'Alış kurları güncellendi, altın alınamadı' : 'Alış kuru yenilenemedi');
             return ok;
         });
     };
@@ -9674,9 +9757,14 @@ function App() {
             if (document.visibilityState === 'visible') refreshAllRates({ silent: true });
         };
         const timer = setInterval(refreshOnVisible, 30 * 60 * 1000);
+        const refreshFx = () => {if(document.visibilityState === 'visible') refreshRates({silent:true});};
+        const fxTimer = setInterval(refreshFx,5*60*1000);
+        window.addEventListener('online',refreshFx);
         document.addEventListener('visibilitychange', refreshOnVisible);
         return () => {
             clearInterval(timer);
+            clearInterval(fxTimer);
+            window.removeEventListener('online',refreshFx);
             document.removeEventListener('visibilitychange', refreshOnVisible);
         };
     }, []);
@@ -9707,8 +9795,7 @@ function App() {
         if (objectContentSignature(current.delAg || []) !== objectContentSignature(deletedAg)) setDeletedAgencyContacts(deletedAg);
         if (objectContentSignature(current.delDr || []) !== objectContentSignature(deletedDr)) setDeletedDriverContacts(deletedDr);
         if (objectContentSignature(current.cm || {}) !== objectContentSignature(hydratedContactMeta)) setContactSyncMeta(hydratedContactMeta);
-        if (d.r && objectContentSignature(current.r || {}) !== objectContentSignature(d.r)) setRates(prev => ({ ...prev, ...d.r }));
-        if (d.ru && String(current.ru || '') !== String(d.ru)) setLastRateUpdate(d.ru);
+        if (d.r && objectContentSignature(current.r || {}) !== objectContentSignature(d.r)) setRates(prev => mergeBuyingRates(prev,d.r));
         const delASet = new Set((d.delA || readDeletedAracIds() || []).map(String));
         const nextAk = alreadyMerged
             ? (d.ak || []).filter(k => k && !delASet.has(String(k.id)))
@@ -10067,6 +10154,8 @@ function App() {
     useEffect(() => {
         if (!storageReady || rtSplitDoneRef.current) return;
         if (!Array.isArray(T) || T.length === 0) return;
+        if (T.some(t=>t && !t.isReturnLeg && !t.linkedTransferId && (t.hasReturn || t.isReturn || ['roundtrip','sameday'].includes(t.tripMode)) &&
+            quoteFields({paymentAmount:t.returnPaymentAmount,paymentCurrency:t.returnPaymentCurrency,driverPaymentRaw:t.returnDriverPayment,driverPaymentCurrency:t.returnDriverPaymentCurrency}).missing)) return;
         rtSplitDoneRef.current = true;
         setT(prev => {
             const list = Array.isArray(prev) ? prev : [];
@@ -10087,11 +10176,13 @@ function App() {
                 const rHasAmt = String(t.returnPaymentAmount != null ? t.returnPaymentAmount : '').trim() !== '';
                 const rAmt = rHasAmt ? t.returnPaymentAmount : '';
                 const rCur = rHasAmt ? (t.returnPaymentCurrency || 'TRY') : (t.paymentCurrency || 'TRY');
-                const rCustomerTRY = rHasAmt ? toTRY(rAmt, rCur, retDate) : 0;
+                const restored = quoteFields({paymentAmount:rAmt,paymentCurrency:rCur,driverPaymentRaw:t.returnDriverPayment,driverPaymentCurrency:t.returnDriverPaymentCurrency});
+                if(restored.missing) return;
+                const rCustomerTRY = rHasAmt ? restored.fields.customerTRY : 0;
                 const rHasDrv = String(t.returnDriverPayment != null ? t.returnDriverPayment : '').trim() !== '';
                 const rDrvCur = rHasDrv ? (t.returnDriverPaymentCurrency || 'TRY') : 'TRY';
                 const rDrvRaw = rHasDrv ? t.returnDriverPayment : '';
-                const rDrvTRY = rHasDrv ? (rDrvCur === 'TRY' ? t.returnDriverPayment : Math.round(toTRY(t.returnDriverPayment, rDrvCur, retDate))) : '';
+                const rDrvTRY = rHasDrv ? (rDrvCur === 'TRY' ? t.returnDriverPayment : restored.fields.driverPayment) : '';
                 const nowIso = new Date().toISOString();
                 const retId = 'rtsplit_' + String(t.id);
                 const retDraft = { ...t, id: retId, editRootId: retId, date: retDate, time: rt,
@@ -10121,7 +10212,7 @@ function App() {
             try { persistTransfersImmediately(next); } catch (e) {}
             return next;
         });
-    }, [storageReady, T]);
+    }, [storageReady, T, rates.fxBuyingAt]);
     useEffect(() => { if (!storageReady) return; try {
         if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
         (function(){
@@ -10198,26 +10289,46 @@ function App() {
             }catch(e){}
         })();
     }, [rememberMe, authUser]);
-    const toTRY = (a, c) => {
-        const n = moneyValue(a);
-        if (c === 'USD') return n * (moneyValue(rates.USD) || 44.35);
-        if (c === 'EUR') return n * (moneyValue(rates.EUR) || 51.50);
-        if (c === 'KWD') return n * (moneyValue(rates.KWD) || (moneyValue(rates.USD) ? rates.USD * 3.27 : 144.40));
-        return n;
+    const toTRY = (a,c) => {
+        const code=String(c || 'TRY').toUpperCase();
+        return moneyValue(a)*(code==='TRY' ? 1 : buyingRate(rates,code));
     };
-    const toTRYr = (a, c) => {
-        const tl = toTRY(a, c);
-        // Döviz tahsilatını 50 TL basamağına yuvarlamak, güncel kurdan eksik
-        // veya fazla hesap çıkarabiliyordu. Kuru iki ondalık hassasiyetle koru.
-        return String(c || 'TRY').toUpperCase() !== 'TRY' ? Math.round(tl * 100) / 100 : tl;
+    const toTRYr = (a,c) => !c || c==='TRY' ? moneyValue(a) : upperFive(toTRY(a,c));
+    // Eski işlemlerin TL karşılığını koru. Yalnız tutar veya para birimi değişirse yeniden çevir.
+    const quoteFields = (row,old,quick=false) => {
+        const fields={};
+        let missing='';
+        const convert=(raw,cur,tl) => {
+            const code=row[cur] || 'TRY';
+            const value=moneyValue(row[raw]);
+            if (quick && tl!=='customerTRY' && old && moneyValue(old[tl])!==moneyValue(row[tl])) {
+                fields[cur]='TRY'; fields[raw]=row[tl]; return;
+            }
+            if (code==='TRY' || !value) {
+                if(tl==='customerTRY') fields[tl]=value;
+                return;
+            }
+            if (old && old[cur]===code && moneyValue(old[raw])===value && moneyValue(old[tl])>0) {
+                fields[tl]=old[tl];
+            } else if (!usableQuote(rates,code)) {
+                missing=code;
+            } else fields[tl]=toTRYr(value,code);
+        };
+        convert('paymentAmount','paymentCurrency','customerTRY');
+        convert('driverPaymentRaw','driverPaymentCurrency','driverPayment');
+        convert('altAcentaRaw','altAcentaCurrency','altAcentaUcreti');
+        if(row.partialFromFirm && moneyValue(row.remainingAmount)>0 && row.remainingCurrency && row.remainingCurrency!=='TRY' && !usableQuote(rates,row.remainingCurrency)) missing=row.remainingCurrency;
+        if(row.paymentCollect==='no' && moneyValue(row.noCollectAmount)>0 && row.noCollectCurrency && row.noCollectCurrency!=='TRY' && !usableQuote(rates,row.noCollectCurrency)) missing=row.noCollectCurrency;
+        return {fields,missing};
     };
+    const warnQuote = code => { tip(code+' alış kuru güncel değil. Kuru yenileyin veya TL girin.'); refreshRates({silent:true}); };
     const setDriverFee = (rawAmount, currency) => {
         const cur = currency || form.driverPaymentCurrency || 'TRY';
         const tl = cur === 'TRY' ? moneyValue(rawAmount) : toTRY(rawAmount, cur, form.date);
         sf({
             driverPaymentRaw: rawAmount,
             driverPaymentCurrency: cur,
-            driverPayment: cur === 'TRY' ? rawAmount : (rawAmount === '' ? '' : Math.round(tl * 100) / 100)
+            driverPayment: cur === 'TRY' ? rawAmount : (rawAmount === '' ? '' : upperFive(tl))
         });
     };
     const setAltFee = (rawAmount, currency) => {
@@ -10226,7 +10337,7 @@ function App() {
         sf({
             altAcentaRaw: rawAmount,
             altAcentaCurrency: cur,
-            altAcentaUcreti: cur === 'TRY' ? rawAmount : (rawAmount === '' ? '' : Math.round(tl * 100) / 100)
+            altAcentaUcreti: cur === 'TRY' ? rawAmount : (rawAmount === '' ? '' : upperFive(tl))
         });
     };
     const gS = v => { if (!v || v.length < 2)
@@ -10723,16 +10834,16 @@ function App() {
                 tip('Dönüş tarihi ve saati ilk seferden önce olamaz'); return;
             }
         }
-        const __cur = String(form.paymentCurrency || 'TRY').toUpperCase();
-        const __amt = moneyValue(form.paymentAmount);
-        if (__cur !== 'TRY' && __amt > 0) {
-            const __r = __cur === 'USD' ? moneyValue(rates.USD) : __cur === 'EUR' ? moneyValue(rates.EUR) : __cur === 'KWD' ? moneyValue(rates.KWD) : 0;
-            if (!(__r > 0)) { releaseSubmitLock(); tip('Kur henüz yüklenmedi — birkaç saniye sonra tekrar deneyin veya TL girin'); return; }
-        }
-        const cTRY = toTRYr(form.paymentAmount, form.paymentCurrency, form.date);
-        /* Transfer kaydetmek rehbere otomatik acenta veya kaptan eklemez.
-           Rehbere yalnız kullanıcının açık + / Kaydet işlemi ekleme yapar. */
         const prev = editId ? T.find(x => x.id === editId) : null;
+        const quoted = quoteFields(form,prev);
+        const oldLeg = wantsReturnTransfer && editId ? T.find(x=>x.isReturnLeg && !x.isKarsilikli && String(x.linkedTransferId)===String(editId)) : null;
+        const returnQuote = wantsReturnTransfer ? quoteFields({
+            paymentAmount:form.returnPaymentAmount,paymentCurrency:form.returnPaymentCurrency,
+            driverPaymentRaw:form.returnDriverPayment,driverPaymentCurrency:form.returnDriverPaymentCurrency
+        },oldLeg) : {fields:{}};
+        const missingCode = quoted.missing || returnQuote.missing;
+        if (missingCode) {releaseSubmitLock();warnQuote(missingCode);return;}
+        const cTRY=moneyValue(quoted.fields.customerTRY);
         const companyCollected = !!(form.companyCollected || form.settled || (prev && isCompanyCollected(prev)));
         const returnTransferType = form.transferType === 'arrival' ? 'departure' : (form.transferType === 'departure' ? 'arrival' : form.transferType);
         const returnGivenBy = contactDisplayName(form.returnGivenBy || form.givenBy || '');
@@ -10742,11 +10853,11 @@ function App() {
             const retHasAmount = String(form.returnPaymentAmount != null ? form.returnPaymentAmount : '').trim() !== '';
             const retAmount = retHasAmount ? form.returnPaymentAmount : '';
             const retCurrency = retHasAmount ? (form.returnPaymentCurrency || 'TRY') : (outBase.paymentCurrency || 'TRY');
-            const retCustomerTRY = retHasAmount ? toTRYr(retAmount, retCurrency, dateValue || outBase.date) : 0;
+            const retCustomerTRY = retHasAmount ? moneyValue(returnQuote.fields.customerTRY) : 0;
             const retHasDriver = String(form.returnDriverPayment != null ? form.returnDriverPayment : '').trim() !== '';
             const retDriverCur = retHasDriver ? (form.returnDriverPaymentCurrency || 'TRY') : 'TRY';
             const retDriverRaw = retHasDriver ? form.returnDriverPayment : '';
-            const retDriverTRY = retHasDriver ? (retDriverCur === 'TRY' ? form.returnDriverPayment : Math.round(toTRY(form.returnDriverPayment, retDriverCur, dateValue || outBase.date) / 50) * 50) : '';
+            const retDriverTRY = retHasDriver ? (retDriverCur === 'TRY' ? form.returnDriverPayment : moneyValue(returnQuote.fields.driverPayment)) : '';
             const retProfitBase = { ...outBase, brokerFirm: '', brokerFee: '', givenBy: returnGivenBy, assignedTo: returnAssignedTo, altAcenta: returnAltAcenta, paymentAmount: retAmount, paymentCurrency: retCurrency, customerTRY: retCustomerTRY, driverPayment: retDriverTRY };
             const retKdvFields = buildKdvFields(retProfitBase);
             return ({
@@ -10799,7 +10910,7 @@ function App() {
         }); };
         if (editId) {
             const nowIso = new Date().toISOString();
-            const baseDraft = { ...prev, ...form, id: editId, editRootId: (prev && prev.editRootId) || form.editRootId || editId, pickup: koTitleCaseTR(form.pickup), dropoff: koTitleCaseTR(form.dropoff), givenBy: contactDisplayName(form.givenBy), assignedTo: contactDisplayName(form.assignedTo), altAcenta: contactDisplayName(form.altAcenta), brokerFirm: contactDisplayName(form.brokerFirm), driverName: contactDisplayName(form.driverName), passengers: (form.passengers || []).map(p => ({ ...p, name: koTitleCaseTR(p.name) })), plate: (form.plate || '').toUpperCase(), customerTRY: cTRY, profit: olmezKar({ ...form, customerTRY: cTRY }), settled: companyCollected, customerCollected: !!form.customerCollected, companyCollected, vehiclePaid: !!form.vehiclePaid, createdAt: (prev && prev.createdAt) || form.createdAt || nowIso, updatedAt: nowIso, clientUpdatedAt: nowIso };
+            const baseDraft = { ...prev, ...form, ...quoted.fields, id: editId, editRootId: (prev && prev.editRootId) || form.editRootId || editId, pickup: koTitleCaseTR(form.pickup), dropoff: koTitleCaseTR(form.dropoff), givenBy: contactDisplayName(form.givenBy), assignedTo: contactDisplayName(form.assignedTo), altAcenta: contactDisplayName(form.altAcenta), brokerFirm: contactDisplayName(form.brokerFirm), driverName: contactDisplayName(form.driverName), passengers: (form.passengers || []).map(p => ({ ...p, name: koTitleCaseTR(p.name) })), plate: (form.plate || '').toUpperCase(), customerTRY: cTRY, profit: olmezKar({ ...form, ...quoted.fields, customerTRY: cTRY }), settled: companyCollected, customerCollected: !!form.customerCollected, companyCollected, vehiclePaid: !!form.vehiclePaid, createdAt: (prev && prev.createdAt) || form.createdAt || nowIso, updatedAt: nowIso, clientUpdatedAt: nowIso };
             const base = { ...baseDraft, ...buildKdvFields(baseDraft) };
             let baseFixed = base;
             const extraKs = [];
@@ -10857,8 +10968,8 @@ function App() {
             let loopCount = 0;
             for (const dateStr of recurringDates) {
                 const outId = Date.now().toString() + '_' + Math.random().toString(36).slice(2, 8);
-                const datedCustomerTRY = toTRYr(form.paymentAmount, form.paymentCurrency, dateStr);
-                const outDraft = { ...form, id: outId, editRootId: outId, date: dateStr, recurringSeriesId: recurringSeriesId, recurringDayIndex: recurringSeries ? loopCount : null, recurringStartDate: recurringSeries ? form.date : '', recurringEndDate: recurringSeries ? form.endDate : '', isTakas: form.transferType === 'takas', isDugun: form.transferType === 'dugun', passengers: (form.passengers || []).map(p => ({ ...p, name: koTitleCaseTR(p.name) })), pickup: koTitleCaseTR(form.pickup), dropoff: koTitleCaseTR(form.dropoff), givenBy: contactDisplayName(form.givenBy), assignedTo: contactDisplayName(form.assignedTo), altAcenta: contactDisplayName(form.altAcenta), brokerFirm: contactDisplayName(form.brokerFirm), driverName: contactDisplayName(form.driverName), plate: (form.plate || '').toUpperCase(), customerTRY: datedCustomerTRY, profit: olmezKar({ ...form, date: dateStr, customerTRY: datedCustomerTRY }), createdAt: new Date().toISOString(), settled: companyCollected, customerCollected: !!form.customerCollected, companyCollected, vehiclePaid: !!form.vehiclePaid, tripMode: 'single', hasReturn: false, isReturn: false, isReturnLeg: false, isRecurring: false, endDate: '', returnTime: '', returnDate: '', returnGivenBy: '', returnAssignedTo: '', returnAltAcenta: '', returnPaymentAmount: '', returnPaymentCurrency: 'TRY', returnDriverPayment: '', returnDriverPaymentRaw: '', returnDriverPaymentCurrency: 'TRY' };
+                const datedCustomerTRY = cTRY;
+                const outDraft = { ...form, ...quoted.fields, id: outId, editRootId: outId, date: dateStr, recurringSeriesId: recurringSeriesId, recurringDayIndex: recurringSeries ? loopCount : null, recurringStartDate: recurringSeries ? form.date : '', recurringEndDate: recurringSeries ? form.endDate : '', isTakas: form.transferType === 'takas', isDugun: form.transferType === 'dugun', passengers: (form.passengers || []).map(p => ({ ...p, name: koTitleCaseTR(p.name) })), pickup: koTitleCaseTR(form.pickup), dropoff: koTitleCaseTR(form.dropoff), givenBy: contactDisplayName(form.givenBy), assignedTo: contactDisplayName(form.assignedTo), altAcenta: contactDisplayName(form.altAcenta), brokerFirm: contactDisplayName(form.brokerFirm), driverName: contactDisplayName(form.driverName), plate: (form.plate || '').toUpperCase(), customerTRY: datedCustomerTRY, profit: olmezKar({ ...form, ...quoted.fields, date: dateStr, customerTRY: datedCustomerTRY }), createdAt: new Date().toISOString(), settled: companyCollected, customerCollected: !!form.customerCollected, companyCollected, vehiclePaid: !!form.vehiclePaid, tripMode: 'single', hasReturn: false, isReturn: false, isReturnLeg: false, isRecurring: false, endDate: '', returnTime: '', returnDate: '', returnGivenBy: '', returnAssignedTo: '', returnAltAcenta: '', returnPaymentAmount: '', returnPaymentCurrency: 'TRY', returnDriverPayment: '', returnDriverPaymentRaw: '', returnDriverPaymentCurrency: 'TRY' };
                 const outBase = { ...outDraft, ...buildKdvFields(outDraft) };
                 transfersToAdd.push(normalizeTransfer(outBase));
                 if (form.tripMode === 'karsilikli' && loopCount === 0 && form.__ksLinkExisting) {
@@ -11004,12 +11115,14 @@ function App() {
         const draft = quickDraftRef.current || quickEditT;
         if (!draft || !draft.id) return;
         const prev = T.find(x => x.id === draft.id) || {};
-        const cTRY = toTRYr(draft.paymentAmount, draft.paymentCurrency, draft.date);
+        const quoted=quoteFields(draft,prev,true);
+        if (quoted.missing) {warnQuote(quoted.missing);return;}
+        const cTRY=moneyValue(quoted.fields.customerTRY);
         const companyCollected = !!(draft.companyCollected || draft.settled);
         const passengers = ensureQuickPassengers(draft);
         const baseDraft = {
             ...prev,
-            ...draft,
+            ...draft, ...quoted.fields,
             editRootId: (prev && prev.editRootId) || draft.editRootId || draft.id,
             givenBy: contactDisplayName(draft.givenBy),
             assignedTo: contactDisplayName(draft.assignedTo),
@@ -11020,7 +11133,7 @@ function App() {
             passengerCount: Math.max(1, parseInt(draft.passengerCount, 10) || passengers.length || 1),
             plate: (draft.plate || '').toUpperCase(),
             customerTRY: cTRY,
-            profit: olmezKar({ ...draft, customerTRY: cTRY }),
+            profit: olmezKar({ ...draft, ...quoted.fields, customerTRY: cTRY }),
             settled: companyCollected,
             companyCollected,
             customerCollected: !!draft.customerCollected,
@@ -11392,8 +11505,8 @@ function App() {
         const q = quickEditT;
         const passengers = ensureQuickPassengers(q);
         const pax = passengers[0] || {};
-        const cTRY = toTRYr(q.paymentAmount, q.paymentCurrency, q.date);
-        const previewNet = Math.round(formPreviewAmounts({ ...q, customerTRY: cTRY, totalTRY: cTRY }).olmezNet);
+        const cTRY = moneyValue(quoteFields(q,T.find(x=>x.id===q.id),true).fields.customerTRY);
+        const previewNet = upperFive(formPreviewAmounts({ ...q, customerTRY: cTRY, totalTRY: cTRY }).olmezNet);
         const quickKdvRate = q.kdvEnabled ? (normalizeKdvRate(q.kdvRate) || 20) : 0;
         const quickKdvBase = quickKdvRate > 0 ? Math.round(transferFirmBaseForKdv({ ...q, customerTRY: cTRY, totalTRY: cTRY, kdvEnabled: q.kdvEnabled, kdvRate: quickKdvRate }).base) : 0;
         const quickKdvAmount = quickKdvRate > 0 ? calcKdvAmountForBase(quickKdvBase, quickKdvRate) : 0;
@@ -11974,14 +12087,14 @@ function App() {
         const tp = TIPLER.find(x => x.id === t.transferType);
         const rt = ROTALAR.find(r => r.id === t.route && r.id !== BF.route);
         const vh = VEHS.find(v => v.id === t.vehicle);
-        const tk = netKar([t]);
+        const tk = transferNetAmount(t);
         const collectionState = getCollectionState(t);
         const displayPlate = inferPlate(t);
         const vehiclePayNum = transferDriverTRYValue(t);
-        const vehiclePayTxt = vehiclePayNum > 0 ? (vehiclePayNum.toLocaleString('tr-TR') + '₺') : '—';
+        const vehiclePayTxt = vehiclePayNum > 0 ? (cardLira(vehiclePayNum) + '₺') : '—';
         const custAmtNum = transferCustomerTRYValue(t);
         const payCurrency = t.paymentCurrency || 'TRY';
-        const custAmtRawTxt = t.paymentAmount ? (moneyValue(t.paymentAmount).toLocaleString('tr-TR') + ' ' + payCurrency) : '—';
+        const custAmtRawTxt = t.paymentAmount ? (payCurrency === 'TRY' ? cardLira(t.paymentAmount)+' ₺' : moneyValue(t.paymentAmount).toLocaleString('tr-TR') + ' ' + payCurrency) : '—';
         const payCollectTxt = t.paymentToMe ? (t.paymentAmount ? custAmtRawTxt : 'Hesap bana geldi') : (t.paymentCollect === 'no' ? 'Ödeme yok' : (t.paymentAmount ? custAmtRawTxt : '—'));
         const isOpen = !!expandedT[t.id];
         const gvn = partyLabel(t.givenBy) || '—';
@@ -11997,9 +12110,9 @@ function App() {
         const noCollectCur = String(t.noCollectCurrency || 'TRY').toUpperCase();
         const noCollectForeign = noCollectRaw > 0 && noCollectCur !== 'TRY';
         const noCollectMain = noCollectRaw > 0
-            ? (noCollectForeign ? currencySymbolFor(noCollectCur) + Math.abs(Math.round(noCollectRaw)).toLocaleString('tr-TR') : fr(noCollectRaw) + '₺')
+            ? (noCollectForeign ? currencySymbolFor(noCollectCur) + Math.abs(Math.round(noCollectRaw)).toLocaleString('tr-TR') : cardLira(noCollectRaw) + '₺')
             : '';
-        const noCollectSubTL = noCollectForeign ? ('(' + fr(toTRY(noCollectRaw, noCollectCur, t.date)) + '₺)') : '';
+        const noCollectSubTL = noCollectForeign && buyingRate(rates,noCollectCur) ? ('(' + cardLira(toTRY(noCollectRaw, noCollectCur, t.date)) + '₺)') : '';
         const remDisp = remainingFromFirmDisplay(t);
         const headlineAmount = showNoPayment
             ? (noCollectRaw > 0 ? noCollectMain : 'Ödeme yok')
@@ -12035,8 +12148,11 @@ function App() {
         const _altPay = (t.altAcenta && transferAltAcentaTRYValue(t) > 0) ? transferAltAcentaTRYValue(t) : 0;
         const _payRows = [];
         _payRows.push(['Müşteri', headlineAmount + (headlineSubTL ? (' ' + headlineSubTL) : ''), 620, null, showNoPayment ? 'var(--p-ink-4)' : 'var(--p-ink)']);
-        if (vehiclePayNum > 0) _payRows.push(['İşi Yapan', vehiclePayNum.toLocaleString('tr-TR') + '₺' + (t.vehiclePaid ? '  ✓' : ''), 500, (e => { e.stopPropagation(); toggleVehiclePaid(t.id); }), t.vehiclePaid ? '#0B7C55' : 'var(--p-ink-2)']);
-        if (_altPay > 0) _payRows.push(['Alt Acenta', _altPay.toLocaleString('tr-TR') + '₺', 500, null, 'var(--p-ink-2)']);
+        if (vehiclePayNum > 0) _payRows.push(['İşi Yapan', cardLira(vehiclePayNum) + '₺' + (t.vehiclePaid ? '  ✓' : ''), 500, (e => { e.stopPropagation(); toggleVehiclePaid(t.id); }), t.vehiclePaid ? '#0B7C55' : 'var(--p-ink-2)']);
+        if (_altPay > 0) {
+            _payRows.push(['Alt Acenta', cardLira(_altPay) + '₺', 500, null, 'var(--p-ink-2)']);
+            if (!isOpen && hasOlmezDisplayNet(t)) _payRows.push(['Ölmez neti', (tk<0?'−':'')+cardLira(tk)+'₺', 570, null, tk<0?R:G]);
+        }
         if (remDisp) _payRows.push(['Kalan', remDisp.main, 620, null, 'var(--p-brand)']);
         return React.createElement("div", { key: t.id, className: 'tcard ' + typeClass + ' status-' + (t.status || 'normal') + (_isCompleted ? ' is-completed' : '') + (_payDone ? ' is-paid' : '') + (isOpen ? ' is-open' : ''), "data-transfer-id": t.id, style: { borderLeft: '3px solid ' + _tc } },
             React.createElement("div", { className: 'tcard-header', role: 'button', tabIndex: 0, "aria-expanded": isOpen, "aria-label": (tp ? tp.n : 'Transfer') + ' ayrıntılarını ' + (isOpen ? 'kapat' : 'aç'), onClick: () => toggleExpanded(t.id), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpanded(t.id); } }, style: { padding: '13px 14px', display: 'block' } },
@@ -12088,7 +12204,7 @@ function App() {
                     const netBord  = potKar > 0 ? 'var(--p-line-3)' : (potKar < 0 ? 'var(--p-neg-bd)' : 'var(--p-line-3)');
                     return React.createElement("div", { style: { background: netBg, border: '1px solid ' + netBord, borderRadius: 10, padding: '9px 13px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 } },
                         React.createElement("div", { style: { fontSize: 10, color: SB, fontWeight: 450, letterSpacing: .4, textTransform: 'uppercase' } }, lbl),
-                        React.createElement("div", { style: { fontSize: 16, fontWeight: 450, color: netColor, fontVariantNumeric: 'tabular-nums' } }, (potKar >= 0 ? '+' : '') + Math.round(potKar).toLocaleString('tr-TR') + '₺'));
+                        React.createElement("div", { style: { fontSize: 16, fontWeight: 450, color: netColor, fontVariantNumeric: 'tabular-nums' } }, (potKar >= 0 ? '+' : '') + (potKar < 0 ? '−' : '') + cardLira(potKar) + '₺'));
                 })(),
                 React.createElement("div", { className: 'ko-transfer-expanded-facts', style: { display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 7, marginBottom: 10 } },
                     React.createElement("div", { style: { background: 'var(--p-white)', borderRadius: 9, padding: '8px 10px', border: '1px solid var(--p-line-3)' } },
@@ -12123,9 +12239,9 @@ function App() {
                     hasOlmezDisplayNet(t) && React.createElement("div", { style: { gridColumn: '1 / -1', background: tk >= 0 ? 'var(--p-tint-2)' : 'var(--p-neg-soft)', borderRadius: 9, padding: '9px 12px', border: '1px solid ' + (tk >= 0 ? 'var(--p-line-3)' : 'var(--p-neg-bd)'), display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
                         React.createElement("div", null,
                             React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'uppercase' } }, '📊 Net Kâr (Ölmez)'),
-                            React.createElement("div", { style: { fontSize: 10, color: SB, fontWeight: 450, marginTop: 2 } }, 'Müşteri − Araç ücreti')
+                            React.createElement("div", { style: { fontSize: 10, color: SB, fontWeight: 450, marginTop: 2 } }, t.altAcenta ? 'Alt acenta sonrası' : 'Müşteri − Araç ücreti')
                         ),
-                        React.createElement("div", { style: { fontSize: 16, fontWeight: 450, color: tk >= 0 ? G : R, fontVariantNumeric: 'tabular-nums' } }, (tk >= 0 ? '+' : '') + tk.toLocaleString('tr-TR') + ' ₺')
+                        React.createElement("div", { style: { fontSize: 16, fontWeight: 450, color: tk >= 0 ? G : R, fontVariantNumeric: 'tabular-nums' } }, (tk >= 0 ? '+' : '') + (tk < 0 ? '−' : '') + cardLira(tk) + ' ₺')
                     ),
                     React.createElement("div", { style: { gridColumn: '1 / -1', background: collectionState === 'collected' ? 'var(--p-tint-2)' : 'var(--p-neg-soft)', borderRadius: 9, padding: '8px 10px', border: '1px solid ' + (collectionState === 'collected' ? 'var(--p-line-3)' : 'var(--p-neg-bd)'), display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
                         React.createElement("div", null,
@@ -12529,9 +12645,10 @@ function App() {
     };
 	    const emptyStats = { tot: T.length, tam: 0, bos: 0, ipt: 0, mP: 0, mPpotential: 0, lP: 0, yP: 0, yPpotential: 0, mC: 0, yr: new Date().getFullYear(), mPaid: 0, mUnpaid: 0, monthExternalNet: 0, monthExternalPotential: 0, monthPlate16Net: 0, yearExternalNet: 0, yearExternalPotential: 0, yearPlate16Net: 0, ym: [] };
 	    const st = (tab === 'home' || tab === 'list') ? stats() : emptyStats;
-    const cTRY2 = toTRY(form.paymentAmount, form.paymentCurrency, form.date);
+    const previewQuote = quoteFields(form,editId ? T.find(x=>x.id===editId) : null);
+    const cTRY2 = moneyValue(previewQuote.fields.customerTRY);
     const olAlan2 = isOlmezturParty(form.assignedTo) && form.givenBy && !isOlmezturParty(form.givenBy);
-    const formPreviewT = { ...form, customerTRY: cTRY2, totalTRY: cTRY2 };
+    const formPreviewT = { ...form, ...previewQuote.fields, customerTRY: cTRY2, totalTRY: cTRY2 };
     const formPreview = formPreviewAmounts(formPreviewT);
     const fNet = formPreview.olmezNet;
     const formShowOlmezNet = hasOlmezDisplayNet(formPreviewT);
@@ -12546,7 +12663,7 @@ function App() {
     const firmPreviewNetWithKdv = firmPreviewNet > 0 ? firmPreviewNet + formKdvAmount : firmPreviewNet;
     const altPreviewNet = altPreviewBal ? altPreviewBal.netOl : 0;
     const formBalenturOdelo = formPreview.odeloBal;
-    const previewTL = n => fr(moneyValue(n));
+    const previewTL = n => cardLira(n);
     const formTourCommissionTotal = tourCommissionTotal(formPreviewT);
     const formTourCommissionShare = tourCommissionShare(formPreviewT);
     const formTourCommissionRightSide = form.altAcenta ? (form.altAcenta || 'Alt acenta') : (partyLabel(form.assignedTo) || 'İş alan');
@@ -12931,9 +13048,10 @@ function App() {
                     year: yearT.slice().sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')))
                 };
                 const rateValue = code => {
-                    const v = rates[code] || (code === 'KWD' ? (rates.USD * 3.27) : 0);
-                    return v ? '₺' + Number(v).toFixed(2) : '—';
+                    const v = usableQuote(rates,code) && rates[code];
+                    return v ? '₺' + v.toFixed(4).replace('.',',') : '—';
                 };
+                const rateTitle = code => code+' alış '+rateValue(code)+(lastRateUpdate ? ' · '+new Date(lastRateUpdate).toLocaleString('tr-TR') : ' · Kur bekleniyor');
                 const profitClass = n => 'lg-profit-value ' + (n >= 0 ? 'is-pos' : 'is-neg');
                 const detailValueClass = n => 'lg-profit-detail-value ' + (n >= 0 ? 'is-pos' : 'is-neg');
                 const plateBreakdownForMonth = monthKey => {
@@ -13124,7 +13242,7 @@ function App() {
                     const payCur = t.paymentCurrency || 'TRY';
                     const payRaw = moneyValue(t.paymentAmount);
                     const koMoneyLabel = (n, c) => {
-                        const num = Math.round(n).toLocaleString('tr-TR');
+                        const num = c === 'TRY' ? cardLira(n) : Math.round(n).toLocaleString('tr-TR');
                         return c === 'USD' ? ('$' + num) : c === 'EUR' ? ('€' + num) : c === 'KWD' ? (num + ' KD') : (num + '₺');
                     };
                     const amtText = noCollect ? 'Ücretsiz' : (payRaw > 0 ? koMoneyLabel(payRaw, payCur) : '—');
@@ -13157,7 +13275,8 @@ function App() {
                             React.createElement("div", { className: "ko-htx-money", style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', justifyContent: 'center', gap: 7, flexShrink: 0, paddingLeft: 6 } },
                                 React.createElement("div", { style: { textAlign: 'right' } },
                                     React.createElement("div", { className: "ko-htx-amt", style: { fontSize: 14, fontWeight: 540, color: 'var(--p-ink)', fontVariantNumeric: 'tabular-nums', letterSpacing: '-.01em', lineHeight: 1.05, whiteSpace: 'nowrap' } }, amtText),
-                                    React.createElement("div", { className: "ko-htx-who", style: { fontSize: 9, fontWeight: 500, color: 'var(--p-ink-4)', textTransform: 'uppercase', letterSpacing: .3, marginTop: 2 } }, whoLabel)),
+                                    !noCollect && payCur !== 'TRY' && amt > 0 && React.createElement("small",{className:'ko-card-try'},cardLira(amt)+' ₺'),
+                                    React.createElement("div", { className: "ko-htx-who" , style: { fontSize: 9, fontWeight: 500, color: 'var(--p-ink-4)', textTransform: 'uppercase', letterSpacing: .3, marginTop: 2 } }, whoLabel)),
                                 React.createElement("button", {
                                     className: "ko-htx-status ko-card-payment-status",
                                     onClick: (e) => { e.stopPropagation(); toggleSettled(t.id); },
@@ -13172,7 +13291,14 @@ function App() {
                                 const parts = [];
                                 if (t.givenBy) parts.push(['İşi Veren', partyLabel(t.givenBy)]);
                                 if (t.assignedTo) parts.push(['İşi Alan', partyLabel(t.assignedTo)]);
-                                if (altText) parts.push(['Alt Acenta', altText]);
+                                if (altText) {
+                                    const fee = transferAltAcentaTRYValue(t);
+                                    parts.push(['Alt Acenta', altText + (fee>0 ? ' · '+cardLira(fee)+'\u00a0₺' : '')]);
+                                    if (fee>0 && hasOlmezDisplayNet(t)) {
+                                        const amount=transferNetAmount(t);
+                                        parts.push(['Ölmez neti',(amount<0?'−':'')+cardLira(amount)+' ₺']);
+                                    }
+                                }
                                 if (!parts.length) return null;
                                 return React.createElement("div", { className: "ko-htx-agency", style: { gridColumn: '1 / -1', marginTop: 3, paddingTop: 8, borderTop: '1px solid rgba(46,58,78,.08)', display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap', minWidth: 0, fontSize: 9.5, lineHeight: 1.25 } },
                                     parts.map((pr, i) => React.createElement(React.Fragment, { key: 'ag' + i },
@@ -13321,7 +13447,7 @@ function App() {
                             )
                         ),
                         React.createElement("div", { className: "ko-hero-rates", style: { width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 6, marginTop: 11 } },
-                            ['USD', 'EUR', 'KWD'].map(code => React.createElement("div", { key: code, className: "ko-hero-rate" },
+                            ['USD', 'EUR', 'KWD'].map(code => React.createElement("div", { key: code, className: "ko-hero-rate", title:rateTitle(code), onClick:()=>tip(rateTitle(code)) },
                                 React.createElement("span", { style: { fontSize: 10.5, fontWeight: 450, color: 'var(--p-white)', WebkitTextFillColor: 'var(--p-white)' } }, code),
                                 React.createElement("span", { style: { fontSize: 11.5, fontWeight: 450, color: 'var(--p-white)', WebkitTextFillColor: 'var(--p-white)', fontVariantNumeric: 'tabular-nums' } }, rateValue(code))
                             ))
@@ -13382,12 +13508,12 @@ function App() {
                             React.createElement("div", { style: { display: 'flex', gap: 12, alignItems: 'center' }},
                                 React.createElement("div", { style: { textAlign: 'right' }},
                                     React.createElement("div", { style: { fontSize: 10.5, fontWeight: 470, color: 'rgba(255,255,255,.7)', letterSpacing: .6, textTransform: 'uppercase' } }, "USD"),
-                                    React.createElement("div", { style: { fontSize: 15, fontWeight: 450, color: 'var(--p-white)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.1 } }, "₺" + rates.USD.toFixed(2))
+                                    React.createElement("div", { style: { fontSize: 15, fontWeight: 450, color: 'var(--p-white)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.1 } }, rateValue('USD'))
                                 ),
                                 React.createElement("div", { style: { width: 1, height: 28, background: 'rgba(255,255,255,.22)' }}),
                                 React.createElement("div", { style: { textAlign: 'right' }},
                                     React.createElement("div", { style: { fontSize: 10.5, fontWeight: 470, color: 'rgba(255,255,255,.7)', letterSpacing: .6, textTransform: 'uppercase' } }, "EUR"),
-                                    React.createElement("div", { style: { fontSize: 15, fontWeight: 450, color: 'var(--p-white)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.1 } }, "₺" + rates.EUR.toFixed(2))
+                                    React.createElement("div", { style: { fontSize: 15, fontWeight: 450, color: 'var(--p-white)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.1 } }, rateValue('EUR'))
                                 )
                             )
                         ),
@@ -13406,8 +13532,7 @@ function App() {
                                 [
                                     { code: 'USD', label: 'Amerikan Doları', flag: '🇺🇸', val: rates.USD },
                                     { code: 'EUR', label: 'Euro', flag: '🇪🇺', val: rates.EUR },
-                                    { code: 'GBP', label: 'İngiliz Sterlini', flag: '🇬🇧', val: rates.GBP || (rates.EUR * 1.18) },
-                                    { code: 'KWD', label: 'Kuveyt Dinarı', flag: '🇰🇼', val: rates.KWD || (rates.USD * 3.27) }
+                                    { code: 'KWD', label: 'Kuveyt Dinarı', flag: '🇰🇼', val: rates.KWD }
                                 ].map(r => React.createElement("div", { 
                                     key: r.code,
                                     style: {
@@ -13421,7 +13546,7 @@ function App() {
                                         React.createElement("div", { style: { fontSize: 10, fontWeight: 470, opacity: .9 } }, r.flag + " " + r.code),
                                         React.createElement("div", { style: { fontSize: 10, opacity: .65, fontWeight: 450, marginTop: 1 } }, r.label)
                                     ),
-                                    React.createElement("div", { style: { fontSize: 14, fontWeight: 450, fontVariantNumeric: 'tabular-nums' } }, '₺' + r.val.toFixed(2))
+                                    React.createElement("div", { style: { fontSize: 14, fontWeight: 450, fontVariantNumeric: 'tabular-nums' } }, r.val ? '₺' + r.val.toFixed(4).replace('.',',') : '—')
                                 ))
                             ),
                             React.createElement("button", {
@@ -14020,7 +14145,7 @@ function App() {
                                     React.createElement("option", { value: "USD" }, "$"),
                                     React.createElement("option", { value: "EUR" }, "\u20AC"),
                                     React.createElement("option", { value: "KWD" }, "KD"))),
-                            form.altAcentaCurrency && form.altAcentaCurrency !== 'TRY' && moneyValue(form.altAcentaRaw) > 0 && React.createElement("div", { style: { fontSize: 10.5, color: SB, marginTop: 4 } }, "\u2248 " + fr(toTRY(form.altAcentaRaw, form.altAcentaCurrency, form.date)) + " \u20BA"))),
+                            form.altAcentaCurrency && form.altAcentaCurrency !== 'TRY' && moneyValue(form.altAcentaRaw) > 0 && React.createElement("div", { style: { fontSize: 10.5, color: SB, marginTop: 4 } }, "\u2248 " + (previewQuote.missing ? 'Kur bekleniyor' : cardLira(formPreviewT.altAcentaUcreti)) + " \u20BA"))),
                         React.createElement("button", { type: "button", onClick: () => sf({ altAcenta: '', altAcentaUcreti: '', altAcentaRaw: '', altAcentaCurrency: 'TRY', __showAltAcenta: false }), title: "Alt acentayı kapat", style: { border: '1px solid ' + BOR, background: 'var(--p-white)', color: R, borderRadius: 10, minHeight: 43, padding: 0, fontSize: 14, cursor: 'pointer', alignSelf: 'flex-end' } }, '✕')
                     ) : React.createElement("button", { type: "button", onClick: () => sf({ __showAltAcenta: true }), title: "Alt acenta ekle", style: { border: '1px dashed ' + BOR, background: 'transparent', color: SB, borderRadius: 11, padding: '0 14px', minHeight: 38, fontSize: 12, fontWeight: 540, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4, alignSelf: 'flex-start' } }, '+ Alt acenta'),
                     (form.brokerFirm || form.__showBroker) ? React.createElement('div', { className: 'ko-broker-form' },
@@ -14168,7 +14293,7 @@ function App() {
                                     React.createElement("option", { value: "KWD" }, "KD KWD")))),
                         form.paymentAmount && form.paymentCurrency !== 'TRY' && React.createElement("div", { style: { fontSize: 11, color: SB, marginBottom: 7 } },
                             "\u2248 ",
-                            cTRY2.toFixed(2),
+                            previewQuote.missing ? 'Kur bekleniyor' : cardLira(cTRY2),
                             " \u20BA"),
                         React.createElement("div", { style: { marginBottom: 8 } },
                             React.createElement("button", {
@@ -14191,7 +14316,7 @@ function App() {
                                             React.createElement("option", { value: "KWD" }, "KD KWD")))),
                                 form.remainingAmount && form.remainingCurrency !== 'TRY' && React.createElement("div", { style: { fontSize: 11, color: SB, marginTop: 6 } },
                                     "\u2248 ",
-                                    toTRY(form.remainingAmount, form.remainingCurrency, form.date).toFixed(2),
+                                    cardLira(toTRY(form.remainingAmount, form.remainingCurrency, form.date)),
                                     " \u20BA (i\u015f verenden)"))),
                         React.createElement("div", { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 8 } }, PAYMS.map(m => (React.createElement("button", { key: m.id, className: "lg-choice" + (form.paymentMethod === m.id ? " is-active ko-selected-gold" : ""), onClick: () => sf({ paymentMethod: m.id }), style: { background: form.paymentMethod === m.id ? NAV : INP, color: form.paymentMethod === m.id ? 'var(--p-white)' : TX, border: '1px solid ' + (form.paymentMethod === m.id ? NAV : BOR), borderRadius: 9, padding: '9px 6px', cursor: 'pointer', fontSize: '12px', fontWeight: 470, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, transition: 'all .15s' } },
                             React.createElement("span", { style: { fontSize: 15 } }, m.ico),
@@ -14219,7 +14344,7 @@ function App() {
                                     React.createElement("option", { value: "KWD" }, "KD KWD")))),
                         form.noCollectAmount && form.noCollectCurrency !== 'TRY' && React.createElement("div", { style: { fontSize: 11, color: SB, marginTop: 6 } },
                             "\u2248 ",
-                            toTRY(form.noCollectAmount, form.noCollectCurrency, form.date).toFixed(2),
+                            cardLira(toTRY(form.noCollectAmount, form.noCollectCurrency, form.date)),
                             " \u20BA")),
                     form.paymentCollect === 'no' && !form.paymentToMe && formBalenturOdelo && React.createElement("div", {
                         style: {
@@ -14251,7 +14376,7 @@ function App() {
                                 React.createElement("option", { value: "USD" }, "$"),
                                 React.createElement("option", { value: "EUR" }, "\u20AC"),
                                 React.createElement("option", { value: "KWD" }, "KD"))),
-                        form.driverPaymentCurrency && form.driverPaymentCurrency !== 'TRY' && moneyValue(form.driverPaymentRaw) > 0 && React.createElement("div", { style: { fontSize: 10.5, color: SB, marginTop: 4 } }, "\u2248 " + fr(toTRY(form.driverPaymentRaw, form.driverPaymentCurrency, form.date)) + " \u20BA (ara\u00e7 hesab\u0131 TL i\u015fler)")),
+                        form.driverPaymentCurrency && form.driverPaymentCurrency !== 'TRY' && moneyValue(form.driverPaymentRaw) > 0 && React.createElement("div", { style: { fontSize: 10.5, color: SB, marginTop: 4 } }, "\u2248 " + (previewQuote.missing ? 'Kur bekleniyor' : cardLira(formPreviewT.driverPayment)) + " \u20BA (ara\u00e7 hesab\u0131 TL i\u015fler)")),
                     React.createElement("div", { style: { marginTop: 8, marginBottom: 8, border: '1.4px solid ' + (form.kdvEnabled ? 'var(--p-line-3)' : BOR), borderRadius: 11, background: form.kdvEnabled ? 'var(--p-tint-3)' : INP, padding: '9px 10px' } },
                         React.createElement("button", {
                             type: "button",
