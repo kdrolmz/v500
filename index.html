@@ -2844,34 +2844,181 @@ function upperFive(value) {
 function cardLira(value) {
     return Math.abs(upperFive(value)).toLocaleString('tr-TR');
 }
+// Türkiye saati. Her para biriminin kaynağı ve kontrol zamanı ayrıdır.
 const fxCodes = ['USD','EUR','KWD'];
+const fxIstanbulDay = ms => Math.floor((ms+10800000)/86400000);
+function fxMarketClosed(now=Date.now()) {
+    const local=new Date(now+10800000);
+    const day=local.getUTCDay();
+    return day===6 || day===0 || local.getUTCHours()*60+local.getUTCMinutes()>=1050;
+}
+function fxValidPair(buy,sell) {
+    return Number.isFinite(buy) && buy>0 && Number.isFinite(sell) && sell>=buy;
+}
+function usableQuote(r,code,now=Date.now()) {
+    const m=r && r.fxBoard && r.fxBoard[code];
+    if (!m || m.buy!==r[code] || !fxCodes.includes(code) || !Number.isFinite(r[code]) || r[code]<=0 ||
+        !Number.isFinite(m.checked) || m.checked<=0 || m.checked>now+300000 || now-m.checked>86400000) return false;
+    if (m.source==='aknur') return !fxMarketClosed(now) && Number.isFinite(m.at) && m.at<=now+300000 &&
+        fxIstanbulDay(m.at)===fxIstanbulDay(now);
+    return m.source==='kapalicarsi' &&
+        /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(m.clock);
+}
 function buyingRate(r,code) {
-    return r && Number.isFinite(r.fxBuyingAt) && r.fxBuyingAt>0 && fxCodes.includes(code)
-        && Number.isFinite(r[code]) && r[code]>0 ? r[code] : 0;
+    return usableQuote(r,code) ? r[code] : 0;
 }
-function usableQuote(r,code) {
-    return buyingRate(r,code)>0 && Date.now()-r.fxBuyingAt<=86400000 && r.fxBuyingAt<=Date.now()+300000;
-}
-function readQuote(d) {
-    if (!d || !d.meta || d.meta.base !== 'TRY' || !d.data) throw Error('Kur kaynağı geçersiz');
-    const fxBuyingAt = Date.parse(String(d.meta.updated_at).replace(' ','T')+'+03:00');
-    if (!Number.isFinite(fxBuyingAt) || fxBuyingAt>Date.now()+300000 || fxBuyingAt<=0) throw Error('Kur tarihi geçersiz');
-    const out = {fxBuyingAt};
+function readAknur(rows,now=Date.now()) {
+    const out={fxBoard:{}};
+    if (fxMarketClosed(now) || !Array.isArray(rows)) return out;
     for (const code of fxCodes) {
-        const row = d.data[code];
-        if (!row || row.symbol!==code || row.type!=='currency' || !Number.isFinite(row.buying) || row.buying<=0 ||
-            !Number.isFinite(row.selling) || row.selling<row.buying) throw Error(code+' alış verisi geçersiz');
-        out[code]=row.buying;
+        const matched=rows.filter(v=>v && v.dovizMaden==='D' && v.dovizCins===code);
+        if (matched.length!==1) continue;
+        const row=matched[0];
+        if (!fxValidPair(row.alisKur,row.satisKur)) continue;
+        const stamp=String(row.sonDegisiklik||'');
+        if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?$/.test(stamp)) continue;
+        const at=Date.parse(stamp.replace(/(\.\d{3})\d+/,'$1')+(/(?:Z|[+-]\d\d:\d\d)$/.test(stamp)?'':'+03:00'));
+        if (!Number.isFinite(at) || at>now+300000 || fxIstanbulDay(at)!==fxIstanbulDay(now)) continue;
+        out[code]=row.alisKur;
+        out.fxBoard[code]={source:'aknur',buy:row.alisKur,at,checked:now};
     }
     return out;
 }
-function mergeBuyingRates(prev,next) {
-    const merged = {...prev,...next};
-    const valid = r => fxCodes.every(c=>buyingRate(r,c)>0) && r.fxBuyingAt<=Date.now()+300000;
-    const source = valid(next) && (!valid(prev) || next.fxBuyingAt>prev.fxBuyingAt) ? next : valid(prev) ? prev : null;
-    for (const c of fxCodes) merged[c]=source ? source[c] : 0;
-    merged.fxBuyingAt=source ? source.fxBuyingAt : 0;
-    return prev && Object.keys(merged).every(k=>merged[k]===prev[k]) ? prev : merged;
+// Yalnız Kapalıçarşı tablosunu oku. Sütun sırası veya kimliği değişirse kullanma.
+function readKapalicarsi(html,now=Date.now()) {
+    const out={fxBoard:{}};
+    const published=Number((html.match(/\bvar now\s*=\s*['"](\d{10})['"]/)||[])[1])*1000;
+    if (!Number.isFinite(published) || published>now+300000 || now-published>900000) return out;
+    const table=(html.match(/<table\b[^>]*\bid="indexes"[^>]*>([\s\S]*?)<\/table>/i)||[])[1];
+    if (!table) return out;
+    const head=table.split('</thead>')[0];
+    const headers=Array.from(head.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi),m=>m[1].trim());
+    if(headers[1]!=='Alış' || headers[2]!=='Satış') return out;
+    const rows=table.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)||[];
+    for(const code of fxCodes) {
+        const list=rows.filter(row=>row.includes('data-name="'+code+' - Kapalıçarşı ') && row.includes('href="https://kur.doviz.com/kapalicarsi/'));
+        if (list.length!==1) continue;
+        const cells=Array.from(list[0].matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi));
+        if(cells.length!==5 || !cells[4][1].includes('class="time"')) continue;
+        const clock=cells[4][2].trim();
+        if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(clock)) continue;
+        const price=cell=>/^\d+,\d{1,6}$/.test(cell[2].trim()) ? Number(cell[2].trim().replace(',','.')) : NaN;
+        const buy=price(cells[1]), sell=price(cells[2]);
+        if(!fxValidPair(buy,sell)) continue;
+        out[code]=buy;
+        // Bu kaynak saat verir, işlem günü vermez. Kontrol zamanı fiyatın oluştuğu an değildir.
+        out.fxBoard[code]={source:'kapalicarsi',buy,clock,checked:now};
+    }
+    return out;
+}
+function mergeBuyingRates(prev,next,now=Date.now()) {
+    const result={...prev,...next,fxBoard:{},fxBuyingAt:0};
+    for(const code of fxCodes) {
+        const a=usableQuote(prev,code,now) && prev.fxBoard[code];
+        const b=usableQuote(next,code,now) && next.fxBoard[code];
+        let take=!!b;
+        if (a && b) {
+            if (a.source===b.source) take=b.at!==a.at ? b.at>a.at : b.checked>a.checked;
+            else if (b.checked===a.checked) take=b.source==='aknur';
+            else take=b.checked>a.checked;
+        }
+        const meta=take?b:a;
+        result[code]=meta?(take?next:prev)[code]:0;
+        if(meta) {
+            result.fxBoard[code]=meta;
+            result.fxBuyingAt=Math.max(result.fxBuyingAt,meta.checked);
+        }
+    }
+    if(prev && JSON.stringify(prev.fxBoard)===JSON.stringify(result.fxBoard)) result.fxBoard=prev.fxBoard;
+    return prev && Object.keys(result).every(k=>result[k]===prev[k]) ? prev : result;
+}
+function fxSourceLabel(r,code) {
+    if(!usableQuote(r,code)) return 'Güncel alış kuru bekleniyor';
+    const m=r.fxBoard[code];
+    if(m.source==='kapalicarsi') return 'Kapalıçarşı · Son tabela '+m.clock;
+    return 'Aknur Döviz · '+new Date(m.at).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function fetchAknur() {
+    return new Promise((resolve,reject)=>{
+        let socket,closed=false,buffer='';
+        const end=data=>{
+            if(closed) return;
+            closed=true;
+            clearTimeout(timer);
+            if(socket) {socket.onmessage=socket.onerror=socket.onclose=socket.onopen=null;try{socket.close();}catch(e){}}
+            if(data) resolve(data); else reject(Error('Aknur alış tablosu alınamadı'));
+        };
+        const timer=setTimeout(()=>end(),3500);
+        try {
+            socket=new WebSocket('wss://api.aknurdoviz.com/kurhub');
+            socket.onopen=()=>socket.send('{"protocol":"json","version":1}\x1e');
+            socket.onclose=socket.onerror=()=>end();
+            socket.onmessage=e=>{
+                try {
+                    if(typeof e.data!=='string' || buffer.length+e.data.length>524288) return end();
+                    const frames=(buffer+e.data).split('\x1e');
+                    buffer=frames.pop();
+                    for(const frame of frames) {
+                        if(!frame) continue;
+                        const msg=JSON.parse(frame);
+                        if(msg.error || msg.type===7) return end();
+                        if(msg.type===1 && msg.target==='KurGuncellendi' && Array.isArray(msg.arguments)) {
+                            const quote=readAknur(msg.arguments[0]);
+                            if(Object.keys(quote.fxBoard).length) return end(quote);
+                        }
+                    }
+                }catch(e){end();}
+            };
+        }catch(e){end();}
+    });
+}
+async function fetchKapalicarsi() {
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),6500);
+    try{
+        const res=await fetch('https://kur.doviz.com/kapalicarsi',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+        if(!res.ok) throw Error('Yedek döviz tablosu alınamadı');
+        return readKapalicarsi(await res.text());
+    } finally {clearTimeout(timeout);}
+}
+async function refreshBuyingBoard(apply) {
+    // Yedeği paralel al. Geçerli Aknur alışlarının üzerine yazma.
+    const reserve=fetchKapalicarsi().catch(()=>null);
+    const primary=fxMarketClosed()?null:await fetchAknur().catch(()=>null);
+    if(primary) apply(primary);
+    const backup=await reserve;
+    if(!backup) return primary;
+    for(const code of fxCodes) if(usableQuote(primary,code)) {
+        delete backup[code];
+        delete backup.fxBoard[code];
+    }
+    if(Object.keys(backup.fxBoard).length) apply(backup);
+    return mergeBuyingRates(primary,backup);
+}
+// Kayıtlı TL tutarından kur türetme. Yalnızca bu ödemeye ait alış bilgisini kullan.
+function customerFxFor(row) {
+    const q=row && row.customerFx;
+    if(!q || !['aknur','kapalicarsi'].includes(q.source) || !fxCodes.includes(q.code) ||
+       q.code!==row.paymentCurrency || !Number.isFinite(q.buy) || q.buy<=0 ||
+       q.amount!==moneyValue(row.paymentAmount) || q.amount<=0 ||
+       upperFive(q.amount*q.buy)!==moneyValue(row.customerTRY)) return null;
+    return q;
+}
+function customerFxLine(row,fields,stored=false) {
+    if(!row || row.paymentCollect==='no' || !fxCodes.includes(row.paymentCurrency) ||
+       moneyValue(row.paymentAmount)<=0) return null;
+    const q=customerFxFor({...fields,paymentCurrency:row.paymentCurrency,paymentAmount:row.paymentAmount});
+    const tl=moneyValue(fields.customerTRY);
+    const source=q ? (q.source==='aknur'?'Aknur':'Kapalıçarşı') : '';
+    const label=q ? source+' alış · 1 '+q.code+' = '+q.buy.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:6})+' ₺'
+        : tl>0?'Kayıtlı TL karşılığı':stored?'Kayıtlı kur bilgisi yok':'Alış kuru bekleniyor';
+    return React.createElement('div',{className:'ko-customer-fx',style:{
+        gridColumn:'1 / -1',display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'baseline',
+        gap:'3px 10px',margin:stored?'5px 0 0':'1px 0 8px',fontSize:12,lineHeight:1.45,
+        fontVariantNumeric:'tabular-nums',color:tl>0?'#456069':'#925421'}},
+        React.createElement('span',null,label),
+        tl>0 && React.createElement('span',{style:{color:'#12594f',fontWeight:500,whiteSpace:'nowrap'}},
+            tl.toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺'));
 }
 function moneyValue(v) {
     if (typeof v === 'number')
@@ -4787,6 +4934,8 @@ function accountKdvInfoForRow(t) {
     };
 }
 function accountUsdRateForRow(t) {
+    const quote=customerFxFor(t);
+    if (quote && quote.code==='USD' && t.kaynak!=='broker' && t.kaynak!=='manual' && t.kaynak!=='odelo' && !transferNoCustomerPayment(t)) return quote.buy;
     const pairs = [];
     const addUsdPair = (raw, currency, tl) => {
         const r = moneyValue(raw);
@@ -6283,8 +6432,8 @@ function debtRemainingAmount(d) {
 function debtAmountToTRY(amount, currency, rates) {
     const cur = String(currency || 'TRY').toUpperCase();
     const n = moneyValue(amount);
-    if (cur === 'USD') return n * (moneyValue(rates && rates.USD));
-    if (cur === 'EUR') return n * (moneyValue(rates && rates.EUR));
+    if (cur === 'USD') return n * buyingRate(rates,'USD');
+    if (cur === 'EUR') return n * buyingRate(rates,'EUR');
     if (DEBT_GOLD_CODES.includes(cur)) return n * moneyValue(rates && rates[cur]);
     return n;
 }
@@ -7873,7 +8022,7 @@ function HesapTab({ T, sT, agencies, tip, setTab, setExpandedT, setFlt, setSelec
     };
     const [openFirms, setOpenFirms] = useState(true);
     return (React.createElement("div", { className: "card ko-account-root-card ko-account-module is-firm" },
-        !usableQuote(rates,'USD') && el('div',{role:'status',className:'of-rate-notice'}, rates && rates.fxBuyingAt ? 'Son alış kuru 24 saatten eski. Kura bağlı tutarları kontrol edin.' : 'Alış kuru bekleniyor. Kura bağlı toplamlar eksik olabilir.'),
+        !usableQuote(rates,'USD') && el('div',{role:'status',className:'of-rate-notice'}, rates && rates.fxBuyingAt ? 'Güncel dolar alış kuru bekleniyor. Kura bağlı toplamlar eksik olabilir.' : 'Alış kuru bekleniyor. Kura bağlı toplamlar eksik olabilir.'),
         el('label',{className:'of-search'},
             el('span',{'aria-hidden':true}),
             el('input',{value:ara,type:'search',onChange:e=>setFirmSearch(e.target.value),
@@ -9388,11 +9537,11 @@ function App() {
     }, [tab]);
     const [openKarPanel, setOpenKarPanel] = useState(false);
     const [rates, setRates] = useState({
-        USD: 0, EUR: 0, KWD: 0, fxBuyingAt: 0,
+        USD: 0, EUR: 0, KWD: 0, fxBuyingAt: 0, fxBoard: {},
         GOLD_GRAM: 7215.54, GOLD_QUARTER: 11652.08,
         GOLD_FULL: 46465.79, GOLD_ATA: 48176.19
     });
-    try { window.__KO_RATES = rates; } catch (e) {}
+    try { window.__KO_RATES = { ...rates, USD:buyingRate(rates,'USD'), EUR:buyingRate(rates,'EUR'), KWD:buyingRate(rates,'KWD') }; } catch (e) {}
     const [form, setForm] = useState(() => {
         try {
             const saved = JSON.parse(localStorage.getItem('ko_transfer_draft_v1') || 'null');
@@ -9839,26 +9988,29 @@ function App() {
         if (!silent && navigator.onLine === false) tip('Çevrimdışı · Alış kuru yenilenemedi');
         if (navigator.onLine === false) return Promise.resolve(false);
         rateRefreshBusyRef.current = true;
-        const controller = typeof AbortController === 'function' ? new AbortController() : null;
-        const timeout = setTimeout(() => { if (controller) controller.abort(); }, 12000);
-        const url = 'https://finans.truncgil.com/api/v1/rates?type=currency&symbols=USD,EUR,KWD';
-        return fetch(url, {cache:'no-store',signal:controller ? controller.signal : undefined})
-            .then(r => { if(!r.ok) throw Error('Kur servisi yanıt vermedi'); return r.json(); })
-            .then(data => {
-                const quote = readQuote(data);
-                if (quote.fxBuyingAt < rates.fxBuyingAt) throw Error('Önceki fiyat daha güncel');
-                setRates(prev => mergeBuyingRates(prev,quote));
-                if (!usableQuote(quote,'USD')) throw Error('Alış kuru 24 saatten eski');
-                if (!silent) tip('Döviz alış • '+new Date(quote.fxBuyingAt).toLocaleString('tr-TR'));
-                return true;
-            }).catch(err => {
-                console.warn('[RATES] Kur güncellenemedi', err);
-                if (!silent) tip('Alış kuru yenilenemedi');
-                return false;
-            }).finally(() => {
-                clearTimeout(timeout);
-                rateRefreshBusyRef.current = false;
+        return refreshBuyingBoard(quote=>setRates(prev=>{
+            const merged=mergeBuyingRates(prev,quote);
+            // Değişmeyen tabloyu her sorguda tekrar buluta yazma.
+            const same=fxCodes.every(c=>{
+                const a=prev.fxBoard && prev.fxBoard[c], b=merged.fxBoard[c];
+                if(!a || !b) return !a && !b && prev[c]===merged[c];
+                return a.source===b.source && a.buy===b.buy && prev[c]===merged[c] && a.clock===b.clock &&
+                    a.at===b.at && Math.abs(b.checked-a.checked)<3600000;
             });
+            return same ? prev : merged;
+        }))
+            .then(quote=>{
+                const missing=fxCodes.filter(c=>!usableQuote(quote,c));
+                if(!silent) {
+                    const sources=fxCodes.filter(c=>usableQuote(quote,c)).map(c=>c+' '+(quote.fxBoard[c].source==='aknur'?'Aknur':'Kapalıçarşı'));
+                    tip((sources.length?'Alış · '+sources.join(' · '):'Alış kuru yenilenemedi')+(missing.length && sources.length?' · '+missing.join(', ')+' bekleniyor':''));
+                }
+                return missing.length===0;
+            }).catch(err=>{
+                console.warn('[RATES] Kur güncellenemedi',err);
+                if(!silent) tip('Alış kuru yenilenemedi');
+                return false;
+            }).finally(()=>{rateRefreshBusyRef.current=false;});
     };
     const refreshGoldRates = (options) => {
         const silent = !!(options && options.silent);
@@ -9916,11 +10068,18 @@ function App() {
         const timer = setInterval(refreshOnVisible, 30 * 60 * 1000);
         const refreshFx = () => {if(document.visibilityState === 'visible') refreshRates({silent:true});};
         const fxTimer = setInterval(refreshFx,5*60*1000);
+        let closingTimer;
+        const armClose=()=>{
+            const now=Date.now();
+            const close=fxIstanbulDay(now)*86400000+(14*60+30)*60000;
+            closingTimer=setTimeout(()=>{refreshFx();armClose();},(close>now?close:close+86400000)-now+100);
+        };
+        armClose();
         window.addEventListener('online',refreshFx);
         document.addEventListener('visibilitychange', refreshOnVisible);
         return () => {
             clearInterval(timer);
-            clearInterval(fxTimer);
+            clearInterval(fxTimer); clearTimeout(closingTimer);
             window.removeEventListener('online',refreshFx);
             document.removeEventListener('visibilitychange', refreshOnVisible);
         };
@@ -10345,7 +10504,7 @@ function App() {
                 const retDraft = { ...t, id: retId, editRootId: retId, date: retDate, time: rt,
                     pickup: t.dropoff, dropoff: t.pickup, transferType: retType,
                     givenBy: rGiven, assignedTo: rAssigned, altAcenta: rAlt,
-                    paymentAmount: rAmt, paymentCurrency: rCur, customerTRY: rCustomerTRY,
+                    paymentAmount: rAmt, paymentCurrency: rCur, customerTRY: rCustomerTRY, customerFx:restored.fields.customerFx || null,
                     driverPayment: rDrvTRY, driverPaymentRaw: rDrvRaw, driverPaymentCurrency: rDrvCur,
                     profit: olmezKar({ ...t, givenBy: rGiven, assignedTo: rAssigned, altAcenta: rAlt, paymentAmount: rAmt, paymentCurrency: rCur, customerTRY: rCustomerTRY, driverPayment: rDrvTRY }),
                     tripMode: 'single', isReturn: false, hasReturn: false, isReturnLeg: true, isRecurring: false, endDate: '',
@@ -10369,7 +10528,7 @@ function App() {
             try { persistTransfersImmediately(next); } catch (e) {}
             return next;
         });
-    }, [storageReady, T, rates.fxBuyingAt]);
+    }, [storageReady, T, rates.fxBuyingAt, rates.fxBoard]);
     useEffect(() => { if (!storageReady) return; try {
         if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
         (function(){
@@ -10472,6 +10631,15 @@ function App() {
             } else fields[tl]=toTRYr(value,code);
         };
         convert('paymentAmount','paymentCurrency','customerTRY');
+        const amount=moneyValue(row.paymentAmount), code=row.paymentCurrency || 'TRY';
+        const same=old && old.paymentCurrency===code && moneyValue(old.paymentAmount)===amount && moneyValue(old.customerTRY)>0;
+        if (amount>0 && fxCodes.includes(code) && fields.customerTRY>0 && !same) {
+            fields.customerFx={...rates.fxBoard[code],code,amount};
+        } else if (same && customerFxFor(old)) {
+            fields.customerFx=old.customerFx;
+        } else if (row.customerFx || (old && old.customerFx)) {
+            fields.customerFx=null;
+        }
         convert('driverPaymentRaw','driverPaymentCurrency','driverPayment');
         convert('altAcentaRaw','altAcentaCurrency','altAcentaUcreti');
         if(row.partialFromFirm && moneyValue(row.remainingAmount)>0 && row.remainingCurrency && row.remainingCurrency!=='TRY' && !usableQuote(rates,row.remainingCurrency)) missing=row.remainingCurrency;
@@ -11043,7 +11211,7 @@ function App() {
             altAcentaCurrency: returnAltAcenta ? outBase.altAcentaCurrency : 'TRY',
             paymentAmount: retAmount,
             paymentCurrency: retCurrency,
-            customerTRY: retCustomerTRY,
+            customerTRY: retCustomerTRY, customerFx:returnQuote.fields.customerFx || null,
             driverPayment: retDriverTRY,
             driverPaymentRaw: retDriverRaw,
             driverPaymentCurrency: retDriverCur,
@@ -11092,7 +11260,7 @@ function App() {
                     // Sadece dönüş formundaki alanlar değişir; kaptan, notlar, tahsilat ve bağımsız detaylar korunur.
                     const updatedReturn = { ...oldReturn };
                     ['date', 'time', 'pickup', 'dropoff', 'transferType', 'givenBy', 'assignedTo', 'altAcenta',
-                     'paymentAmount', 'paymentCurrency', 'customerTRY', 'driverPayment', 'driverPaymentRaw', 'driverPaymentCurrency'].forEach(k => { updatedReturn[k] = built[k]; });
+                     'paymentAmount', 'paymentCurrency', 'customerTRY', 'customerFx', 'driverPayment', 'driverPaymentRaw', 'driverPaymentCurrency'].forEach(k => { updatedReturn[k] = built[k]; });
                     returnCard = normalizeTransfer({ ...updatedReturn, profit: olmezKar(updatedReturn), ...buildKdvFields(updatedReturn), updatedAt: nowIso, clientUpdatedAt: nowIso });
                 } else returnCard = normalizeTransfer(built);
                 baseFixed = { ...base, tripMode: 'single', hasReturn: false, isReturn: false, isRecurring: false,
@@ -11693,7 +11861,8 @@ function App() {
         const q = quickEditT;
         const passengers = ensureQuickPassengers(q);
         const pax = passengers[0] || {};
-        const cTRY = moneyValue(quoteFields(q,T.find(x=>x.id===q.id),true).fields.customerTRY);
+        const quickQuote=quoteFields(q,T.find(x=>x.id===q.id),true);
+        const cTRY = moneyValue(quickQuote.fields.customerTRY);
         const previewNet = upperFive(formPreviewAmounts({ ...q, customerTRY: cTRY, totalTRY: cTRY }).olmezNet);
         const quickKdvRate = q.kdvEnabled ? (normalizeKdvRate(q.kdvRate) || 20) : 0;
         const quickKdvBase = quickKdvRate > 0 ? Math.round(transferFirmBaseForKdv({ ...q, customerTRY: cTRY, totalTRY: cTRY, kdvEnabled: q.kdvEnabled, kdvRate: quickKdvRate }).base) : 0;
@@ -11800,8 +11969,9 @@ function App() {
 	                    field('Transfer Tipi', select({ value: q.transferType || 'arrival', onChange: e => quickSet(e.target.value === 'tour' ? { transferType: e.target.value } : { transferType: e.target.value, tourCommission: '', tourCommissionShop: '' }) }, TIPLER.map(tp => [tp.id, tp.n]))),
                     field('Alt Acenta', input({ list: quickAgencyListId, defaultValue: partyLabel(q.altAcenta), onBlur: e => quickInputSet({ altAcenta: partyValue(e.target.value) }), placeholder: 'Varsa alt acenta' })),
                     field('Müşteri Tutarı', React.createElement("div", { style: { display: 'grid', gridTemplateColumns: '1fr 76px', gap: 6 } },
-                        input({ type: 'text', inputMode: 'decimal', defaultValue: q.paymentAmount || '', onBlur: e => quickSet({ paymentAmount: e.target.value }), placeholder: '0' }),
-                        select({ value: q.paymentCurrency || 'TRY', onChange: e => quickSet({ paymentCurrency: e.target.value }) }, [['TRY', 'TRY'], ['USD', 'USD'], ['EUR', 'EUR'], ['KWD', 'KWD']])
+                        input({ type: 'text', inputMode: 'decimal', value: q.paymentAmount ?? '', onChange: e => quickSet({ paymentAmount: e.target.value }), placeholder: '0' }),
+                        select({ value: q.paymentCurrency || 'TRY', onChange: e => quickSet({ paymentCurrency: e.target.value }) }, [['TRY', 'TRY'], ['USD', 'USD'], ['EUR', 'EUR'], ['KWD', 'KWD']]),
+                        customerFxLine(q,quickQuote.fields)
                     ), true),
                     field('Hesap bana geldi', React.createElement("button", {
                         type: "button",
@@ -12417,7 +12587,8 @@ function App() {
                     ),
                     React.createElement("div", { style: { background: 'var(--p-white)', borderRadius: 9, padding: '8px 10px', border: '1px solid var(--p-line-3)' } },
                         React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'none' } }, '💰 Müşteri Ücreti'),
-                        React.createElement("div", { style: { fontSize: 12, fontWeight: 470, color: TX, marginTop: 2, fontVariantNumeric: 'tabular-nums' } }, payCollectTxt)
+                        React.createElement("div", { style: { fontSize: 12, fontWeight: 470, color: TX, marginTop: 2, fontVariantNumeric: 'tabular-nums' } }, payCollectTxt),
+                        customerFxLine(t,t,true)
                     ),
                     kdvInfo.enabled && React.createElement("div", { style: { gridColumn: '1 / -1', background: 'var(--p-tint-3)', borderRadius: 9, padding: '8px 10px', border: '1px solid var(--p-line-3)' } },
                         React.createElement("div", { style: { fontSize: 10.5, color: SB, fontWeight: 470, letterSpacing: .5, textTransform: 'uppercase' } }, 'KDV %' + kdvInfo.rate),
@@ -13246,7 +13417,7 @@ function App() {
                     const v = usableQuote(rates,code) && rates[code];
                     return v ? '₺' + v.toFixed(4).replace('.',',') : '—';
                 };
-                const rateTitle = code => code+' alış '+rateValue(code)+(lastRateUpdate ? ' · '+new Date(lastRateUpdate).toLocaleString('tr-TR') : ' · Kur bekleniyor');
+                const rateTitle = code => code+' alış '+rateValue(code)+' · '+fxSourceLabel(rates,code);
                 const profitClass = n => 'lg-profit-value ' + (n >= 0 ? 'is-pos' : 'is-neg');
                 const detailValueClass = n => 'lg-profit-detail-value ' + (n >= 0 ? 'is-pos' : 'is-neg');
                 const plateBreakdownForMonth = monthKey => {
@@ -13642,7 +13813,7 @@ function App() {
                             )
                         ),
                         React.createElement("div", { className: "ko-hero-rates", style: { width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 6, marginTop: 11 } },
-                            ['USD', 'EUR', 'KWD'].map(code => React.createElement("div", { key: code, className: "ko-hero-rate", title:rateTitle(code), onClick:()=>tip(rateTitle(code)) },
+                            ['USD', 'EUR', 'KWD'].map(code => React.createElement("div", { key: code, className: "ko-hero-rate", role:"button", tabIndex:0, "aria-label":rateTitle(code), title:rateTitle(code), onKeyDown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tip(rateTitle(code));}}, onClick:()=>tip(rateTitle(code)) },
                                 React.createElement("span", { style: { fontSize: 10.5, fontWeight: 450, color: 'var(--p-white)', WebkitTextFillColor: 'var(--p-white)' } }, code),
                                 React.createElement("span", { style: { fontSize: 11.5, fontWeight: 450, color: 'var(--p-white)', WebkitTextFillColor: 'var(--p-white)', fontVariantNumeric: 'tabular-nums' } }, rateValue(code))
                             ))
@@ -13715,7 +13886,7 @@ function App() {
                         lastRateUpdate && React.createElement("div", { style: { fontSize: 10.5, color: 'rgba(255,255,255,.6)', fontWeight: 450, marginTop: 4, display: 'flex', alignItems: 'center', gap: 5, position: 'relative', justifyContent: 'space-between' } },
                             React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 5 } },
                                 React.createElement("span", null, "↻"),
-                                React.createElement("span", null, "Son güncelleme: " + new Date(lastRateUpdate).toLocaleString('tr-TR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }))
+                                React.createElement("span", null, "Son kur kontrolü " + new Date(lastRateUpdate).toLocaleString('tr-TR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }))
                             ),
                             React.createElement("span", { style: { fontSize: 11, transition: 'transform .2s', transform: expandedT.__rates ? 'rotate(180deg)' : 'none' } }, "▼")
                         ),
@@ -13739,9 +13910,9 @@ function App() {
                                 },
                                     React.createElement("div", null,
                                         React.createElement("div", { style: { fontSize: 10, fontWeight: 470, opacity: .9 } }, r.flag + " " + r.code),
-                                        React.createElement("div", { style: { fontSize: 10, opacity: .65, fontWeight: 450, marginTop: 1 } }, r.label)
+                                        React.createElement("div", { style: { fontSize: 10, opacity: .65, fontWeight: 450, marginTop: 1 } }, fxSourceLabel(rates,r.code))
                                     ),
-                                    React.createElement("div", { style: { fontSize: 14, fontWeight: 450, fontVariantNumeric: 'tabular-nums' } }, r.val ? '₺' + r.val.toFixed(4).replace('.',',') : '—')
+                                    React.createElement("div", { style: { fontSize: 14, fontWeight: 450, fontVariantNumeric: 'tabular-nums' } }, rateValue(r.code))
                                 ))
                             ),
                             React.createElement("button", {
@@ -14489,10 +14660,7 @@ function App() {
                                     React.createElement("option", { value: "USD" }, "$ USD"),
                                     React.createElement("option", { value: "EUR" }, "\u20AC EUR"),
                                     React.createElement("option", { value: "KWD" }, "KD KWD")))),
-                        form.paymentAmount && form.paymentCurrency !== 'TRY' && React.createElement("div", { style: { fontSize: 11, color: SB, marginBottom: 7 } },
-                            "\u2248 ",
-                            previewQuote.missing ? 'Kur bekleniyor' : cardLira(cTRY2),
-                            " \u20BA"),
+                        customerFxLine(form,previewQuote.fields),
                         React.createElement("div", { style: { marginBottom: 8 } },
                             React.createElement("button", {
                                 className: "lg-choice" + (form.partialFromFirm ? " is-active ko-selected-gold" : ""),
